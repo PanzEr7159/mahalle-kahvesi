@@ -244,7 +244,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bt0 .bt-nm::before{background-image:var(--myav)}
 #pk0 .pk-nm::before{background-image:var(--myav)}
 #pk0 .pk-nm:empty::before{display:none}
-.onrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.onb{min-width:86px;padding:8px 12px;border-radius:12px;border:1.5px solid #c9a24a88;background:rgba(20,10,4,.75);color:#f0e2c6;font-weight:900;font-size:15px}.onb small{display:block;font-size:11px;opacity:.8}.onb.on{background:linear-gradient(#f3d27a,#b8862f);color:#2a1408;border-color:#ffe9a8}
+.onrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.onb{min-width:86px;padding:8px 12px;border-radius:12px;border:1.5px solid #c9a24a88;background:rgba(20,10,4,.75);color:#f0e2c6;font-weight:900;font-size:15px}.onb small{display:block;font-size:11px;opacity:.8}.onb.dim{opacity:.45}.onb.on{background:linear-gradient(#f3d27a,#b8862f);color:#2a1408;border-color:#ffe9a8}
 #onCode{width:150px;height:42px;border-radius:12px;border:1.5px solid #c9a24a;background:#170b03;color:#f3d27a;font-size:20px;font-weight:900;text-align:center;letter-spacing:3px}
 .onseats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.onseats>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:12px;border:1.5px dashed #c9a24a55;opacity:.6}.onseats>div.f{border-style:solid;opacity:1}.onseats i{width:52px;height:52px;border-radius:50%;background:#2a1608 center/cover;border:2px solid #e9c46a}.onseats b{font-size:13px;text-align:center}.onseats small{font-size:11px;color:var(--gold)}
 .obtn.onl{border-color:#ffe08a;color:#ffe08a}.mside .obtn{padding:9px 13px}
@@ -1209,8 +1209,9 @@ const W=(()=>{let st=LS.get('wallet',null);const save=()=>LS.set('wallet',st);
   st.bal+=amt;st.log.unshift({t:Date.now(),type,amt,bal:st.bal,ref:ref||''});st.log.length=Math.min(st.log.length,200);
   if(key){st.done.push(key);if(st.done.length>400)st.done.splice(0,st.done.length-400)}save();return true}
  if(!st){const old=LS.get('gold',null);st={bal:0,escrow:null,log:[],done:[],day:{d:null,c:{}},v:3};
-  if(old===null){tx('hediye',10000,'Yeni oyuncu hediyesi','gift');st.fresh=true}else tx('aktarım',old,'Eski bakiye aktarıldı','migrate');save()}
- const W={get bal(){return st.bal},get escrow(){return st.escrow},get log(){return st.log},get fresh(){const f=st.fresh;if(f){delete st.fresh;save()}return f},
+  if(old===null){tx('hediye',50000,'Yeni oyuncu hediyesi','gift');st.fresh=true;st.eco=5}else tx('aktarım',old,'Eski bakiye aktarıldı','migrate');save()}
+ if(st&&st.eco!==5){if(st.bal>0)tx('aktarım',st.bal*4,'Çip güncellemesi: bakiyen 5 katına çıktı','eco5');st.eco=5;st.ecoNote=1;save()}
+ const W={get bal(){return st.bal},get escrow(){return st.escrow},get log(){return st.log},get ecoNote(){const f=st.ecoNote;if(f){delete st.ecoNote;save()}return f},get fresh(){const f=st.fresh;if(f){delete st.fresh;save()}return f},
   tx,
   /* Maç kilidi: bahis ortaya konur; aynı anda tek maç */
   lock(game,salon,amt){if(st.escrow)return null;if(amt>st.bal)return null;const id=game+'-'+uid();
@@ -1226,11 +1227,11 @@ const W=(()=>{let st=LS.get('wallet',null);const save=()=>LS.set('wallet',st);
 /* Eski kodla uyum: GOLD = cüzdan bakiyesi */
 Object.defineProperty(window,'GOLD',{get:()=>W.bal});
 function showGold(){const e=$('#goldN');if(e)e.textContent=fmt(W.bal);try{updIflas()}catch(_){}}
-const IFL_AMT=5000;
-function iflasOk(){return W.bal<1000&&LS.get('iflas','')!==today()&&!BET}
+const IFL_AMT=25000;
+function iflasOk(){return W.bal<5000&&LS.get('iflas','')!==today()&&!BET}
 function updIflas(){const b=$('#iflasBtn');if(b)b.style.display=iflasOk()?'':'none'}
 function claimIflas(){if(!iflasOk())return;LS.set('iflas',today());if(!addGold(IFL_AMT,'Mahalle desteği','destek','iflas_'+today()))return;showGold();
- openOv(`<h2>Mahalle desteği</h2><div style="text-align:center"><img src="img/ikram/ocakci.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><p style="margin:10px 0 4px">Ocakçı: "Bu mahallede kimse eli boş kalkmaz evlat. Al şu <b style="color:var(--gold)">${fmt(IFL_AMT)} çipi</b>, yarın yine uğra."</p><p style="font-size:13px;opacity:.8">Çipin 1.000'in altına düşünce günde bir kez alabilirsin.</p></div><div class="row"><button class="gbtn" data-act="close">Sağ ol</button></div>`)}
+ openOv(`<h2>Mahalle desteği</h2><div style="text-align:center"><img src="img/ikram/ocakci.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><p style="margin:10px 0 4px">Ocakçı: "Bu mahallede kimse eli boş kalkmaz evlat. Al şu <b style="color:var(--gold)">${fmt(IFL_AMT)} çipi</b>, yarın yine uğra."</p><p style="font-size:13px;opacity:.8">Çipin 5.000'in altına düşünce günde bir kez alabilirsin.</p></div><div class="row"><button class="gbtn" data-act="close">Sağ ol</button></div>`)}
 function bump(){showGold();const g=$('.gold');if(g){g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}}
 function addGold(n,why,type,key){if(!W.tx(type||(n>=0?'ödül':'harcama'),n,why,key))return false;bump();if(n>0){SND.play('coin');flash(`+${fmt(n)} çip${why?' · '+why:''}`)}return true}
 let flashT=0;function flash(t){const now=Date.now(),d=Math.max(0,flashT-now);flashT=Math.max(now,flashT)+1100;setTimeout(()=>{const f=document.createElement('div');f.className='flash';f.textContent=t;stage.appendChild(f);setTimeout(()=>f.remove(),2600)},d)}
@@ -1238,18 +1239,22 @@ const CNT=LS.get('cnt',{});const cnt=(k,i=1)=>{CNT[k]=(CNT[k]||0)+i;LS.set('cnt'
 
 /* ---------- Başarımlar (tek seferlik) ---------- */
 const ACHS=[
- ['ilk_zafer','İlk zafer','Herhangi bir oyunu kazan',500],['pisti_ilk','İlk Pişti','Bir Pişti yap',300],['vale_pisti','Vale Piştisi','Vale ile Pişti yap (20 puan)',800],
- ['pisti_10','Pişti ustası','10 Pişti oyunu kazan',2000],['papaz_kac','Papazdan kaçtım','Papaz Kimde\'de 5 kez kurtul',1000],['papaz_kurban','Papaz kurbanı','Papaz 3 kez sende kalsın',300],
- ['batak_8','Cesur ihale','8 ya da üstü ihaleyi tut',1500],['batak_bat','Battık ama…','Bir ihalede bat',200],['batak_10','Batak kurdu','10 Batak oyunu kazan',2000],
- ['tavla_mars','Mars!','Rakibi mars et',1200],['tavla_kir','Kırıcı','Bir Tavla oyununda 3 pul kır',600],['tavla_mac','Maç adamı','Bir Tavla maçı kazan',1000],
- ['okey_ilk','Okey!','Okey\'de bir el bitir',600],['okey_cift','Çifte giden','Normal Okey\'de çift bitir',1000],['okey_101','101 ustası','101 Okey maçı kazan',1200],
- ['hepsi','Kahvehane müdavimi','Beş oyunun hepsinde en az bir kez kazan',3000],['cayci','Çaycıbaşı','Masaya 10 kez çay ısmarla',1000],['seri7','Sadık müşteri','7 gün üst üste gel',2000]];
+ ['ilk_zafer','İlk zafer','Herhangi bir oyunu kazan',2500],['pisti_ilk','İlk Pişti','Bir Pişti yap',1500],['vale_pisti','Vale Piştisi','Vale ile Pişti yap (20 puan)',4000],
+ ['pisti_10','Pişti ustası','10 Pişti oyunu kazan',10000],['papaz_kac','Papazdan kaçtım','Papaz Kimde\'de 5 kez kurtul',5000],['papaz_kurban','Papaz kurbanı','Papaz 3 kez sende kalsın',1500],
+ ['batak_8','Cesur ihale','8 ya da üstü ihaleyi tut',7500],['batak_bat','Battık ama…','Bir ihalede bat',1000],['batak_10','Batak kurdu','10 Batak oyunu kazan',10000],
+ ['tavla_mars','Mars!','Rakibi mars et',6000],['tavla_kir','Kırıcı','Bir Tavla oyununda 3 pul kır',3000],['tavla_mac','Maç adamı','Bir Tavla maçı kazan',5000],
+ ['okey_ilk','Okey!','Okey\'de bir el bitir',3000],['okey_cift','Çifte giden','Normal Okey\'de çift bitir',5000],['okey_101','101 ustası','101 Okey maçı kazan',6000],
+ ['hepsi','Kahvehane müdavimi','Beş oyunun hepsinde en az bir kez kazan',15000],['cayci','Çaycıbaşı','Masaya 10 kez çay ısmarla',5000],['seri7','Sadık müşteri','7 gün üst üste gel',10000]];
 let ACH=LS.get('ach',{});
 function ach(id){if(ACH[id])return;const a=ACHS.find(x=>x[0]===id);if(!a)return;ACH[id]=today();LS.set('ach',ACH);
  setTimeout(()=>{SND.play('pisti');flash(`Başarım: ${a[1]}!`);setTimeout(()=>addGold(a[3],'Başarım: '+a[1],'başarım','ach-'+id),900)},400)}
 
 /* ---------- Salonlar: oyuncu başı sabit bahis, gerekli en az bakiye ---------- */
-const TABLES=[[0,'Pratik',0],[1000,'Çaylak',1000],[5000,'Esnaf',50000],[20000,'Ağa',200000],[50000,'Paşa',500000]];
+const TABLES=[[5000,'Çaylak',5000],[10000,'Esnaf',10000],[20000,'Ağa',20000],[50000,'Paşa',50000],[100000,'Sultan',100000]];
+/* Online lig aralıkları [bahis, alt, üst] ve geçiş toleransları (üst ligin bir bahsi) */
+const LIGS=[[5000,5000,75000],[10000,75000,200000],[20000,200000,450000],[50000,450000,1000000],[100000,1000000,Infinity]];
+const ligOk=(bal,bet)=>{const i=LIGS.findIndex(l=>l[0]===bet);if(i<0)return false;const lo=LIGS[i][1]-(i?LIGS[i][0]:0),hi=LIGS[i][2]+(LIGS[i+1]?LIGS[i+1][0]:0);return bal>=Math.max(lo,bet)&&bal<hi};
+const ligFor=bal=>{let r=null;for(const l of LIGS)if(bal>=l[1]&&bal<l[2])r=l[0];return r};
 const tblOk=t=>!t[0]||(W.bal>=t[2]&&W.bal>=t[0]);
 const tblWhy=t=>`En az ${fmt(Math.max(t[0],t[2]))} çip`;
 const PLAYERS=g=>g==='pisti'?((K.games.pisti.mode===4)?4:2):g==='tavla'?2:(g==='batak'&&K.games.batak.mode==4)?3:4;
@@ -1257,7 +1262,7 @@ const WINNERS=g=>g==='papaz'?3:(g==='pisti'&&K.games.pisti.mode===4)||(g==='bata
 const netWin=(g,b)=>Math.floor(b*PLAYERS(g)*(1-RAKE)/WINNERS(g));
 let BET=0,MATCH_ID=null,SALON='',PRIZE=0;
 function betLabel(b){return b?`${fmt(b)} çip`:'Bahissiz'}
-const SALON_IMG=['pratik','caylak','esnaf','aga','pasa'];
+const SALON_IMG=['caylak','esnaf','aga','pasa','sultan'];
 const MART={pisti:{2:['J♠','J♥'],4:['J♠','J♥','J♣','J♦']},batak:{0:['K♠','A♠','Q♠'],1:['A♥','A♦'],2:['B','B','A♣','B'],3:['♠!'],4:['3♣','5♦','8♠']},
  okey:{0:[[7,0],[7,2],[7,3]],1:[[1,0],[0,3],[1,0]],2:[[1,2],[0,3],[1,2]],3:[[1,1],[0,3],[1,1]]}};
 function modeArt(id,o){const a=(MART[id]||{})[o.m];if(!a)return `<div class="mfan"><div class="pcd big"><s>${o.ic||'♠'}</s></div></div>`;
@@ -1276,7 +1281,7 @@ function chooseTable(id,m){const g=K.games[id],mm=m!==undefined?`data-m="${m}"`:
   return `<div role="button" class="tbl${ok?'':' no'}${ok&&b===last?' last':''}" data-act="play" data-g="${id}" ${mm} data-bet="${b}"><img src="img/ui/${SALON_IMG[i]}.jpg" alt=""><b>${nm}</b><span>${b?'Bahis: '+betLabel(b):'Ücretsiz'}</span><em>${b?'Gerekli: '+fmt(mn)+' çip':'Çip kazanılmaz, kaybedilmez.'}</em>
   ${!b?'<i class="pill g" style="font-size:16px;font-style:normal;font-family:\'Playfair Display\',serif">Alıştırma</i>':ok?`<i class="pill g oyna" style="font-style:normal">Oyna</i>`:`<i class="pill r" style="font-style:normal">${tblWhy(t)}</i>`}</div>`}).join('')}</div>
   <div class="info"><i>i</i><span>${n} oyuncu × bahis = havuz. %${RAKE*100} kesintiden sonra havuz ${w>1?w+' kazanan arasında paylaşılır':'kazanana gider'}. Yalnızca bu maçın bahsi risk altındadır; maç yarıda bırakılırsa iade edilmez.</span></div>
-  <div class="row" style="margin-top:10px">${iflasOk()?`<button class="gbtn" data-act="iflas" style="font-size:16px">Mahalle desteği: +${fmt(IFL_AMT)} çip</button>`:''}${W.bal<10000&&W.used('reklam')<AD_LIMIT?`<button class="obtn" data-act="adreward" style="font-size:16px">Reklam izle: +${fmt(AD_REWARD)} çip</button>`:''}<button class="obtn" data-act="close">Vazgeç</button></div>`)}
+  <div class="row" style="margin-top:10px">${iflasOk()?`<button class="gbtn" data-act="iflas" style="font-size:16px">Mahalle desteği: +${fmt(IFL_AMT)} çip</button>`:''}${W.bal<50000&&W.used('reklam')<AD_LIMIT?`<button class="obtn" data-act="adreward" style="font-size:16px">Reklam izle: +${fmt(AD_REWARD)} çip</button>`:''}<button class="obtn" data-act="close">Vazgeç</button></div>`)}
 /* ---------- Salon masası süsleri ---------- */
 let LUX=0;
 const ORN=`<svg viewBox="0 0 200 40"><g fill="none" stroke="#e9c46a" stroke-width="2.6" stroke-linecap="round"><path d="M100 4L113 20L100 36L87 20Z" fill="#8a6420"/><path d="M87 20C70 20 66 5 52 7C39 9 39 27 52 27C61 27 61 16 54 16"/><path d="M113 20C130 20 134 5 148 7C161 9 161 27 148 27C139 27 139 16 146 16"/><path d="M52 27C36 35 18 31 5 21"/><path d="M148 27C164 35 182 31 195 21"/></g><circle cx="100" cy="20" r="4.5" fill="#fff3c4"/></svg>`;
@@ -1293,7 +1298,7 @@ function updChip(){applyLux();document.querySelectorAll('.betchip').forEach(e=>e
 /* Maç başı: bahis kilitlenir */
 function placeBet(b,id){const gid=id||Object.keys(K.games).find(k=>K.games[k]===K.cur)||'?';BET=0;MATCH_ID=null;SALON='';LUX=0;
  if(b){const t=TABLES.find(x=>x[0]===b);const mid=W.lock(gid,t?t[1]:'',b);if(!mid){flash('Bahis konulamadı');return false}
-  BET=b;MATCH_ID=mid;SALON=t?t[1]:'';LUX=Math.max(0,['Çaylak','Esnaf','Ağa','Paşa'].indexOf(SALON));PRIZE=netWin(gid,b);bump();SND.play('coin');flash(`${betLabel(b)} ortaya kondu`)}
+  BET=b;MATCH_ID=mid;SALON=t?t[1]:'';LUX=Math.min(3,Math.max(0,['Çaylak','Esnaf','Ağa','Paşa','Sultan'].indexOf(SALON)));PRIZE=netWin(gid,b);bump();SND.play('coin');flash(`${betLabel(b)} ortaya kondu`)}
  updChip();return true}
 /* Maç sonu: havuz dağıtımı (o.tie: berabere → bahis iadesi) */
 function settleMatch(g,won,o={}){if(!BET||!MATCH_ID)return;const b=BET,id=MATCH_ID;BET=0;MATCH_ID=null;updChip();
@@ -1348,7 +1353,7 @@ const FRAMES=[['altin','Altın defne',1],['gumus','Gümüş defne',10],['yakut',
 const TITLES=[[1,'Çırak'],[5,'Çaylak'],[10,'Müdavim'],[15,'Kahve Dostu'],[20,'Usta'],[30,'Kurt'],[40,'Ağa'],[50,'Bey'],[60,'Paşa'],[70,'Vezir'],[80,'Sadrazam'],[90,'Sultan'],[100,'Kahvehane Efsanesi']];
 /* Seviye sistemi: en fazla 100. Seviye l'den l+1'e geçmek için gereken XP */
 const MAXLV=100,needXP=l=>Math.round((600+30*Math.pow(l-1,1.38))/50)*50;
-const lvReward=l=>l===MAXLV?250000:Math.min(30000,Math.round((500+150*l)/50)*50)*(l%10===0?3:1);
+const lvReward=l=>l===MAXLV?1250000:Math.min(150000,Math.round((2500+750*l)/250)*250)*(l%10===0?3:1);
 let PF=Object.assign({name:'Oyuncu',av:'e1',fr:'altin',title:'',xp:0,lv:1},LS.get('prof',{}));
 /* Oyuncu kimliği: cihazda bir kez üretilir (online sürümde sunucu verecek) */
 if(!PF.id){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let id='';try{const r=crypto.getRandomValues(new Uint8Array(6));for(const b of r)id+=A[b%A.length]}catch(_){for(let i=0;i<6;i++)id+=A[Math.random()*A.length|0]}PF.id='KH-'+id}
@@ -1373,7 +1378,7 @@ function addXP(n){if(PF.lv>=MAXLV){LAST_XP=0;return}LAST_XP=n;PF.xp+=n;const ups
   const nf=FRAMES.find(f=>f[2]===l),nt=TITLES.find(t=>t[0]===l),na=Object.values(AVLOCK).includes(l);
   setTimeout(()=>{flash(`Seviye ${l}! +${fmt(r)} çip`);if(nt)flash(`Yeni unvan: ${nt[1]}`);if(nf)flash(`Yeni çerçeve: ${nf[1]}`);if(na)flash('Yeni avatarlar açıldı');SND.play('win')},2600)})}
 /* Maç XP'si: temel (galibiyet 120, beraberlik 70, mağlubiyet 40) × salon çarpanı + iyi oyun bonusu (0–40, yalnız galibiyette). Bonus hiçbir zaman eksiye düşmez. */
-const xpFor=(won,o,salon)=>{const m={Çaylak:1,Esnaf:1.25,Ağa:1.5,Paşa:2}[salon]||.5;return Math.round((o.tie?70:won?120:40)*m+(won&&!o.tie?Math.max(0,Math.min(10,o.perf||0))*4:0))};
+const xpFor=(won,o,salon)=>{const m={Çaylak:1,Esnaf:1.25,Ağa:1.5,Paşa:2,Sultan:2.5}[salon]||1;return Math.round((o.tie?70:won?120:40)*m+(won&&!o.tie?Math.max(0,Math.min(10,o.perf||0))*4:0))};
 function gainXP(g,won,o){addXP(xpFor(won,o,SALON))}
 
 function openProfile(edit){const st=Object.entries(K.games).map(([id,g])=>{const s=LS.get('st_'+id,{w:0,l:0});return {n:g.name,w:s.w,t:s.w+s.l+(s.t||0)}});
@@ -1444,8 +1449,8 @@ function openLevels(){let cum=0,rows='';for(let l=1;l<MAXLV;l++){const n=needXP(
 
 /* ================= ŞANS ÇARKI (12 saatte bir) ================= */
 const WHEEL_CD=12*3600*1000,WHEEL_AD=2;
-const WHEEL=[{a:'2.000',b:'Çip',k:'chip',v:2000,w:24,i:'chip'},{a:'1.000',b:'XP',k:'xp',v:1000,w:18,i:'xp'},{a:'Tavla',b:'Tahtası',k:'board',w:6,i:'board'},{a:'10.000',b:'Çip',k:'chip',v:10000,w:9,i:'chips'},
- {a:'2.500',b:'XP',k:'xp',v:2500,w:11,i:'xp'},{a:'Nadir',b:'Ödül',k:'rare',v:50000,w:4,i:'chest'},{a:'5.000',b:'Çip',k:'chip',v:5000,w:20,i:'chips'},{a:'Pul',b:'Seti',k:'pul',w:8,i:'pul'}];
+const WHEEL=[{a:'10.000',b:'Çip',k:'chip',v:10000,w:24,i:'chip'},{a:'150',b:'XP',k:'xp',v:150,w:18,i:'xp'},{a:'Tavla',b:'Tahtası',k:'board',w:6,i:'board'},{a:'50.000',b:'Çip',k:'chip',v:50000,w:9,i:'chips'},
+ {a:'400',b:'XP',k:'xp',v:400,w:11,i:'xp'},{a:'Nadir',b:'Ödül',k:'rare',v:250000,w:4,i:'chest'},{a:'25.000',b:'Çip',k:'chip',v:25000,w:20,i:'chips'},{a:'Pul',b:'Seti',k:'pul',w:8,i:'pul'}];
 const WICON={chip:'<circle r="9" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/><circle r="4.5" fill="#fff3c4"/>',
  chips:'<g transform="translate(-6 3)"><circle r="8" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/></g><g transform="translate(6 -3)"><circle r="8" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/><circle r="3.5" fill="#fff3c4"/></g>',
  xp:'<path d="M0-11L3.2-3.5L11-3.4L4.8 1.6L7 9.5L0 5L-7 9.5L-4.8 1.6L-11-3.4L-3.2-3.5Z" fill="#f3d58c" stroke="#8a6420"/>',
@@ -1468,7 +1473,7 @@ let wSpin=false,wTimer=0;
 function openWheel(res){if(!res&&!wSpin&&wState().pending){const m=settleSpin();if(m)res=m}
  const w=wState(),ready=wReady(),adLeft=WHEEL_AD-(w.ad.d===today()?w.ad.n:0);
  openOv(`<h2>Şans Çarkı</h2><div class="wlay"><div class="whl"><svg class="ptr" viewBox="0 0 30 40"><path d="M15 40L2 12A13 13 0 1 1 28 12Z" fill="#d0142c" stroke="#fff3c4" stroke-width="2"/><circle cx="15" cy="13" r="5" fill="#fff3c4"/></svg>${wheelSVG()}</div><div class="wR"><div class="wsub">12 saatte bir ücretsiz çevirme hakkı!</div>
- <ul class="wodds"><li>Çip: 2.000 – 10.000</li><li>XP: 1.000 – 2.500</li><li>Tavla tahtası ya da pul seti</li><li>Nadir ödül: 50.000 çip</li></ul>
+ <ul class="wodds"><li>Çip: 10.000 – 50.000</li><li>XP: 150 – 400</li><li>Tavla tahtası ya da pul seti</li><li>Nadir ödül: 250.000 çip</li></ul>
  <div id="wRes">${res?`<div class="wres">${res}</div>`:wSpin?'<div class="wres" style="font-size:18px">Çark dönüyor…</div>':''}</div>
  <div class="row wbt" ${wSpin?'style="visibility:hidden"':''}>${ready?`<button class="gbtn" data-p="spin" style="font-size:22px;padding:12px 34px">Ücretsiz Çevir</button>`:
   `${adLeft>0?`<button class="gbtn" data-p="spinad">▶ Reklam izle ve çevir (${adLeft})</button>`:''}<button class="obtn" data-act="close">Kapat</button>`}</div>
@@ -1486,7 +1491,7 @@ function settleSpin(){const w=wState(),pd=w.pending;if(!pd)return null;w.paid=w.
   else if(x.k==='xp'){addXP(x.v);msg=`+${fmt(x.v)} XP!`}
   else{const t=x.k==='board'?'b':'p',L=x.k==='board'?BOARDS:PULS,c=tvc(),it=pd.item&&L.find(i=>i[0]===pd.item);
    if(it&&!c.own[t].includes(it[0])){c.own[t].push(it[0]);LS.set('tvc',c);msg=`Yeni ${x.k==='board'?'tavla tahtası':'pul seti'}: ${it[1]}!`}
-   else{addGold(15000,'Şans çarkı','cark','wheel-'+pd.id);msg='+15.000 çip!'}}
+   else{addGold(75000,'Şans çarkı','cark','wheel-'+pd.id);msg='+75.000 çip!'}}
   if(x.k==='rare')msg='Nadir ödül! '+msg;
   w.paid.unshift(pd.id);w.paid.length=Math.min(w.paid.length,30)}
  delete w.pending;LS.set('wheel',w);updWheelBtn();return msg}
@@ -1504,8 +1509,8 @@ function updWheelBtn(){const b=$('#wheelBtn');if(!b)return;const ready=wReady();
 setInterval(updWheelBtn,1000);
 
 /* ================= TAVLA KOLEKSİYONU ================= */
-const BOARDS=[['ceviz','Ceviz Usta',0],['zumrut','Zümrüt Keçe',30000],['mermer','Mermer',60000],['abanoz','Abanoz & Sedef',120000]];
-const PULS=[['klasik','Klasik Ahşap',0],['fildisi','Fildişi & Abanoz',20000],['yakut','Yakut & Zümrüt',45000],['altin','Altın & Gümüş',90000]];
+const BOARDS=[['ceviz','Ceviz Usta',0],['zumrut','Zümrüt Keçe',150000],['mermer','Mermer',300000],['abanoz','Abanoz & Sedef',600000]];
+const PULS=[['klasik','Klasik Ahşap',0],['fildisi','Fildişi & Abanoz',100000],['yakut','Yakut & Zümrüt',225000],['altin','Altın & Gümüş',450000]];
 const tvc=()=>LS.get('tvc',{b:'ceviz',p:'klasik',own:{b:['ceviz'],p:['klasik']}});
 function applyTvc(){const c=tvc(),t=$('#tavla');if(t){t.dataset.board=c.b;t.dataset.pul=c.p}}
 const BPV={ceviz:'linear-gradient(135deg,#6b3a1a,#3e1f0c)',zumrut:'radial-gradient(#2a8458,#0f4a2c)',mermer:'linear-gradient(135deg,#f4f1ea,#cfc8bc)',abanoz:'repeating-linear-gradient(45deg,rgba(255,250,240,.14) 0 5px,transparent 5px 10px),#1b120d'};
@@ -1545,7 +1550,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
 
 /* ================= GELİŞMİŞ İSTATİSTİK · GEÇMİŞ · SERİ ================= */
 function recordMatch(g,won,o,net,xp){const r=o.tie?'B':won?'G':'M';
- const h=LS.get('hist',[]);h.unshift({t:Date.now(),g,m:modeName(g,K.games[g].mode),s:SALON||'Pratik',r,c:net,x:xp});h.length=Math.min(h.length,50);LS.set('hist',h);
+ const h=LS.get('hist',[]);h.unshift({t:Date.now(),g,m:modeName(g,K.games[g].mode),s:SALON||'—',r,c:net,x:xp});h.length=Math.min(h.length,50);LS.set('hist',h);
  /* Seri: galibiyet artırır, mağlubiyet sıfırlar, beraberlik seriyi bozmaz ama artırmaz */
  const sk=LS.get('streak',{cur:0,best:0,g:{}});const gs=sk.g[g]||(sk.g[g]={cur:0,best:0});
  for(const x of [sk,gs]){if(r==='G'){x.cur++;x.best=Math.max(x.best,x.cur)}else if(r==='M')x.cur=0}LS.set('streak',sk);return sk}
@@ -1568,7 +1573,7 @@ function openStats(tab){tab=tab||'genel';const ids=Object.keys(K.games),sk=LS.ge
 const CHAL=[['win3','Bugün 3 maç kazan','win',3],['pisti3','Bugün 3 Pişti yap','pisti',3],['hit5',"Tavla'da toplam 5 pul kır",'hit',5],['made2',"Batak'ta 2 kez ihaleni tut",'made',2],
  ['escape3',"Papaz Kimde'de 3 kez kurtul",'escape',3],['row2','Üst üste 2 maç kazan','row',2],['all4','Dört oyunun hepsini oyna','games',4],['bet2','Çaylak ya da üstü bir salonda 2 maç kazan','betwin',2],
  ['team1','Eşli bir oyun kazan','teamwin',1],['mars1',"Tavla'yı mars ile kazan",'mars',1]];
-const CHAL_REWARD=[5000,300];
+const CHAL_REWARD=[25000,300];
 function chal(){const d=today();let C=LS.get('chal',null);if(C&&C.d===d)return C;
  let h=0;for(const ch of d)h=(h*31+ch.charCodeAt(0))>>>0;const prev=C&&C.id;let i=h%CHAL.length;if(CHAL[i][0]===prev)i=(i+1)%CHAL.length;
  C={d,id:CHAL[i][0],p:0,c:false,games:[]};LS.set('chal',C);return C}
@@ -1589,7 +1594,7 @@ function tip(id,text){const T=LS.get('tips',{});if(T[id])return;T[id]=1;LS.set('
  const e=document.createElement('div');e.className='tipbar';e.innerHTML=`<b>💡</b>${text}`;sc.appendChild(e);setTimeout(()=>e.classList.add('out'),4800);setTimeout(()=>e.remove(),5300)}
 
 /* ================= ÇAY BARDAĞI KOZMETİKLERİ ================= */
-const CUPS=[['klasik','İnce belli',0],['yaldiz','Yaldızlı',15000],['kristal','Kristal',40000],['pasa','Paşa zarfı',90000]];
+const CUPS=[['klasik','İnce belli',0],['yaldiz','Yaldızlı',75000],['kristal','Kristal',200000],['pasa','Paşa zarfı',450000]];
 const cupSt=()=>LS.get('cups',{sel:'klasik',own:['klasik']});
 function openCups(){const c=cupSt();openOv(`<h2>Çay Bardakları</h2><p style="text-align:center;margin:-4px 0 10px;font-size:14px">Masaya çay ısmarladığında herkesin önüne seçtiğin bardak gelir.</p><div class="coll">${CUPS.map(([id,n,p])=>{const has=c.own.includes(id),on=c.sel===id;
  return `<div class="${on?'on':''}"><div class="pv" style="background:radial-gradient(#1f6b45,#0c3a22);display:grid;place-items:center"><span style="width:44px;height:54px;display:block">${cupSVG(id)}</span></div><b>${n}</b>${on?'<button class="btn2 own" disabled>✓ Kullanılıyor</button>':has?`<button class="btn2 use" data-p="cupuse" data-v="${id}">Kullan</button>`:`<button class="btn2 buy" data-p="cupbuy" data-v="${id}">${fmt(p)} çip</button>`}</div>`}).join('')}</div>
@@ -1657,7 +1662,7 @@ function onResult(g,won,o={}){settleMatch(g,won,o);try{gainXP(g,won,o)}catch(e){
  else if(g==='papaz'&&cnt('papaz_lost')>=3)ach('papaz_kurban')}
 
 /* ---------- Ücretsiz ödüller: günlük giriş, reklam, görevler ---------- */
-const DAILY_LOGIN=2000,AD_REWARD=2000,AD_LIMIT=5;
+const DAILY_LOGIN=10000,AD_REWARD=10000,AD_LIMIT=5;
 function checkDaily(){const d=LS.get('daily',{last:null,streak:0}),t=today();if(d.last===t)return;
  const y=new Date();y.setDate(y.getDate()-1);const streak=d.last===today(y)?d.streak+1:1;
  openOv(`<h2>Günlük giriş ödülü</h2><p style="text-align:center">Her gün <b style="color:var(--gold)">${fmt(DAILY_LOGIN)} çip</b>. Üst üste ${streak}. günün!</p>
@@ -1670,10 +1675,10 @@ function adOffer(){const left=AD_LIMIT-W.used('reklam');return left>0?`<div clas
 function watchAd(){if(W.used('reklam')>=AD_LIMIT){flash('Bugünkü reklam hakkın bitti');return}const last=LS.get('adT',0);if(Date.now()-last<60000){flash('Bir sonraki reklam için biraz bekle');return}
  closeOv();showAd(()=>{LS.set('adT',Date.now());if(W.claim('reklam',AD_REWARD,AD_LIMIT,'Reklam izleme ödülü')){bump();SND.play('coin');flash(`+${fmt(AD_REWARD)} çip · reklam ödülü`)}})}
 /* Görevler: her gün 3 görev, toplam 1.000–3.000 çip */
-const TASK_POOL=[['match2','2 maç bitir','match',2,500],['win1','1 maç kazan','win',1,1000],['win2','2 maç kazan','win',2,1500],['pisti1','Bir Pişti yap','pisti',1,500],
- ['hit2','Tavla\'da 2 pul kır','hit',2,500],['made1','Batak\'ta ihaleni tut','made',1,1000],['escape1','Papaz\'dan kurtul','escape',1,500],['var3','3 farklı oyun oyna','games',3,1000]];
+const TASK_POOL=[['match2','2 maç bitir','match',2,2500],['win1','1 maç kazan','win',1,5000],['win2','2 maç kazan','win',2,7500],['pisti1','Bir Pişti yap','pisti',1,2500],
+ ['hit2','Tavla\'da 2 pul kır','hit',2,2500],['made1','Batak\'ta ihaleni tut','made',1,5000],['escape1','Papaz\'dan kurtul','escape',1,2500],['var3','3 farklı oyun oyna','games',3,5000]];
 function tasks(){let T=LS.get('tasks',null);if(T&&T.d===today())return T;let pick;
- do{pick=[...TASK_POOL].sort(()=>Math.random()-.5).slice(0,3)}while(pick.reduce((a,t)=>a+t[4],0)>3000||pick.reduce((a,t)=>a+t[4],0)<1000);
+ do{pick=[...TASK_POOL].sort(()=>Math.random()-.5).slice(0,3)}while(pick.reduce((a,t)=>a+t[4],0)>15000||pick.reduce((a,t)=>a+t[4],0)<5000);
  T={d:today(),games:[],list:pick.map(t=>({id:t[0],p:0,c:false}))};LS.set('tasks',T);return T}
 function ev(kind,n=1,g){const T=tasks();if(kind==='match'&&g&&!T.games.includes(g))T.games.push(g);let ch=false;
  for(const it of T.list){const d=TASK_POOL.find(x=>x[0]===it.id);if(!d)continue;const k=d[2];
@@ -1724,7 +1729,7 @@ function betTag(id){const b=LS.get('bet_'+id,null),t=TABLES.find(x=>x[0]===b);re
 function modeName(id,m){const g=K.games[id];if(!g)return '';if(!g.modes)return g.name;const o=g.modes.find(x=>x.m==m)||g.modes[0];return `${o.label} ${g.name}`}
 function lastLabel(){const id=LS.get('lastGame','pisti'),g=K.games[id];if(!g)return '';if(!g.modes)return g.name+betTag(id);return modeName(id,LS.get('mode_'+id,g.modes[0].m))+betTag(id)}
 /* Ortak arayüz: diğer oyunlar bunu kullanır */
-const K=window.K={get bet(){return BET},fmt,coach:(id,st)=>coach(id,st),boot(){initLux();applyProf();applyTvc();{const m=settleSpin();if(m)setTimeout(()=>flash('Şans çarkı: '+m),1500)}updWheelBtn();showGold();try{localStorage.removeItem('felt');localStorage.removeItem('felts')}catch(_){}preloadDeck(deckId);preload(['img/masa.jpg','img/kahvehane.jpg']);setTimeout(()=>Object.keys(DECKS).forEach(preloadDeck),3000);if(W.escrow){const a=W.forfeit('Uygulama maç sırasında kapandı');setTimeout(()=>flash(`Yarım kalan maç: ${fmt(a)} çip kaybedildi`),900)}if(W.fresh)setTimeout(()=>flash('Hoş geldin! 10.000 çip hediye'),1200);setTimeout(checkDaily,800)},ach,cnt,addGold,lastLabel:()=>lastLabel(),$,LS,cardH,show,isRed,SUITS,RANKS,SET,SND,cardDrag,dragT:0,sp:ms=>ms*(SPEED[SET.speed]||1),games:{},cur:null,get paused(){return paused},
+const K=window.K={get bet(){return BET},fmt,ligOk:(b,t)=>ligOk(b,t),ligFor:b=>ligFor(b),LIGS,coach:(id,st)=>coach(id,st),boot(){initLux();applyProf();applyTvc();{const m=settleSpin();if(m)setTimeout(()=>flash('Şans çarkı: '+m),1500)}updWheelBtn();showGold();try{localStorage.removeItem('felt');localStorage.removeItem('felts')}catch(_){}preloadDeck(deckId);preload(['img/masa.jpg','img/kahvehane.jpg']);setTimeout(()=>Object.keys(DECKS).forEach(preloadDeck),3000);if(W.escrow){const a=W.forfeit('Uygulama maç sırasında kapandı');setTimeout(()=>flash(`Yarım kalan maç: ${fmt(a)} çip kaybedildi`),900)}if(W.ecoNote)setTimeout(()=>flash('Müjde! Çip sistemi büyüdü, bakiyen 5 katına çıktı'),1800);if(W.fresh)setTimeout(()=>flash('Hoş geldin! 50.000 çip hediye'),1200);setTimeout(checkDaily,800)},ach,cnt,addGold,lastLabel:()=>lastLabel(),$,LS,cardH,show,isRed,SUITS,RANKS,SET,SND,cardDrag,dragT:0,sp:ms=>ms*(SPEED[SET.speed]||1),games:{},cur:null,get paused(){return paused},
  openOv:(h)=>openOv(h),closeOv:()=>closeOv(),flash:t=>flash(t),toast:(t,b)=>toast(t,b),goMenu:()=>goMenu(),
  stat(g,won,o={}){const raw=o.perf||0;o=Object.assign({},o,{perf:Math.max(0,Math.min(10,Math.round(o.perf||0)))});const s=Object.assign({w:0,l:0,t:0},LS.get('st_'+g,{}));if(o.tie)s.t++;else if(won)s.w++;else s.l++;LS.set('st_'+g,s);const b0=W.bal,bet=BET,salon=SALON;LAST_XP=0;onResult(g,won,o);
   try{const sk=recordMatch(g,won,o,(W.bal-b0)-bet,LAST_XP);const W2=won&&!o.tie;
@@ -1819,7 +1824,7 @@ K.games.pisti.rules=()=>`<h3>Pişti</h3><ul>
 <li>Yerde tek kart varken aynısını atarsan <b>Pişti</b>: 10 puan. Vale'ye Vale ile Pişti: 20 puan.</li>
 <li>Eller bitince deste bitene kadar yeniden 4'er kart dağıtılır. Yerde kalanlar son alan oyuncuya gider.</li>
 <li>Puanlar: As 1, Vale 1, Sinek 2'li 2, Karo 10'lu 3, en çok kart toplayan 3 puan.</li>
-<li>${TARGET} puana ilk ulaşan kazanır.</li><li><b>Salonlar ve çip:</b> Dört oyun tek çip bakiyesini kullanır. Pratik salonu ücretsizdir; Çaylak, Esnaf, Ağa ve Paşa salonlarında her oyuncu sabit bir bahis koyar, havuz %5 kesintiden sonra kazanana (ya da kazanan takıma) gider. Çipler yalnızca oyun içinde kullanılır, paraya çevrilemez.</li><li><b>Eşli Pişti:</b> 4 kişi oynanır, karşındaki oyuncu ortağındır. Toplanan kartlar ve puanlar takımca sayılır.</li></ul>`;
+<li>${TARGET} puana ilk ulaşan kazanır.</li><li><b>Salonlar ve çip:</b> Dört oyun tek çip bakiyesini kullanır. Çaylak, Esnaf, Ağa, Paşa ve Sultan salonlarında her oyuncu sabit bir bahis koyar, havuz %5 kesintiden sonra kazanana (ya da kazanan takıma) gider. Çipler yalnızca oyun içinde kullanılır, paraya çevrilemez.</li><li><b>Eşli Pişti:</b> 4 kişi oynanır, karşındaki oyuncu ortağındır. Toplanan kartlar ve puanlar takımca sayılır.</li></ul>`;
 const STEPS={pisti:['Elindeki kartlardan birini ortaya at.','Attığın kart yerdeki üst kartla aynıysa ya da Vale ise yığını alırsın.','Tek kartlık yığını aynı kartla alırsan Pişti (10 puan), Vale ile Vale piştisi (20 puan).','151 puana ilk ulaşan kazanır.'],
  batak:['İhale: bu elde kaç el alacağını söyle ya da pas geç.','En yüksek ihaleyi veren kozu seçer ve ilk kartı atar.','Yerdeki renge uy ve elinden geliyorsa yükselt; o renk yoksa koz at.','İhaleni tutarsan aldığın el kadar puan alırsın, tutamazsan ihalen kadar eksi yazarsın.'],
  papaz:['Elindeki eş kartları (çiftleri) ortaya at.','Sıran gelince soldaki oyuncunun kapalı kartlarından birini çek.','Çektiğin kart elindekiyle çift olursa onu da at.','Kartları biten kurtulur; Papaz elinde kalan kaybeder.'],
@@ -1838,6 +1843,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='play'&&g.modes&&b.dataset.m===undefined){{const lm=LS.get('mode_'+id,null);openOv(`<h2>${g.name} Masası</h2><div class="mcards">${g.modes.map(o=>`<button class="mcd${o.m===lm?' last':''}" data-act="play" data-g="${id}" data-m="${o.m}" aria-label="${o.label} ${g.name}"><span class="ma">${modeArt(id,o)}</span><b>${o.label}</b></button>`).join('')}</div><div class="row"><button class="obtn" data-act="close">Vazgeç</button></div>`)}return}
   if(g.modes){const m=b.dataset.m!==undefined?+b.dataset.m:LS.get('mode_'+id,g.modes[0].m);g.mode=m;LS.set('mode_'+id,m)}
   let bet=b.dataset.bet!==undefined?+b.dataset.bet:(a==='quick'?LS.get('bet_'+id,null):null);
+   if(a==='quick'&&b.dataset.bet===undefined){const t0=TABLES.find(t=>t[0]===bet);if(!t0||!tblOk(t0)){const lf=ligFor(W.bal);if(lf&&W.bal>=lf)bet=lf}}
   const tb=TABLES.find(t=>t[0]===bet);if(bet===null||!tb||!tblOk(tb)){chooseTable(id,g.modes?g.mode:undefined);return}
   if(b.classList.contains('no')||!goOk())return;
   if(W.escrow){W.forfeit('Önceki maç yarıda kaldı')}
@@ -2799,7 +2805,7 @@ initUI();
 /* ---------- ONLINE (Supabase) ---------- */
 const SB_URL='https://pogvjvlgitrgszzkenym.supabase.co',SB_KEY='sb_publishable_BxlqBUz3WE8TdyGTwPbjGw_TU--X3gQ';
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0};
-const ERR={giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
+const ERR={lig_disi:'Çipin bu salonun aralığında değil',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
  yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
  islenmez:'Bu taş buraya işlenmez',son_tas:'Son taşını atarak bitirmelisin',cakisma:'Bir saniye, masa güncelleniyor',net:'İnternet bağlantısı yok',masa_yok:'Masa bulunamadı'};
 const errT=e=>ERR[e]||('Hata: '+e);
@@ -2815,21 +2821,22 @@ async function call(b){const {data,error}=await NET.sb.functions.invoke('okey',{
  if(error){let m='net';try{m=(await error.context.json()).err||m}catch(_){}throw m}if(data&&data.err)throw data.err;return data}
 async function rs(){const {data,error}=await NET.sb.rpc('room_state',{p_room:NET.room});if(error)throw error.message;return data}
 
-const MODE_N=['Normal','101','Katlamalı'],SAL=[[0,'Pratik'],[1000,'Çaylak'],[5000,'Esnaf'],[20000,'Ağa'],[50000,'Paşa']];
+const MODE_N=['Normal','101','Katlamalı'],SAL=[[5000,'Çaylak'],[10000,'Esnaf'],[20000,'Ağa'],[50000,'Paşa'],[100000,'Sultan']];
 function lobbyHTML(){const m=NET.me;
  return `<h2>Online Okey</h2><div style="text-align:center;margin:-4px 0 10px;font-weight:800">${esc(m.name)} <small style="opacity:.7">${m.pid}</small> · Online çip: <b style="color:var(--gold)">${K.fmt(m.bal)}</b></div>
  <div class="onrow">${MODE_N.map((x,i)=>`<button class="onb${NET.mode===i?' on':''}" data-on="mode" data-v="${i}">${x}</button>`).join('')}</div>
- <div class="onrow">${SAL.map(([b,n])=>`<button class="onb${NET.bet===b?' on':''}" data-on="bet" data-v="${b}">${n}<small>${b?K.fmt(b):'bedava'}</small></button>`).join('')}</div>
+ <div class="onrow">${SAL.map(([b,n])=>`<button class="onb${NET.bet===b?' on':''}${K.ligOk(m.bal,b)?'':' dim'}" data-on="bet" data-v="${b}">${n}<small>${K.fmt(b)}</small></button>`).join('')}</div>
+ <div style="text-align:center;font-size:12.5px;opacity:.85;margin-top:-2px">${m.bal<5000?'Online çipin 5.000\'in altında. Masaya oturamazsın.':K.ligOk(m.bal,NET.bet)?'Hızlı oyunda sadece kendi ligindeki oyuncularla eşleşirsin.':'Bu salon senin ligin değil: sadece özel masa kurabilirsin.'}</div>
  <div class="row" style="margin-top:12px"><button class="gbtn" data-on="quick">Hızlı oyun</button><button class="obtn" data-on="create">Özel masa kur</button></div>
  <div class="onrow" style="margin-top:12px"><input id="onCode" maxlength="5" placeholder="Davet kodu" autocomplete="off" style="text-transform:uppercase"><button class="obtn" data-on="join">Katıl</button></div>
  ${m.room?`<div class="row"><button class="gbtn" data-on="resume">Masana dön</button></div>`:''}
  <div class="row"><button class="obtn" data-act="close">Kapat</button></div>`}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function online(){K.openOv('<h2>Online</h2><p style="text-align:center">Sunucuya bağlanılıyor…</p>');
- try{await netInit();K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">Bağlanılamadı: ${esc(errT(e))}</p><div class="row"><button class="obtn" data-act="close">Kapat</button></div>`)}}
+ try{await netInit();if(!NET.betSet||NET.me.bal<NET.bet)NET.bet=K.ligFor(NET.me.bal)||5000;K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">Bağlanılamadı: ${esc(errT(e))}</p><div class="row"><button class="obtn" data-act="close">Kapat</button></div>`)}}
 function waitHTML(s){const n=s.seats.filter(Boolean).length,host=NET.me&&s.host&&s.seats[s.me]&&s.seats[s.me].uid===s.host;
  const left=Math.max(0,Math.ceil((12000-(s.now-s.created))/1000));
- return `<h2>${s.priv?'Özel masa':'Masa doluyor'}</h2><div style="text-align:center;margin:-4px 0 10px">${MODE_N[s.mode]} Okey · ${s.bet?K.fmt(s.bet)+' çip':'Pratik'}</div>
+ return `<h2>${s.priv?'Özel masa':'Masa doluyor'}</h2><div style="text-align:center;margin:-4px 0 10px">${MODE_N[s.mode]} Okey · ${K.fmt(s.bet)} çip</div>
  ${s.priv?`<div style="text-align:center;font-size:15px">Davet kodu: <b style="font-size:26px;letter-spacing:3px;color:var(--gold)">${s.code}</b> <button class="obtn" data-on="share" style="padding:4px 12px;font-size:14px">Paylaş</button></div>`:''}
  <div class="onseats">${s.seats.map((x,i)=>`<div class="${x?'f':''}"><i style="background-image:url(img/av/${x?esc(x.av):'e1'}.jpg)"></i><b>${x?esc(x.name):'Bekleniyor…'}</b>${i===s.me?'<small>sen</small>':''}</div>`).join('')}</div>
  <p style="text-align:center;font-size:13px;opacity:.85">${s.priv?(host?'Arkadaşların gelince Başlat\'a bas. Boş koltuklara bot oturur.':'Masa sahibinin başlatması bekleniyor…'):`${n}/4 oyuncu · ${left?left+' sn sonra boş koltuklara bot oturur':'Başlıyor…'}`}</p>
@@ -2897,13 +2904,13 @@ async function netLeave(){const r=NET.room;NET.room=null;clearTimeout(NET.timer)
 function buzz(p){try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(_){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!b)return;const a=b.dataset.on;
  if(a==='mode'){NET.mode=+b.dataset.v;K.openOv(lobbyHTML())}
- else if(a==='bet'){NET.bet=+b.dataset.v;K.openOv(lobbyHTML())}
+ else if(a==='bet'){NET.bet=+b.dataset.v;NET.betSet=1;K.openOv(lobbyHTML())}
  else if(a==='quick'||a==='create')netGo(a,{mode:NET.mode,bet:NET.bet});
  else if(a==='join'){const c=($('#onCode')||{}).value||'';if(c.trim().length<5)return K.flash('5 harfli kodu yaz');netGo('join',{code:c})}
  else if(a==='resume'){NET.room=NET.me.room;tick()}
  else if(a==='start')call({a:'start',room:NET.room}).then(tick).catch(e=>K.flash(errT(e)));
  else if(a==='leave'){netLeave();K.closeOv();K.show('menu')}
- else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(e=>K.flash(errT(e)))}
+ else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(async e=>{if(e==='lig_disi'){K.flash('Ligin değişti, yeni ligine geçiyorsun');await netLeave();NET.betSet=0;K.games.okey.online()}else K.flash(errT(e))})}
  else if(a==='share'){const t=`Mahalle Kahvesi'nde Okey masama gel! Davet kodu: ${$('#box b')?.textContent||''}\nhttps://panzer7159.github.io/mahalle-kahvesi/`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);K.flash('Kopyalandı')}}});
 
 K.games.okey={name:'Okey',online,isNet:()=>!!O.net,fb:(k,m,i)=>{if(NET.sb)NET.sb.rpc('send_feedback',{p_kind:k,p_msg:m,p_info:i}).then(()=>{},()=>{})},modes:[{m:0,label:'Normal',ic:'7',sub:'Klasik Okey: 14 taşı perlere ya da 7 çifte tamamla, son taşı at'},{m:1,label:'101',ic:'101',sub:'21 taş. 101 puanla aç, perlere işle. El sonunda en az cezası olan kazanır'},{m:3,label:'Eşli 101',ic:'101',sub:'Fadime Teyze ortağın: ikinizin cezası toplanır, takım kazanır'},{m:2,label:'Katlamalı 101',ic:'↑101',sub:'101 gibi, ama her açılış öncekini geçmeli: 120 açıldıysa sıradaki en az 121 ister'}],
@@ -3028,11 +3035,11 @@ const MSG=[['🤝','Hayırlı oyunlar!'],['🃏','Dağıt usta!'],['♠️','Eli
 const MREP=[['Hayırlı oyunlar evlat!','Sana da hayırlı olsun.','Eyvallah, bol şans!'],['Dağıttık bile, hadi bakalım!','Sabır evlat, sabır.','Kartlar yolda!'],['Senin de elin bereketli olsun.','Amin, amin!','Bereket bizden yana bugün.'],['Racon keselim de görelim!','Bu masada racon bende.','Hadi bakalım, kim kimi kesecek?'],['Eyvallah, sağ ol!','Daha neler göreceksin.','Ustadan öğrendik.'],['Bakarız bakarız…','O kadar emin olma!','Masa kimin, el sonunda belli olur.'],['Şans değil, ustalık!','Kart adamı tanımaz.','Hehe, alışacaksın.'],['Aynen öyle!','Pes eden kahvehaneye gelmesin.','Daha yeni başlıyoruz!'],['Oo çaylar senden, eyvallah!','Allah razı olsun.','Tavşan kanı olsun ama!'],['Olur, bir el daha!','Rövanş da veririz, merak etme.','Çay demlensin, oynarız.'],['Aleyküm selam evlat','Aleyküm selam, hoş geldin','Ve aleyküm selam!'],['Sağ ol yavrum','Eyvallah','Sana da kolay gelsin']];
 const RX=[['cay','Çay keyfi!','Oh be, demi tam yerinde.'],['kahkaha','Kahkaha!','Hahaha!'],['eyvah','Eyvah!','O el bizdeydi…'],['usta','Usta işi!','Ellerine sağlık!'],['alkis','Alkış!','Bravo, bravo!'],['vaybe','Vay be!','Bunu beklemiyordum!'],['dusun','Düşünüyorum…','Hmm, bakalım…'],['sinir','Sinir oldum!','Olmaz böyle şey!']];
 const RXREP={kahkaha:['eyvah','sinir'],eyvah:['kahkaha','usta'],usta:['alkis','cay'],alkis:['usta','cay'],vaybe:['kahkaha','dusun'],dusun:['dusun','cay'],sinir:['kahkaha','cay'],cay:['cay','usta']};
-const IKRAM=[{k:'cay',n:'İnce Belli Çay',d:'Kahvehanenin klasiği, sohbetin yoldaşı.',p:200,cap:'İnce belli çay, sohbetin demidir!'},
- {k:'demli',n:'Demli Çay',d:'Koyu, sert ve tavşan kanı… Ustaların tercihi.',p:350,cap:'Koyu dem, usta oyuna yakışır!'},
- {k:'kahve',n:'Türk Kahvesi',d:'Bol köpüklü, kırk yıl hatırı olan.',p:500,cap:'Bol köpüklü, keyifli bir mola!'},
- {k:'serbet',n:'Osmanlı Şerbeti',d:'Saraylardan gelen serinlik ve lezzet.',p:900,cap:'Saraylardan gelen serinlik ve lezzet!'},
- {k:'kimiz',n:'Kımız',d:'Bozkırın kadim içeceği. Ustalara yakışır!',p:3000,cap:'Bozkırın kadim içeceği, masa dostluğuna şeref katar!',top:1}];
+const IKRAM=[{k:'cay',n:'İnce Belli Çay',d:'Kahvehanenin klasiği, sohbetin yoldaşı.',p:1000,cap:'İnce belli çay, sohbetin demidir!'},
+ {k:'demli',n:'Demli Çay',d:'Koyu, sert ve tavşan kanı… Ustaların tercihi.',p:1750,cap:'Koyu dem, usta oyuna yakışır!'},
+ {k:'kahve',n:'Türk Kahvesi',d:'Bol köpüklü, kırk yıl hatırı olan.',p:2500,cap:'Bol köpüklü, keyifli bir mola!'},
+ {k:'serbet',n:'Osmanlı Şerbeti',d:'Saraylardan gelen serinlik ve lezzet.',p:4500,cap:'Saraylardan gelen serinlik ve lezzet!'},
+ {k:'kimiz',n:'Kımız',d:'Bozkırın kadim içeceği. Ustalara yakışır!',p:15000,cap:'Bozkırın kadim içeceği, masa dostluğuna şeref katar!',top:1}];
 const IKTHX={cay:['Eyvallah, sağ olasın!','Ellerine sağlık yavrum.','Tavşan kanı, tam istediğim gibi.'],demli:['Oh, tam demli!','Ustaların çayı bu işte.','Eyvallah evlat!'],kahve:['Kırk yıl hatırı var bunun!','Köpüğü de yerinde, eyvallah.','Falına da bakarız sonra!'],serbet:['Saray şerbeti ha! Eyvallah.','Mis gibi, serinletti.','Ellerine sağlık, ne güzel oldu.'],kimiz:['Kımız mı?! Bozkırın içeceği, eyvallah!','Ata yadigârı… Allah razı olsun.','Bu ikram unutulmaz evlat!']};
 let pop=null,lastTea=0,sheetTab='msg';
 function closePop(){if(pop){pop.remove();pop=null}}
