@@ -3131,7 +3131,10 @@ const busy=()=>K.paused||$('#ov').classList.contains('on');
 let gen=0;const T=(f,ms)=>{const g=gen;setTimeout(()=>{if(g===gen&&scrOn()&&scrOn().id!=='menu')f()},ms)};
 
 /* Masadaki kişiler: kim, nerede oturuyor, çayı nereye konur */
-function seats(){const id=gid(),q=s=>$(s);
+/* Online masada bot replikleri olmasın: karşıdakiler gerçek oyuncu */
+const onlineNow=()=>['okey','batak','pisti'].some(k=>{const g=K.games[k];return g&&g.isNet&&g.isNet()});
+function seats(){const r=seats0();if(r&&onlineNow())r.bots=[];return r}
+function seats0(){const id=gid(),q=s=>$(s);
  if(id==='pisti'){if(K.games.pisti.mode==4)return {me:{el:q('#pM'),tea:'r'},bots:[{w:'f',el:q('#tgT'),tea:'r'},{w:'k',el:q('#tgL'),tea:'u'},{w:'h',el:q('#tgR'),tea:'u'}]};
   return {me:{el:q('#pM'),tea:'r'},bots:[{w:'h',el:q('#oppH'),tea:'r'}]}}
  if(id==='batak')return {me:{el:q('#bt0 .bt-nm')||q('#bt0'),tea:'r'},bots:[{w:'h',el:q('#bt1 .bt-nm')||q('#bt1'),tea:'u'},{w:'f',el:q('#bt2 .bt-nm')||q('#bt2'),tea:'r'},{w:'k',el:q('#bt3 .bt-nm')||q('#bt3'),tea:'u'}]};
