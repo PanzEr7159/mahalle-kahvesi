@@ -2803,7 +2803,10 @@ function renderBar(disPh){const b=[];
   if(sidePend()){const can=st.open[0]?usable(0,st.sideT):!!openPlan(H);b.unshift(`<button data-ok="geri" class="${can?'':'go'}">Geri bırak</button>`)}
   else if(O.sel!==null)b.push('<button data-ok="at">At</button>')}
  $('#okBar').innerHTML=b.join('')}
-function spos(el){let x=0,y=0,e=el;const root=$('#okey');while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x,y,w:el.offsetWidth,h:el.offsetHeight}}
+function spos0(el){let x=0,y=0,e=el;const root=$('#okey');while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return {x,y,w:el.offsetWidth,h:el.offsetHeight}}
+/* Ekranda gerçekte göründüğü yer (büyüyen ıstaka, kaydırılan deste gibi dönüşümler dahil), masa koordinatında */
+function toLocal(cx,cy){const r=$('#okey').getBoundingClientRect(),v=window.__view||{s:1,port:false};return v.port?{x:(cy-r.top)/v.s,y:(r.right-cx)/v.s}:{x:(cx-r.left)/v.s,y:(cy-r.top)/v.s}}
+function spos(el){const q=el.getBoundingClientRect();if(!q.width&&!q.height)return spos0(el);const c=toLocal(q.left+q.width/2,q.top+q.height/2),w=el.offsetWidth,h=el.offsetHeight;return {x:c.x-w/2,y:c.y-h/2,w,h}}
 function fly(html,from,to,ms,cb){const ok=$('#okey'),a=from.nodeType?spos(from):from,b=to.nodeType?spos(to):to,d=document.createElement('div');d.className='okfly';d.innerHTML=html;
  ok.appendChild(d);d.style.left=(a.x+a.w/2-d.offsetWidth/2)+'px';d.style.top=(a.y+a.h/2-d.offsetHeight/2)+'px';void d.offsetWidth;const t=K.sp(ms);d.style.transitionDuration=t+'ms';
  d.style.transform=`translate(${b.x+b.w/2-a.x-a.w/2}px,${b.y+b.h/2-a.y-a.h/2}px)`;setTimeout(()=>{d.remove();cb&&cb()},t)}
@@ -2973,7 +2976,7 @@ function initUI(){const ok=$('#okey'),rack=$('#okRack');
   D={id:+el.dataset.id,el,x0:e.clientX,y0:e.clientY,drag:false,g:null,o:spos(el)};try{rack.setPointerCapture(e.pointerId)}catch(_){}});
  rack.addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x0,dy=e.clientY-D.y0;
   if(!D.drag){if(Math.hypot(dx,dy)<8)return;D.drag=true;const t=byId(D.id);if(!t){D=null;return}
-   D.g=document.createElement('div');D.g.className='okghost';D.g.innerHTML=tileH(t);D.g.style.left=D.o.x+'px';D.g.style.top=D.o.y+'px';ok.appendChild(D.g);D.el.classList.add('drag');if(canDis())$('#okD0').classList.add('drop')}
+   O.sel=null;rack.querySelectorAll('.otl.sel').forEach(x=>x.classList.remove('sel'));D.g=document.createElement('div');D.g.className='okghost';D.g.innerHTML=tileH(t);D.g.style.left=D.o.x+'px';D.g.style.top=D.o.y+'px';ok.appendChild(D.g);D.el.classList.add('drag');if(canDis())$('#okD0').classList.add('drop')}
   const v=window.__view||{s:1,port:false},lx=v.port?dy/v.s:dx/v.s,ly=v.port?-dx/v.s:dy/v.s;
   D.g.style.left=(D.o.x+lx)+'px';D.g.style.top=(D.o.y+ly)+'px';O.drag=true;
   ok.querySelectorAll('.oks.tgt').forEach(x=>x.classList.remove('tgt'));const sl=slotNear(D.g);if(sl)sl.classList.add('tgt')});
@@ -2983,7 +2986,7 @@ function initUI(){const ok=$('#okey'),rack=$('#okRack');
    O.sel=O.sel===d.id?null:d.id;K.SND.play('click');render();const tt=O.sel!==null&&byId(O.sel);if(tt&&isJ(tt))msg(O.m?'Bu okey taşı! Atarsan +101 ceza yazarsın':'Bu okey taşı! Atarsan rakibin işine yarar');else if(tt&&O.m&&st.melds.some(m=>fits(tt,m)))msg('Bu taş işlek! Atarsan +101 ceza yazarsın');return}
   const near=e.type==='pointercancel'?null:slotNear(d.g);O.drag=false;d.g.remove();d.el.classList.remove('drag');$('#okD0').classList.remove('drop');const tg=e.type==='pointercancel'?null:document.elementFromPoint(e.clientX,e.clientY);
   const sl=near||(tg&&tg.closest('.oks')),dis=tg&&tg.closest('#okD0'),mid=tg&&tg.closest('#okBoard,#okSide'),ml=tg&&tg.closest('.okm');
-  if(sl){moveTo(d.id,+sl.dataset.s);K.SND.play('checker');render();return}
+  if(sl){O.sel=null;moveTo(d.id,+sl.dataset.s);K.SND.play('checker');render();return}
   if(dis&&canDis()){meDiscard(d.id);render();return}
   if(mid&&canDis()&&!O.m){meFinish(d.id);render();return}
   if(ml&&canDis()){if(!meProcess(d.id,+ml.dataset.mi))render();return}
