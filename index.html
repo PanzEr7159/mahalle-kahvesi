@@ -874,6 +874,64 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .okpen td:nth-child(n+2){text-align:center}
 .okpen tr.me td{color:var(--gold)}
 .okpen tr.best td:first-child::after{content:" ★";color:var(--gold)}
+/* ================= SADE TARZ (bordo çuha, düz taşlar) ================= */
+#okey{background:radial-gradient(ellipse at 50% 42%,#8a2e3e 0%,#6c1f2e 55%,#4a1320 100%)}
+#okey::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:5px 5px}
+#okey::before{background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.35))}
+/* taşlar: düz beyaz, kalın rakam */
+.otl{background:#fcfbf7;border-radius:6px;box-shadow:0 2px 0 #cfc8b8,0 3px 5px rgba(0,0,0,.35);font-family:'Arial Black',Arial,Helvetica,sans-serif;letter-spacing:-1px}
+.otl b{text-shadow:none}
+.otl i{background:transparent;border:2px solid #d8d2c3;box-shadow:none;box-sizing:border-box}
+.otl.c0{color:#d62a2a}.otl.c1{color:#e8a200}.otl.c2{color:#1f6fd1}.otl.c3{color:#1d1d1d}
+.otl.isl i{background:#d62a2a;border-color:#d62a2a;box-shadow:none}
+.otl.jb{background:#fcfbf7}.otl.jb::before{inset:5px;border:2px solid #e3c46a;border-radius:5px;background:none}.otl.jb b{color:#d9a21c;text-shadow:none}
+.otl.bk{background:#f3efe4}.otl.bk::before{border:2px solid #d8cdb2;background:repeating-linear-gradient(45deg,rgba(150,120,70,.12) 0 4px,transparent 4px 8px)}
+.otl.sm,.otl.xs,.otl.mb{box-shadow:0 1.5px 0 #cfc8b8,0 2px 3px rgba(0,0,0,.35)!important}
+.otl.sel{box-shadow:0 0 0 3px #ffd84a,0 2px 0 #cfc8b8,0 10px 14px rgba(0,0,0,.45)}
+/* ıstaka: ince açık ahşap */
+#okRack{background:linear-gradient(#c58c52,#a06a36 60%,#86552a);border:none;border-radius:10px;box-shadow:0 2px 0 #e0ad73 inset,0 -3px 0 #6a4220 inset,0 8px 16px rgba(0,0,0,.45)}
+.okr{border-bottom:5px solid #6f4521;background:none}
+/* üst tabela sade */
+#okBan .pl{display:none}
+#okBan .pl::before,#okBan .pl::after{display:none}
+#okBan .rb{background:#2b0d14;border:1px solid rgba(255,255,255,.3);clip-path:none;border-radius:999px;color:#fff;box-shadow:none}
+/* orta alan: çerçevesiz */
+#okBoard{border:none;background:none;box-shadow:none}
+#okBoard::before{display:none}
+.okh svg.wm{display:none}
+.okh+.okh{border-left:1.5px dashed rgba(255,255,255,.16)}#okey:not(.m101) .okh+.okh{border-left:none}
+.okh>i{color:rgba(255,255,255,.35)}
+.okm{background:rgba(0,0,0,.14);border-bottom-width:2px}
+#okEmpty{color:rgba(255,255,255,.7)}
+/* oyuncu kartları: kenarda dikey kartlar */
+.okp .oav{border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(0,0,0,.45);border-radius:10px}
+.okp .okpi{background:rgba(25,6,12,.72);border:1px solid rgba(255,255,255,.2);border-radius:10px;box-shadow:none}
+.okp .ok-nm{color:#fff}.okp .oks2{color:#e8d9c0}
+.okp.turn .oav{box-shadow:0 0 0 3px #ffd84a,0 0 16px #ffd84a}
+.okp.turn .okpi{border-color:#ffd84a;box-shadow:0 0 10px rgba(255,216,74,.5)}
+#ok1,#ok3{top:150px}#ok1 .oav,#ok3 .oav{width:58px;height:58px}
+#ok1 .okpi,#ok3 .okpi{margin-top:-8px;padding:10px 3px 5px}
+.okem{display:none}
+#ok2 .oav,#ok0 .oav{border-radius:50%}
+/* atılan taş yerleri */
+.okd{border:1.5px solid rgba(255,255,255,.22);background:rgba(0,0,0,.16);border-radius:8px}
+.okd::before{color:rgba(255,255,255,.22);font-size:34px}
+.okd.hot{border-color:#ffd84a;box-shadow:0 0 14px rgba(255,216,74,.6)}
+.okd em{color:rgba(255,255,255,.75)}
+/* sağ panel, bilgi ve düğmeler */
+.okpl{border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.okpl.p0{background:rgba(0,0,0,.35)}.okpl.p1{background:#2e7d4f}.okpl.p2{background:#b3343c}.okpl.p3{background:#2d5fa8}
+#okGos,#okDeck{color:rgba(255,255,255,.8)}
+#okDeck span{color:#8a7040}
+#okDeck.hot .otl{box-shadow:0 0 0 3px #ffd84a,0 0 14px #ffd84a}
+#okInfo,#okStat div,#okBar button,#okMsg span{background:rgba(25,6,12,.78);border:1px solid rgba(255,255,255,.22);color:#fff}
+#okStat div.ok{border-color:#ffd84a;box-shadow:0 0 8px rgba(255,216,74,.6)}
+#okBar button.go{background:#ffd84a;color:#3a1a00;border-color:#fff3b0}
+.okbig{background:rgba(25,6,12,.6);border:1.5px solid rgba(255,255,255,.3);box-shadow:0 4px 10px rgba(0,0,0,.35);border-radius:12px}
+.okbig b{font-family:Arial,Helvetica,sans-serif;color:#fff;text-shadow:none;font-size:15px;letter-spacing:.3px}
+.okbig .ic .otl b{color:inherit;font-family:inherit;font-size:inherit;letter-spacing:-1px}
+#okey.myturn:not(.peek) #okRack{box-shadow:0 2px 0 #e0ad73 inset,0 -3px 0 #6a4220 inset,0 0 0 3px #ffd84a,0 0 22px 4px rgba(255,216,74,.45),0 12px 22px rgba(0,0,0,.55)}
+#okTurn{color:#fff;text-shadow:0 3px 0 #4a1320,0 0 18px rgba(255,216,74,.9)}
 /* menü kutucuğu */
 .okart{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-6deg);display:flex;gap:4px;padding:8px 8px 10px;border-radius:9px;background:linear-gradient(#8a5528,#4a280e);box-shadow:0 8px 16px rgba(0,0,0,.6),inset 0 2px 0 #b88048}
 .okart .otl{width:30px;height:42px;font-size:19px;padding-top:4px;border-radius:5px}.okart .otl i{width:7px;height:7px;margin-top:4px}
