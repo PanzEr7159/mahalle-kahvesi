@@ -1770,11 +1770,11 @@ const K=window.K={get bet(){return BET},fmt,ligOk:(b,t)=>ligOk(b,t),ligFor:b=>li
   try{const sk=recordMatch(g,won,o,(W.bal-b0)-bet,LAST_XP);const W2=won&&!o.tie;
    if(W2)chalEv('rowset',sk.cur);if(W2&&bet>0)chalEv('betwin',1);if(W2&&((g==='pisti'&&K.games.pisti.mode==4)||(g==='batak'&&K.games.batak.mode==1)))chalEv('teamwin',1);if(W2&&g==='tavla'&&raw>=8)chalEv('mars',1)}catch(e){}
   try{celebrate(g,won,o,W.bal-b0,bet)}catch(e){}},tip:(id,t)=>tip(id,t),prof:()=>({name:PF.name,av:PF.av,fr:PF.fr,lv:PF.lv,title:curTitle(),id:PF.id}),avHTML:(a,f,z)=>avHTML(a,f,z),openProfile:()=>{AVS=null;openProfile()},tm:{start:cb=>tmStart(cb),done:()=>tmDone(),stop:()=>tmStop(),on:()=>!!TM.cb},cupSVG:id=>cupSVG(id),cupSel:()=>cupSt().sel,ev:(k,n,g)=>ev(k,n,g),W};
-K.games.pisti={name:'Pişti',modes:[{m:2,label:'Tekli',sub:'Sen ve 1 rakip'},{m:4,label:'Eşli',sub:'4 kişi, Fadime Teyze ortağın'}],start:()=>startGame(),cont:()=>startRound(),on:()=>G.on,stop:()=>{if(G.net)K.net.leave();G.on=false;G.net=false},netEnter:s=>pNetEnter(s),netOff:()=>pNetOff(),isNet:()=>!!G.net,
+K.games.pisti={name:'Pişti',modes:[{m:2,label:'Tekli',sub:'Sen ve 1 rakip'},{m:4,label:'Eşli',sub:'4 kişi, Fadime Teyze ortağın'}],start:()=>startGame(),cont:()=>startRound(),on:()=>G.on,stop:()=>{if(G.net)K.net.leave();G.on=false;G.net=false},netEnter:s=>pNetEnter(s),netOff:()=>pNetOff(),netHint:(h,L)=>pNetHint(h,L),isNet:()=>!!G.net,
  resume:()=>{if(pendingAI){pendingAI=false;const t=G.st.turn;doPlay(t,aiPick(G.st,t))}}};
 function startGame(){const PT=innerHeight>innerWidth,SH=PT?Math.max(960,Math.min(1240,540*innerHeight/innerWidth)):540,SH2=SH/2-35;setTimeout(()=>coach('pisti',PT?[{x:270,y:SH-110,r:140,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:270,y:SH2,r:110,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:270,y:SH2,r:110,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:92,y:SH-260,r:85,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]:[{x:480,y:452,r:110,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:480,y:262,r:80,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:480,y:262,r:80,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:115,y:470,r:80,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]),400);TARGET=151;K.cur=K.games.pisti;G.n=K.games.pisti.mode===4?4:2;G.total=[0,0];G.dealer=G.n-1;G.on=true;show('game');startRound()}
 function startRound(){closeOv();G.st=Engine.newRound(G.dealer,G.n);G.busy=false;render();SND.play('deal');maybeAI()}
-function doPlay(p,i){if(G.net){if(p===0&&!G.busy&&G.st.turn===0){tmDone();G.busy=true;render();const c=G.st.hands[0][i];G.st.hands[0].splice(i,1);G.st.pile.push({r:c.r,s:c.s});G.drop=0;render();G.drop=-1;SND.play('card');G.optim=1;K.net.act({a:'play',c:{r:c.r,s:c.s}}).catch(e=>{G.busy=false;G.netVer=-1;toast(K.net.err(e));K.net.refresh()})}return}
+function doPlay(p,i){if(G.net){if(p===0&&!G.busy&&G.st.turn===0){tmDone();G.busy=true;render();const c=G.st.hands[0][i];K.net.hint({a:'play',c:{r:c.r,s:c.s}});G.hint.add('play:'+c.r+c.s);G.st.hands[0].splice(i,1);G.st.pile.push({r:c.r,s:c.s});G.drop=0;render();G.drop=-1;SND.play('card');K.net.act({a:'play',c:{r:c.r,s:c.s}}).catch(e=>{G.busy=false;G.netVer=-1;toast(K.net.err(e));K.net.refresh()})}return}
  if(p===0)tmDone();G.busy=true;const ev=Engine.play(G.st,p,i);G.drop=p;render();G.drop=-1;SND.play('card');
  if(ev.cap){setTimeout(()=>{if(!G.on)return;
    if(p===0&&ev.pisti){K.ev('pisti');ach('pisti_ilk');if(ev.pisti===20)ach('vale_pisti')}
@@ -1824,6 +1824,11 @@ cardDrag($('#myH'),el=>el.dataset.i!=null&&!G.busy&&G.st&&G.st.turn===0,el=>doPl
 /* ---------- ONLINE PİŞTİ: durum sunucudan gelir ---------- */
 const PN0=PN.slice();
 function pNetOff(){$('#game').classList.remove('net');PN.splice(0,4,...PN0);if(!G.net)return;G.net=false;G.on=false;G.netId=null;tmStop()}
+G.hint=new Set();
+function pNetHint(h,L){const st=G.st;if(!G.net||!st||G.ended)return;const n=st.n,p=(h.seat-L.me+n)%n;if(st.turn!==p||h.a!=='play'||!h.c)return;
+ const top=st.pile[st.pile.length-1];st.hands[p].pop();st.pile.push({r:h.c.r,s:h.c.s});G.hint.add('play:'+h.c.r+h.c.s);
+ st.turn=top&&!top.down&&(h.c.r===top.r||h.c.r==='J')?-1:(p+1)%n;G.drop=p;render();G.drop=-1;SND.play('card');
+ if(st.turn===0&&!K.tm.on())tmStart(()=>K.net.tick())}
 function pNetEnter(s){const g=s.g;if(!g)return;
  if(!G.net||G.netId!==s.id){G.net=true;G.netId=s.id;G.netSeq=0;G.netVer=-1;G.ended=0;G.st=null;K.cur=K.games.pisti;K.games.pisti.mode=g.n===4?4:2;G.n=g.n;G.on=true;TARGET=151;closeOv();show('game');$('#game').classList.add('net')}
  if(s.ver===G.netVer)return;G.netVer=s.ver;
@@ -1838,8 +1843,7 @@ function pNetEnter(s){const g=s.g;if(!g)return;
   caps:T(g.capN).map(k=>Array(k).fill(0)),pisti:T(g.pisti),pc:T(g.pc),last:g.last,dealer:rot(g.dealer),turn:g.pend||g.over?-1:rot(g.turn),seen:g.seen||{},lastBy:g.lastBy>=0?rot(g.lastBy):-1};
  let cap=null,drop=-1,round=false,deal=false;
  for(const e of g.ev||[]){if(e.q<=G.netSeq)continue;G.netSeq=e.q;if(first&&e.t!=='deal')continue;
-  if(e.t==='deal'){deal=true;if(!e.more){closeOv();G.ended=0}}else if(e.t==='play')drop=rot(e.p);else if(e.t==='cap')cap=e;else if(e.t==='round')round=true}
- if(G.optim&&drop===0){drop=-1;G.optim=0}
+  if(e.t==='deal'){deal=true;if(!e.more){closeOv();G.ended=0}}else if(e.t==='play'){const k='play:'+e.c.r+e.c.s;if(G.hint.has(k)){G.hint.delete(k);drop=-1}else drop=rot(e.p)}else if(e.t==='cap')cap=e;else if(e.t==='round')round=true}
  const apply=()=>{G.st=st;G.total=T(g.total);G.busy=false;G.drop=drop;render();G.drop=-1;
   if(deal)SND.play('deal');else if(drop>0&&!cap)SND.play('card');
   if(st.turn===0&&!g.over){if(!K.tm.on())tmStart(()=>K.net.tick());if(!G.tTurn){G.tTurn=1;K.net.buzz(30)}}else{G.tTurn=0;if(K.tm.on())tmDone()}
@@ -2254,7 +2258,18 @@ function endPairs(){const st=B.st,bt=st.bidder%2,tk=[st.taken[0]+st.taken[2],st.
  <div class="row">${done?'<button class="gbtn" data-act="newgame">Devam et</button>':'<button class="gbtn" data-act="cont">Devam et</button>'}<button class="obtn" data-act="menu">Masadan kalk</button></div>`),700)}
 /* ---------- ONLINE BATAK: durum sunucudan gelir, hamleler sunucuya gider ---------- */
 B.names=[];
-async function netSend(a){B.busy=true;render();try{await K.net.act(a)}catch(e){B.busy=false;render();toast(K.net.err(e));netUI()}}
+B.hint=new Set();
+async function netSend(a){const st=B.st;
+ /* anında göster ve masadakilere haber ver */
+ try{K.net.hint(a);
+  if(a.a==='play'&&st&&st.phase==='play'&&st.turn===0){const i=st.hands[0].findIndex(x=>x.r===a.c.r&&x.s===a.c.s);if(i>=0)st.hands[0].splice(i,1);st.trick.push({p:0,c:a.c});st.turn=st.trick.length<st.n?1:-1;K.SND.play('card');B.hint.add('play:'+a.c.r+a.c.s)}
+  else if(a.a==='bid'){say(0,a.v?String(a.v):'Pas');B.hint.add('bid:0')}
+  else if(a.a==='trump'){toast(`Koz: ${a.s}`,true);B.hint.add('trump')}}catch(_){}
+ B.busy=true;render();try{await K.net.act(a)}catch(e){B.busy=false;B.netVer=-1;toast(K.net.err(e));K.net.refresh();netUI()}}
+function netHint(h,L){const st=B.st;if(!B.net||!st||B.ended)return;const n=st.n,p=(h.seat-L.me+n)%n;if(st.turn!==p)return;
+ if(h.a==='play'&&st.phase==='play'&&h.c){st.hands[p].pop();st.trick.push({p,c:h.c});st.turn=st.trick.length<n?(p+1)%n:-1;K.SND.play('card');B.hint.add('play:'+h.c.r+h.c.s);render();netUI()}
+ else if(h.a==='bid'&&st.phase==='bid'){say(p,h.v?String(h.v):'Pas');B.hint.add('bid:'+p);st.turn=-1;render();netUI()}
+ else if(h.a==='trump'&&st.phase==='trump'){toast(B.mode===3?'Koz Maça ♠':`Koz: ${h.s}`,true);B.hint.add('trump')}}
 function netOff(){$('#batak').classList.remove('net');if(!B.net)return;B.net=false;B.on=false;B.netId=null;$('#btBid').classList.remove('on');K.tm.stop()}
 function netEnter(s){const G=s.g;if(!G)return;
  if(!B.net||B.netId!==s.id){B.net=true;B.on=true;B.netId=s.id;B.netSeq=0;B.netVer=-1;B.ended=0;B.st=null;B.sel=[];K.cur=K.games.batak;K.games.batak.mode=s.mode;K.closeOv();show('batak')}
@@ -2274,11 +2289,13 @@ function netEnter(s){const G=s.g;if(!G)return;
  let collectW=null;
  for(const e of G.ev||[]){if(e.q<=B.netSeq)continue;B.netSeq=e.q;if(first&&e.t!=='deal')continue;const p=e.p!=null?rot(e.p):null;
   if(e.t==='deal'){K.SND.play('deal');if(s.mode===4)toast(st.bidder===0?'Sen 8 alacaksın, kozu sen seç':`${NM(st.bidder)} 8 alacak, kozu o seçer`)}
+  else if((e.t==='bid'||e.t==='pass')&&B.hint.has('bid:'+p)){B.hint.delete('bid:'+p)}
   else if(e.t==='bid'){if(p)say(p,String(e.b))}else if(e.t==='pass'){if(p)say(p,'Pas')}else if(e.t==='forced'){say(p,'Mecburen '+e.b)}
   else if(e.t==='kitty'){K.SND.play('deal');if(p===0)toast('Ortadaki 4 kart sende');else say(p,'Ortadakileri aldım, gömüyorum…')}
   else if(e.t==='bury'){if(p)say(p,'Gömdüm.')}
+  else if(e.t==='trump'&&B.hint.has('trump'))B.hint.delete('trump');
   else if(e.t==='trump')toast(s.mode===3?'Koz Maça ♠':`Koz: ${e.s}`,true);
-  else if(e.t==='play')K.SND.play('card');
+  else if(e.t==='play'){const k='play:'+e.c.r+e.c.s;if(B.hint.has(k))B.hint.delete(k);else K.SND.play('card')}
   else if(e.t==='collect')collectW=rot(e.w)}
  const apply=()=>{B.st=st;B.busy=false;render();netUI();
   if(G.over&&!B.ended){B.ended=1;K.tm.stop();setTimeout(()=>netResult(s),800)}};
@@ -2305,7 +2322,7 @@ function netResult(s){const G=s.g,r=G.res,me=s.me,n=G.n,rot=p=>(p-me+n)%n;
  const pay=s.bet?(won?` · <b style="color:var(--gold)">+${K.fmt(Math.floor(s.bet*n*.95/Math.max(1,r.winners.length)))} çip</b>`:tie?' · bahis iade':''):'';
  const title=tie?'Berabere':won?(s.mode===1?'Kazandınız!':r.winners.length>1?'Berabere kazandın!':'Kazandın!'):(s.mode===1?'Rakipler kazandı':`${r.winners.map(nm).join(' ve ')} kazandı`);
  K.openOv(`<h2>${title}</h2>${body}<p style="text-align:center;margin:6px 0">${r.made?'İhale tutuldu':'İhale battı'}${pay}</p><div class="row"><button class="gbtn" data-on="again">Devam et</button><button class="obtn" data-on="leave">Masadan kalk</button></div>`)}
-K.games.batak={name:'Batak',netEnter,netOff,isNet:()=>!!B.net,modes:[{m:0,label:'İhaleli',ic:'A♠',sub:'Klasik Batak. İhale aç, kozu seç'},{m:1,label:'Eşli',ic:'♥♥',sub:'Fadime Teyze ortağın, puanı beraber toplarsınız'},{m:2,label:'Gömmeli',ic:'4',sub:'İhaleyi alan ortadaki 4 kartı alır, 4 kart gömer'},{m:3,label:'Koz Maça',ic:'♠',sub:'Koz her zaman Maça'},{m:4,label:'3-5-8',ic:'8',sub:'3 kişi, 16\'şar kart: 8, 5 ve 3 el hedefi'}],start,cont:newHand,on:()=>B.on,stop:()=>{if(B.net)K.net.leave();B.on=false;B.net=false;$('#btBid').classList.remove('on')},render,
+K.games.batak={name:'Batak',netEnter,netOff,netHint,isNet:()=>!!B.net,modes:[{m:0,label:'İhaleli',ic:'A♠',sub:'Klasik Batak. İhale aç, kozu seç'},{m:1,label:'Eşli',ic:'♥♥',sub:'Fadime Teyze ortağın, puanı beraber toplarsınız'},{m:2,label:'Gömmeli',ic:'4',sub:'İhaleyi alan ortadaki 4 kartı alır, 4 kart gömer'},{m:3,label:'Koz Maça',ic:'♠',sub:'Koz her zaman Maça'},{m:4,label:'3-5-8',ic:'8',sub:'3 kişi, 16\'şar kart: 8, 5 ve 3 el hedefi'}],start,cont:newHand,on:()=>B.on,stop:()=>{if(B.net)K.net.leave();B.on=false;B.net=false;$('#btBid').classList.remove('on')},render,
  resume:()=>{const f=B.pending;B.pending=null;if(f)f()},
  rules:()=>`<h3>Batak (İhaleli)</h3><ul>
 <li>4 oyuncu, herkese 13 kart. Sırayla ihale söylenir: bu elde kaç el alacağın (en az ${MINBID}) ya da Pas.</li>
@@ -2857,8 +2874,8 @@ function endHand(w,info={}){if(O.over)return;O.over=true;O.busy=true;O.sel=null;
 /* ---------- senin hamlelerin ---------- */
 function canDraw(){return myTurn()&&st.phase==='draw'&&!O.busy&&!K.paused}
 function canDis(){return myTurn()&&st.phase==='discard'&&!O.busy&&!K.paused}
-function meDeck(){if(!canDraw())return;if(O.net)return netAct({a:'draw'});if(!st.deck.length)return endHand(-1);O.busy=true;drawDeck(0);setTimeout(()=>{O.busy=false;render();hint()},K.sp(340))}
-function meSide(){if(!canDraw())return;const pv=st.dis[3],t=pv[pv.length-1];if(!t)return;if(O.net)return netAct({a:'side'});
+function meDeck(){if(!canDraw())return;if(O.net){if(!O.busy){sendHint({a:'draw'});const sl=$('#okRack .oks:not(:has(.otl))');if(sl&&!O.noFly)fly(backH(),$('#okDeck'),sl,260);K.SND.play('checker');O.optimDraw=true}return netAct({a:'draw'})}if(!st.deck.length)return endHand(-1);O.busy=true;drawDeck(0);setTimeout(()=>{O.busy=false;render();hint()},K.sp(340))}
+function meSide(){if(!canDraw())return;const pv=st.dis[3],t=pv[pv.length-1];if(!t)return;if(O.net){if(!O.busy){sendHint({a:'side'});pv.pop();st.hands[0].push(t);if(O.wantSlot!=null&&st.rack[O.wantSlot]===null){st.rack[O.wantSlot]=t.id;O.wantSlot=null}else putSlot(t.id);K.SND.play('checker');st.phase='discard';O.optimDraw=true;render()}return netAct({a:'side'})}
  O.busy=true;drawSide(0);setTimeout(()=>{O.busy=false;render();hint()},K.sp(340))}
 function hint(){if(!O.m){const H=st.hands[0];if(H.some(t=>winN(H.filter(x=>x!==t))))msg('Elin bitiyor! Bitir tuşuna bas',3000);else msg('Bir taş seç ve at')}
  else if(sidePend()&&!st.open[0])msg(openPlan(st.hands[0])?'Soldan aldığın taşla açabilirsin: Aç tuşuna bas':`Sayın ${solve(st.hands[0],true).v}, ${BAR().p} için yetmiyor. Taşı Geri bırak ile geri koyabilirsin`,3500);
@@ -2866,7 +2883,7 @@ function hint(){if(!O.m){const H=st.hands[0];if(H.some(t=>winN(H.filter(x=>x!==t
  else if(!st.open[0]&&solve(st.hands[0],true).v>=BAR().p)msg(`Elin ${solve(st.hands[0],true).v} ediyor, ${BAR().p} barajını geçtin: açabilirsin!`,3000)}
 function meDiscard(id){if(!canDis())return;const t=byId(id);if(!t)return;if(O.net){if(sidePend())return msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);/* anında göster: taş hemen yere gitsin, sunucu cevabı sonra gelir */
   if(!O.busy){const el=$(`#okRack [data-id="${id}"]`);if(el)fly(tileH(t),el,$('#okD0'),220);K.SND.play('checker');const k=st.rack.indexOf(id);if(k>=0)st.rack[k]=null;st.hands[0]=st.hands[0].filter(x=>x.id!==id);st.dis[0].push(t);O.sel=null;O.optimDis=id}
-  return netAct({a:'discard',id})}
+  sendHint({a:'discard',id});return netAct({a:'discard',id})}
  if(sidePend()){msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);return}
  if(!O.m&&winN(st.hands[0].filter(x=>x!==t))){K.tm.done();return finishN(0,t,winN(st.hands[0].filter(x=>x!==t)))}
  K.tm.done();doDiscard(0,t)}
@@ -2945,6 +2962,7 @@ initUI();
 
 /* ---------- ONLINE (Supabase) ---------- */
 const SB_URL='https://pogvjvlgitrgszzkenym.supabase.co',SB_KEY='sb_publishable_BxlqBUz3WE8TdyGTwPbjGw_TU--X3gQ';
+O.hint=new Set();
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0,game:'okey',modeG:{okey:1,batak:0,pisti:0}};
 const GM={okey:{t:'Okey',modes:['Normal','101','Katlamalı']},batak:{t:'Batak',modes:['İhaleli','Eşli','Gömmeli','Koz Maça','3-5-8']},pisti:{t:'Pişti',modes:['Tekli','Eşli']}};
 const ERR={bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
@@ -2994,8 +3012,16 @@ function offAll(){for(const k of ['batak','pisti'])try{K.games[k].netOff()}catch
 function poll(){clearTimeout(NET.timer);let d=NET.live?2000:(O.net&&st&&st.turn===0?1200:800);if(NET.due)d=Math.min(d,NET.due);NET.due=null;NET.timer=setTimeout(tick,d)}
 /* Canlı bağlantı: sunucu masa değişince haber verir, anında çekeriz (yoklama yedek olarak sürer) */
 function sub(){const id=NET.room;if(NET.chId===id)return;unsub();if(!id||!NET.sb)return;NET.chId=id;
- try{NET.ch=NET.sb.channel('room-'+id).on('broadcast',{event:'u'},m=>kick(m&&m.payload)).subscribe(st=>{NET.live=st==='SUBSCRIBED'})}catch(_){NET.live=false}}
+ try{NET.ch=NET.sb.channel('room-'+id,{config:{broadcast:{self:false}}}).on('broadcast',{event:'u'},m=>kick(m&&m.payload)).on('broadcast',{event:'h'},m=>onHint(m&&m.payload)).subscribe(st=>{NET.live=st==='SUBSCRIBED'})}catch(_){NET.live=false}}
 function unsub(){if(NET.ch){try{NET.sb.removeChannel(NET.ch)}catch(_){}}NET.ch=null;NET.chId=null;NET.live=false}
+/* Anlık hamle: hamleyi yapan telefon, sunucuyu beklemeden masadakilere "şunu yaptım" der; herkes hemen gösterir, sunucu durumu sonra doğrular */
+function sendHint(h){try{const L=NET.last;if(NET.ch&&NET.live&&L)NET.ch.send({type:'broadcast',event:'h',payload:{...h,seat:L.me,v:L.ver,room:NET.room}})}catch(_){}}
+function onHint(h){try{const L=NET.last;if(!h||!L||h.room!==NET.room||h.v!==L.ver||h.seat===L.me)return;
+ if(NET.game==='okey')okHint(h,L);else K.games[NET.game].netHint&&K.games[NET.game].netHint(h,L)}catch(_){}}
+function okHint(h,L){if(!O.net||!st||O.over)return;const p=(h.seat-L.me+4)%4;if(st.turn!==p)return;
+ if(h.a==='discard'&&st.phase==='discard'){const t=TID(h.id);st.hands[p].pop();st.dis[p].push(t);fly(tileH(t),$('#ok'+p+' .oav'),$('#okD'+p),260);K.SND.play('checker');O.hint.add('dis:'+h.id);st.turn=(p+1)%4;st.phase='draw';render()}
+ else if(h.a==='draw'&&st.phase==='draw'&&st.deck.length){st.hands[p].push({id:-9,c:0,n:1,f:false});st.deck.length--;st.phase='discard';fly(backH(),$('#okDeck'),$('#ok'+p+' .oav'),260);K.SND.play('checker');O.hint.add('draw:'+p);render()}
+ else if(h.a==='side'&&st.phase==='draw'){const pv=st.dis[(p+3)%4];if(!pv.length)return;const t=pv.pop();st.hands[p].push({id:-9,c:0,n:1,f:false});st.phase='discard';fly(tileH(t),$('#okD'+((p+3)%4)),$('#ok'+p+' .oav'),260);K.SND.play('checker');O.hint.add('draw:'+p);render()}}
 function kick(p){NET.kicks=(NET.kicks||0)+1;const pre=p&&p.s?merge(p.s):null;if(NET.ticking){if(pre)NET.pre=pre;NET.kick=true;return}clearTimeout(NET.timer);tick(pre)}
 /* Yayınla gelen masa durumu: başkasının hamlesiyse kendi elimiz değişmez, sunucuya tekrar sormadan kullanırız */
 function merge(m){try{const L=NET.last;if(!L||m.id!==NET.room||m.id!==L.id||m.ver<=L.ver)return null;
@@ -3044,6 +3070,9 @@ function netEnter(s){const G=s.g;if(!G)return;
   if(e.t==='deal'){O.dealt=false;render();K.SND.play('deal');msg(p===0?'Sen başlıyorsun: bir taş at':`${NM[p]} başlıyor`)}
   else if(e.t==='draw'){const from=e.src==='side'?$('#okD'+((p+3)%4)):$('#okDeck');if(p)fly(e.id!=null?tileH(TID(e.id)):backH(),from,$('#ok'+p+' .oav'),300);else{const el=$(`#okRack [data-id="${[...fresh].pop()?.id}"]`);if(el&&!O.noFly)fly(backH(),from,el,300)}O.noFly=false;K.SND.play('checker')}
   else if(e.t==='dis'&&p===0&&e.id===O.optimDis){O.optimDis=null}
+  else if(e.t==='dis'&&O.hint.has('dis:'+e.id)){O.hint.delete('dis:'+e.id)}
+  else if(e.t==='draw'&&p&&O.hint.has('draw:'+p)){O.hint.delete('draw:'+p)}
+  else if(e.t==='draw'&&!p&&O.optimDraw){O.optimDraw=false}
   else if(e.t==='dis'||e.t==='fin'){const to=e.t==='fin'?$('#okDeck'):$('#okD'+p);fly(tileH(TID(e.id)),p?$('#ok'+p+' .oav'):(myPos[e.id]||$('#ok0 .oav')),to,300);K.SND.play('checker');if(e.t==='dis')buzz(15)}
   else if(e.t==='open'||e.t==='lay'){if(!e.ids||!e.ids.length)continue;const src={},av=spos($('#ok'+p+' .oav'));e.ids.forEach(id=>{src[id]=p?av:(myPos[id]||av)});O.lastAnim=animIn(e.ids.map(TID),src);
    if(e.t==='open')setTimeout(()=>toast(p?`${NM[p]} ${e.v}${e.pair?' çift':''} açtı`:`${e.v}${e.pair?' çiftle':' ile'} açtın!`),O.lastAnim)}
@@ -3086,7 +3115,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!
  else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(async e=>{if(e==='lig_disi'){K.flash('Ligin değişti, yeni ligine geçiyorsun');await netLeave();NET.betSet=0;K.games.okey.online()}else K.flash(errT(e))})}
  else if(a==='share'){const t=`Mahalle Kahvesi'nde Okey masama gel! Davet kodu: ${$('#box b')?.textContent||''}\nhttps://panzer7159.github.io/mahalle-kahvesi/`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);K.flash('Kopyalandı')}}});
 
-K.net={call:b=>call({...b,room:NET.room}),act:async b=>{const r=await call({...b,a:'act',x:b.a,room:NET.room});NET.ver=-1;feed(r)},tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
+K.net={call:b=>call({...b,room:NET.room}),act:async b=>{const r=await call({...b,a:'act',x:b.a,room:NET.room});NET.ver=-1;feed(r)},tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},hint:h=>sendHint(h),leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
 K.games.okey={name:'Okey',online,isNet:()=>!!O.net,fb:(k,m,i)=>{if(NET.sb)NET.sb.rpc('send_feedback',{p_kind:k,p_msg:m,p_info:i}).then(()=>{},()=>{})},modes:[{m:0,label:'Normal',ic:'7',sub:'Klasik Okey: 14 taşı perlere ya da 7 çifte tamamla, son taşı at'},{m:1,label:'101',ic:'101',sub:'21 taş. 101 puanla aç, perlere işle. El sonunda en az cezası olan kazanır'},{m:3,label:'Eşli 101',ic:'101',sub:'Fadime Teyze ortağın: ikinizin cezası toplanır, takım kazanır'},{m:2,label:'Katlamalı 101',ic:'↑101',sub:'101 gibi, ama her açılış öncekini geçmeli: 120 açıldıysa sıradaki en az 121 ister'}],
  start,cont:newHand,on:()=>O.on,stop:()=>{if(O.net)netLeave();O.on=false;O.wasMt=false;$('#okey').classList.remove('myturn','peek')},render,_dbg:()=>({NET,O,st,solve,winN,pairsOf,openPlan,sortPlain,render}),
  resume:()=>{const f=O.pending;O.pending=null;if(f)f()},
