@@ -1774,7 +1774,7 @@ K.games.pisti={name:'Pişti',modes:[{m:2,label:'Tekli',sub:'Sen ve 1 rakip'},{m:
  resume:()=>{if(pendingAI){pendingAI=false;const t=G.st.turn;doPlay(t,aiPick(G.st,t))}}};
 function startGame(){const PT=innerHeight>innerWidth,SH=PT?Math.max(960,Math.min(1240,540*innerHeight/innerWidth)):540,SH2=SH/2-35;setTimeout(()=>coach('pisti',PT?[{x:270,y:SH-110,r:140,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:270,y:SH2,r:110,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:270,y:SH2,r:110,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:92,y:SH-260,r:85,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]:[{x:480,y:452,r:110,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:480,y:262,r:80,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:480,y:262,r:80,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:115,y:470,r:80,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]),400);TARGET=151;K.cur=K.games.pisti;G.n=K.games.pisti.mode===4?4:2;G.total=[0,0];G.dealer=G.n-1;G.on=true;show('game');startRound()}
 function startRound(){closeOv();G.st=Engine.newRound(G.dealer,G.n);G.busy=false;render();SND.play('deal');maybeAI()}
-function doPlay(p,i){if(G.net){if(p===0&&!G.busy&&G.st.turn===0){tmDone();G.busy=true;render();const c=G.st.hands[0][i];K.net.act({a:'play',c:{r:c.r,s:c.s}}).catch(e=>{G.busy=false;render();toast(K.net.err(e))})}return}
+function doPlay(p,i){if(G.net){if(p===0&&!G.busy&&G.st.turn===0){tmDone();G.busy=true;render();const c=G.st.hands[0][i];G.st.hands[0].splice(i,1);G.st.pile.push({r:c.r,s:c.s});G.drop=0;render();G.drop=-1;SND.play('card');G.optim=1;K.net.act({a:'play',c:{r:c.r,s:c.s}}).catch(e=>{G.busy=false;G.netVer=-1;toast(K.net.err(e));K.net.refresh()})}return}
  if(p===0)tmDone();G.busy=true;const ev=Engine.play(G.st,p,i);G.drop=p;render();G.drop=-1;SND.play('card');
  if(ev.cap){setTimeout(()=>{if(!G.on)return;
    if(p===0&&ev.pisti){K.ev('pisti');ach('pisti_ilk');if(ev.pisti===20)ach('vale_pisti')}
@@ -1839,8 +1839,9 @@ function pNetEnter(s){const g=s.g;if(!g)return;
  let cap=null,drop=-1,round=false,deal=false;
  for(const e of g.ev||[]){if(e.q<=G.netSeq)continue;G.netSeq=e.q;if(first&&e.t!=='deal')continue;
   if(e.t==='deal'){deal=true;if(!e.more){closeOv();G.ended=0}}else if(e.t==='play')drop=rot(e.p);else if(e.t==='cap')cap=e;else if(e.t==='round')round=true}
+ if(G.optim&&drop===0){drop=-1;G.optim=0}
  const apply=()=>{G.st=st;G.total=T(g.total);G.busy=false;G.drop=drop;render();G.drop=-1;
-  if(deal)SND.play('deal');else if(drop>=0&&!cap)SND.play('card');
+  if(deal)SND.play('deal');else if(drop>0&&!cap)SND.play('card');
   if(st.turn===0&&!g.over){if(!K.tm.on())tmStart(()=>K.net.tick());if(!G.tTurn){G.tTurn=1;K.net.buzz(30)}}else{G.tTurn=0;if(K.tm.on())tmDone()}
   if(round&&g.sheet)pSheet(s);
   if(g.over&&!G.ended){G.ended=1;tmStop();setTimeout(()=>pFinal(s),round?2600:600)}};
@@ -2863,7 +2864,9 @@ function hint(){if(!O.m){const H=st.hands[0];if(H.some(t=>winN(H.filter(x=>x!==t
  else if(sidePend()&&!st.open[0])msg(openPlan(st.hands[0])?'Soldan aldığın taşla açabilirsin: Aç tuşuna bas':`Sayın ${solve(st.hands[0],true).v}, ${BAR().p} için yetmiyor. Taşı Geri bırak ile geri koyabilirsin`,3500);
  else if(sidePend())msg(usable(0,st.sideT)?'Soldan aldığın taşı kullan: Yere aç / İşle':'Bu taşı işleyemiyorsun: Geri bırak ile geri koy',3200);
  else if(!st.open[0]&&solve(st.hands[0],true).v>=BAR().p)msg(`Elin ${solve(st.hands[0],true).v} ediyor, ${BAR().p} barajını geçtin: açabilirsin!`,3000)}
-function meDiscard(id){if(!canDis())return;const t=byId(id);if(!t)return;if(O.net){if(sidePend())return msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);return netAct({a:'discard',id})}
+function meDiscard(id){if(!canDis())return;const t=byId(id);if(!t)return;if(O.net){if(sidePend())return msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);/* anında göster: taş hemen yere gitsin, sunucu cevabı sonra gelir */
+  if(!O.busy){const el=$(`#okRack [data-id="${id}"]`);if(el)fly(tileH(t),el,$('#okD0'),220);K.SND.play('checker');const k=st.rack.indexOf(id);if(k>=0)st.rack[k]=null;st.hands[0]=st.hands[0].filter(x=>x.id!==id);st.dis[0].push(t);O.sel=null;O.optimDis=id}
+  return netAct({a:'discard',id})}
  if(sidePend()){msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);return}
  if(!O.m&&winN(st.hands[0].filter(x=>x!==t))){K.tm.done();return finishN(0,t,winN(st.hands[0].filter(x=>x!==t)))}
  K.tm.done();doDiscard(0,t)}
@@ -3002,7 +3005,7 @@ function merge(m){try{const L=NET.last;if(!L||m.id!==NET.room||m.id!==L.id||m.ve
  const ne=(m.g.ev||[]).filter(e=>e.q>(L.g.seq||0));if(!ne.length||ne.length!==(m.g.seq-(L.g.seq||0)))return null;
  if(ne.some(e=>e.p===me||e.t==='deal'))return null;
  return {...m,me,g:{...m.g,mine:L.g.mine}}}catch(_){return null}}
-async function tick(pre){if(!NET.room){unsub();return}sub();NET.ticking=true;try{await tick0(pre)}finally{NET.ticking=false;if(NET.kick){NET.kick=false;const q=NET.pre;NET.pre=null;clearTimeout(NET.timer);setTimeout(()=>tick(q&&merge(q)?q:null),0)}}}
+async function tick(pre){if(!NET.room){unsub();return}sub();NET.ticking=true;try{await tick0(pre)}finally{NET.ticking=false;if(NET.kick){NET.kick=false;const q=NET.pre;NET.pre=null;clearTimeout(NET.timer);setTimeout(()=>tick(q&&(q.g&&q.g.mine||merge(q))?q:null),0)}}}
 async function tick0(pre){let s=pre;if(!s){try{s=await rs()}catch(e){poll();return}}
  if(s&&NET.last&&NET.last.id===s.id&&s.ver<NET.last.ver){poll();return}NET.last=s;
  if(!s){NET.room=null;unsub();K.closeOv();return}
@@ -3040,6 +3043,7 @@ function netEnter(s){const G=s.g;if(!G)return;
  for(const e of G.ev||[]){if(e.q<=NET.seq)continue;NET.seq=e.q;if(first&&e.t!=='deal')continue;const p=rot(e.p);
   if(e.t==='deal'){O.dealt=false;render();K.SND.play('deal');msg(p===0?'Sen başlıyorsun: bir taş at':`${NM[p]} başlıyor`)}
   else if(e.t==='draw'){const from=e.src==='side'?$('#okD'+((p+3)%4)):$('#okDeck');if(p)fly(e.id!=null?tileH(TID(e.id)):backH(),from,$('#ok'+p+' .oav'),300);else{const el=$(`#okRack [data-id="${[...fresh].pop()?.id}"]`);if(el&&!O.noFly)fly(backH(),from,el,300)}O.noFly=false;K.SND.play('checker')}
+  else if(e.t==='dis'&&p===0&&e.id===O.optimDis){O.optimDis=null}
   else if(e.t==='dis'||e.t==='fin'){const to=e.t==='fin'?$('#okDeck'):$('#okD'+p);fly(tileH(TID(e.id)),p?$('#ok'+p+' .oav'):(myPos[e.id]||$('#ok0 .oav')),to,300);K.SND.play('checker');if(e.t==='dis')buzz(15)}
   else if(e.t==='open'||e.t==='lay'){if(!e.ids||!e.ids.length)continue;const src={},av=spos($('#ok'+p+' .oav'));e.ids.forEach(id=>{src[id]=p?av:(myPos[id]||av)});O.lastAnim=animIn(e.ids.map(TID),src);
    if(e.t==='open')setTimeout(()=>toast(p?`${NM[p]} ${e.v}${e.pair?' çift':''} açtı`:`${e.v}${e.pair?' çiftle':' ile'} açtın!`),O.lastAnim)}
@@ -3061,7 +3065,9 @@ function netResult(s){const G=s.g,r=G.res,me=s.me,rot=p=>(p-me+4)%4;O.over=true;
  NET.sb.rpc('me',{}).then(({data})=>{if(data)NET.me=data})}
 function useHandGroups(ids,kind){const H=(ids||[]).map(TID);let G,left;if(kind==='cift'){const pr=pairsOf(H);G=pr.P;left=pr.left}else{const s=solve(H,false);G=s.melds.map(m=>m.t);left=s.left}
  NET.grp=G.map(g=>`<div>${g.map(t=>tileH(t,'sm')).join('')}</div>`).join('')+(left.length?`<div style="opacity:.6">${left.map(t=>tileH(t,'sm')).join('')}</div>`:'')}
-async function netAct(b){if(!O.net||O.busy)return;O.busy=true;render();try{await call({...b,a:'act',x:b.a,room:NET.room});K.tm.done()}catch(e){msg(errT(e),3000)}O.busy=false;NET.ver=-1;clearTimeout(NET.timer);tick()}
+async function netAct(b){if(!O.net||O.busy)return;O.busy=true;render();let r=null;try{r=await call({...b,a:'act',x:b.a,room:NET.room});K.tm.done()}catch(e){msg(errT(e),3000)}O.busy=false;NET.ver=-1;feed(r)}
+/* Hamle cevabında gelen yeni durumu doğrudan kullan (ayrıca sormadan) */
+function feed(r){const p=r&&r.s&&r.s.id===NET.room?r.s:null;if(NET.ticking){if(p)NET.pre=p;NET.kick=true;return}clearTimeout(NET.timer);tick(p)}
 async function netGo(a,extra){try{const r=await call({a,...extra});NET.room=r.room||NET.room;O.over=false;NET.wasWait=0;tick()}catch(e){const m=String(e).split('|');if(m[0]==='lig_farki'){K.openOv(`<h2>Lig farkı var!</h2><p style="text-align:center;font-size:16px">Bu masa ${LIGN(+m[1])} ligi, sen ${LIGN(K.ligFor(NET.me.bal))||'—'} ligindesin.</p><div class="row"><button class="obtn" data-on="lobby">Tamam</button></div>`);return}K.flash?K.flash(errT(e)):alert(errT(e))}}
 async function netLeave(){const r=NET.room;NET.room=null;unsub();clearTimeout(NET.timer);if(O.net){O.net=false;O.on=false}offAll();K.tm.stop();if(r)try{await call({a:'leave',room:r})}catch(_){}}
 function buzz(p){try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(_){}}
@@ -3080,7 +3086,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!
  else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(async e=>{if(e==='lig_disi'){K.flash('Ligin değişti, yeni ligine geçiyorsun');await netLeave();NET.betSet=0;K.games.okey.online()}else K.flash(errT(e))})}
  else if(a==='share'){const t=`Mahalle Kahvesi'nde Okey masama gel! Davet kodu: ${$('#box b')?.textContent||''}\nhttps://panzer7159.github.io/mahalle-kahvesi/`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);K.flash('Kopyalandı')}}});
 
-K.net={call:b=>call({...b,room:NET.room}),act:async b=>{await call({...b,a:'act',x:b.a,room:NET.room});NET.ver=-1;kick()},tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
+K.net={call:b=>call({...b,room:NET.room}),act:async b=>{const r=await call({...b,a:'act',x:b.a,room:NET.room});NET.ver=-1;feed(r)},tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
 K.games.okey={name:'Okey',online,isNet:()=>!!O.net,fb:(k,m,i)=>{if(NET.sb)NET.sb.rpc('send_feedback',{p_kind:k,p_msg:m,p_info:i}).then(()=>{},()=>{})},modes:[{m:0,label:'Normal',ic:'7',sub:'Klasik Okey: 14 taşı perlere ya da 7 çifte tamamla, son taşı at'},{m:1,label:'101',ic:'101',sub:'21 taş. 101 puanla aç, perlere işle. El sonunda en az cezası olan kazanır'},{m:3,label:'Eşli 101',ic:'101',sub:'Fadime Teyze ortağın: ikinizin cezası toplanır, takım kazanır'},{m:2,label:'Katlamalı 101',ic:'↑101',sub:'101 gibi, ama her açılış öncekini geçmeli: 120 açıldıysa sıradaki en az 121 ister'}],
  start,cont:newHand,on:()=>O.on,stop:()=>{if(O.net)netLeave();O.on=false;O.wasMt=false;$('#okey').classList.remove('myturn','peek')},render,_dbg:()=>({NET,O,st,solve,winN,pairsOf,openPlan,sortPlain,render}),
  resume:()=>{const f=O.pending;O.pending=null;if(f)f()},
