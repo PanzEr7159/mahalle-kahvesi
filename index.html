@@ -866,9 +866,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #okey.myturn.m101:not(.peek) #okBoard{opacity:1;pointer-events:auto}
 #okey.myturn.m101:not(.peek) :is(#okSide,#okD3,#okD0){transform:none}
 #okey.myturn.m101:not(.peek) #ok0{opacity:0}
-#okey.myturn.m101:not(.peek) #okStat{top:120px;left:8px}
-#okey.myturn.m101:not(.peek) .ttimer{left:850px;top:314px}
-#okey.myturn.m101:not(.peek) #okBar{top:316px;left:100px}
+/* sıra bende (101): sayım ıstakanın hemen üstünde, süre yanında, butonlar sağda */
+#okey.myturn.m101:not(.peek) #okStat{top:321px;left:84px;flex-direction:row;gap:6px}
+#okey.myturn.m101:not(.peek) #okStat div{font-size:14px;padding:4px 13px}#okey.myturn.m101:not(.peek) #okStat b{font-size:17px}
+#okey.myturn.m101:not(.peek) .ttimer{left:calc(92px + var(--stw,230px));top:319px}#okey.myturn.m101:not(.peek) .ttimer i{width:38px;height:38px}#okey.myturn.m101:not(.peek) .ttimer b{width:38px;font-size:16px}
+#okey.myturn.m101:not(.peek) #okBar{top:318px;left:616px;justify-content:flex-end}
 #okey.myturn.m101:not(.peek) #okMsg{top:58px}
 #okey .sdock{right:10px;top:8px;flex-direction:row}
 .oe{margin:-4px 0 0}.oe-sub{text-align:center;font-size:13px;font-weight:800;color:#f3e3bd;margin:-6px 0 8px}
@@ -925,7 +927,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 101: çerçeveli masa, ortadan çizgi — solda seriler, sağda çiftler ve gruplar */
 #okey.m101 #okBoard{border:2px solid rgba(233,196,106,.6);border-radius:12px;background:rgba(18,3,9,.34);box-shadow:inset 0 0 22px rgba(0,0,0,.45),0 3px 12px rgba(0,0,0,.35)}
 #okey.m101 #okBoard::before{display:block;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:22px 22px;border-radius:10px}
-#okey.m101 .okh{padding:20px 6px 6px}
+#okey.m101 .okh{padding:20px 6px 6px}#okey.m101 .okwm+.okh{flex:1.8}#okey.m101 .okh+.okh{flex:1}
+.okwm{display:none;position:absolute;left:0;top:0;bottom:0;width:64.3%;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:rgba(243,213,140,.13);text-align:center;line-height:1}
+#okey.m101 .okwm{display:flex}.okwm b{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:36px;letter-spacing:.5px;transform:rotate(-8deg);white-space:nowrap}
+.okwm span{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:20px;letter-spacing:6px;margin-top:6px;transform:rotate(-8deg)}
 #okey.m101 .okh+.okh{border-left:2px solid rgba(233,196,106,.5)}
 #okey.m101 .okh>i{top:3px;bottom:auto;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:rgba(243,213,140,.75)}
 .okm{background:rgba(0,0,0,.14);border-bottom-width:2px}
@@ -939,7 +944,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #ok1,#ok3{top:150px}#ok1 .oav,#ok3 .oav{width:58px;height:58px}
 #ok1 .okpi,#ok3 .okpi{margin-top:-8px;padding:10px 3px 5px}
 .okem{display:none}
-#ok2 .oav,#ok0 .oav{border-radius:50%}
+#ok2 .oav,#ok0 .oav,#ok1 .oav,#ok3 .oav{border-radius:50%}
+#ok1 .okpi,#ok3 .okpi{border-radius:16px}#ok1 .oav,#ok3 .oav{width:56px;height:56px}
 /* atılan taş yerleri */
 .okd{border:1.5px solid rgba(255,255,255,.22);background:rgba(0,0,0,.16);border-radius:8px}
 .okd::before{color:rgba(255,255,255,.22);font-size:34px}
@@ -973,9 +979,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <div class="okp" id="ok0"><div class="oav"></div><div class="okpi"><b class="ok-nm"></b><small class="oks2"></small><span class="oac"></span></div></div>
  <div class="okd" id="okD2"></div><div class="okd" id="okD1"></div>
  <div class="okd" id="okD3" data-ok="side"></div><div class="okd" id="okD0" data-ok="dis"></div>
- <div id="okBoard">
-  <div class="okh"><svg class="wm" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18C48 33 44 48 50 62c4 8 16 8 20 0 6-14 2-29-10-44z"/><path d="M50 62C38 58 31 44 35 29c9 8 13 19 15 33z"/><path d="M70 62c12-4 19-18 15-33-9 8-13 19-15 33z"/><path d="M60 70v40"/><path d="M60 97c-12-3-20-13-23-25 12 3 19 12 23 25z"/><path d="M60 88c12-3 20-13 23-25-12 3-19 12-23 25z"/><circle cx="60" cy="60" r="56" stroke-width="2" stroke-dasharray="2 7"/></g></svg><div class="okml" id="okMR"></div><i>Seriler</i></div>
-  <div class="okh"><svg class="wm" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18C48 33 44 48 50 62c4 8 16 8 20 0 6-14 2-29-10-44z"/><path d="M50 62C38 58 31 44 35 29c9 8 13 19 15 33z"/><path d="M70 62c12-4 19-18 15-33-9 8-13 19-15 33z"/><path d="M60 70v40"/><path d="M60 97c-12-3-20-13-23-25 12 3 19 12 23 25z"/><path d="M60 88c12-3 20-13 23-25-12 3-19 12-23 25z"/><circle cx="60" cy="60" r="56" stroke-width="2" stroke-dasharray="2 7"/></g></svg><div class="okml" id="okMS"></div><i>Çiftler · Gruplar</i></div>
+ <div id="okBoard"><div class="okwm"><b>Mahalle Kahvesi</b><span>101 Okey</span></div>
+  <div class="okh"><svg class="wm" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18C48 33 44 48 50 62c4 8 16 8 20 0 6-14 2-29-10-44z"/><path d="M50 62C38 58 31 44 35 29c9 8 13 19 15 33z"/><path d="M70 62c12-4 19-18 15-33-9 8-13 19-15 33z"/><path d="M60 70v40"/><path d="M60 97c-12-3-20-13-23-25 12 3 19 12 23 25z"/><path d="M60 88c12-3 20-13 23-25-12 3-19 12-23 25z"/><circle cx="60" cy="60" r="56" stroke-width="2" stroke-dasharray="2 7"/></g></svg><div class="okml" id="okMR"></div><i>Seriler · Gruplar</i></div>
+  <div class="okh"><svg class="wm" viewBox="0 0 120 120"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18C48 33 44 48 50 62c4 8 16 8 20 0 6-14 2-29-10-44z"/><path d="M50 62C38 58 31 44 35 29c9 8 13 19 15 33z"/><path d="M70 62c12-4 19-18 15-33-9 8-13 19-15 33z"/><path d="M60 70v40"/><path d="M60 97c-12-3-20-13-23-25 12 3 19 12 23 25z"/><path d="M60 88c12-3 20-13 23-25-12 3-19 12-23 25z"/><circle cx="60" cy="60" r="56" stroke-width="2" stroke-dasharray="2 7"/></g></svg><div class="okml" id="okMS"></div><i>Çiftler</i></div>
   <div id="okEmpty"></div>
  </div>
  <div id="okSide"><div id="okPills"></div><div id="okGos"></div><div id="okDeck" data-ok="deck"></div></div>
@@ -2816,7 +2822,7 @@ function render(){if(!st)return;turnFx();const me=K.prof?K.prof():{name:'Sen'};
  $('#okStat').innerHTML=stats().join('');
  if(O.m){const sel=O.sel!==null?byId(O.sel):null;
   const mh=(m,i,cl)=>`<div class="okm${sel&&disPh&&st.open[0]&&fits(sel,m)?' can':''}" data-mi="${i}" style="--oc:${OC[m.o]}">${m.t.map(t=>tileH(t,cl+(ANIM.hide.has(t.id)?' hid':''))).join('')}</div>`;
-  const R=[],S=[];st.melds.forEach((m,i)=>(m.k==='run'?R:S).push([m,i]));
+  const R=[],S=[];st.melds.forEach((m,i)=>(m.k==='pair'?S:R).push([m,i]));
   /* Perler kendi yarısına sığana kadar küçülür; hiçbir per kesilmez */
   const put=(el,L)=>{el.style.zoom='';for(const c of ['mb','sm','xs']){el.innerHTML=L.map(([m,i])=>mh(m,i,c)).join('');if(el.scrollHeight<=el.clientHeight+1)return}
    for(let z=.9;z>=.5&&el.scrollHeight>el.clientHeight+1;z-=.08)el.style.zoom=z.toFixed(2)};
@@ -3514,5 +3520,6 @@ function netIkram(k,local,name){const x=IKRAM.find(i=>i.k===k);if(!x)return;gen+
 K.social={say,serve,seats,sit,netSoc,netIkram,hush(){gen++;stage.querySelectorAll('.sbub').forEach(e=>e.remove())}};
 })();
 </script>
+<script>try{const st=document.getElementById('okStat'),ok=document.getElementById('okey');new ResizeObserver(()=>ok.style.setProperty('--stw',st.offsetWidth+'px')).observe(st)}catch(e){}</script>
 </body>
 </html>
