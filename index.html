@@ -251,7 +251,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #onCode{width:150px;height:42px;border-radius:12px;border:1.5px solid #c9a24a;background:#170b03;color:#f3d27a;font-size:20px;font-weight:900;text-align:center;letter-spacing:3px}
 .ondot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;vertical-align:2px}
 .onote{text-align:center;font-size:12.5px;opacity:.85;margin:2px 0 8px}
-.gls,.tops{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;padding:2px}
+.gls,.tops{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:auto;padding:2px}
+.onrow.lob{align-items:center}.onrow.lob .gbtn,.onrow.lob .obtn{padding:9px 16px;font-size:16px}.onrow.lob #onCode{width:96px;height:42px;font-size:18px;letter-spacing:2px}
+.onrow.mini .onb{min-width:0;padding:5px 10px;font-size:13px}.onrow.gm .onb{min-width:0;padding:7px 11px;font-size:14px}
 .gl{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(233,196,106,.3)}.gl>div{flex:1}.gl b{font-size:14px}.gl small{font-size:11.5px;opacity:.8}
 .glb{height:7px;border-radius:9px;background:rgba(255,255,255,.12);margin:4px 0 3px;overflow:hidden}.glb i{display:block;height:100%;background:linear-gradient(90deg,#e9c46a,#ffe08a)}
 .gl.got{opacity:.6}.glk{font-weight:900;font-size:13px;color:#8fe0b0}.glk.dim{color:#c9b48c}.gl .gbtn{padding:6px 16px;font-size:14px}
@@ -260,7 +262,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tr span{flex:1;font-weight:900;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tr span small{display:block;font-weight:700;font-size:11px;opacity:.8}
 .tr em{font-style:normal;font-weight:900;color:var(--gold);font-size:13.5px;white-space:nowrap}
 .gbtn.sm,.obtn.sm{padding:4px 10px;font-size:12px;min-width:0}
-#fPid{width:200px}
+#fPid{width:210px;height:40px;border-radius:12px;border:1.5px solid #c9a24a;background:#170b03;color:#f3d27a;font-size:16px;font-weight:900;text-align:center;letter-spacing:1px}#fPid::placeholder{color:#8a7350;font-size:12px;letter-spacing:0;font-weight:700}
+.onrow .gbtn{padding:8px 18px;font-size:16px}
 .sdock .ibtn.onl{display:none}body.isnet .sdock .ibtn.onl{display:inline-flex;align-items:center;justify-content:center}
 .wtbl{position:relative;width:330px;height:200px;margin:6px auto}
 .wfelt{position:absolute;left:78px;right:78px;top:44px;bottom:44px;border-radius:16px;background:radial-gradient(#1d6a3e,#0d3a20);border:2px solid #c9a24a99;display:flex;align-items:center;justify-content:center;font-weight:900;color:#e9c46acc;font-size:18px}
@@ -354,7 +357,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .srx{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .srx button{position:relative;padding:0 0 22px;border-radius:14px;border:2px solid #d9a845;background:#1a0e05;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.6)}
 .srx img{display:block;width:100%;aspect-ratio:216/146;object-fit:cover}
-.srx b{position:absolute;left:4px;right:4px;bottom:3px;padding:2px 2px;border-radius:999px;background:linear-gradient(#f6dc8e,#d9a845);color:#3b2207;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srx b{position:absolute;left:4px;right:4px;bottom:3px;padding:2px 2px;border-radius:999px;background:linear-gradient(#f6dc8e,#d9a845);color:#3b2207;font-size:10.5px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srx button:active{transform:scale(.95)}
 #stage.port .srx,.ssheet.narrow .srx{grid-template-columns:repeat(4,1fr)}
 .sozin{display:flex;gap:8px;margin-bottom:10px}.sozin input{flex:1;min-width:0;font-size:16px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--gold);background:#120804;color:#f6e7c6}.sozin .gbtn{padding:8px 20px;font-size:16px}
@@ -658,11 +661,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #btInfo{position:absolute;left:30px;top:24px;padding:8px 14px;border-radius:14px;background:rgba(8,30,18,.78);border:1.5px solid #e9c46a66;font-weight:800;font-size:13px;line-height:1.5}
 #btInfo b{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold)}
 #btInfo .red{color:#ff5a6e}
-#btBid{position:absolute;left:180px;right:180px;top:150px;padding:16px;border-radius:18px;background:rgba(20,10,4,.92);border:2px solid var(--gold);text-align:center;display:none;z-index:6}
+#btBid{position:absolute;left:240px;right:240px;top:150px;padding:16px;border-radius:18px;background:rgba(20,10,4,.92);border:2px solid var(--gold);text-align:center;display:none;z-index:6}
 #btBid.on{display:block}
 #btBid p{font-weight:800;margin-bottom:10px;color:#f0e2c6}
-#btBid .bb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#btBid .bb button{min-width:48px;height:44px;border-radius:10px;border:1.5px solid #e9c46a88;color:var(--gold);font-weight:900;font-size:18px;background:rgba(233,196,106,.08)}
+#btBid .bb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#btBid .bb button{min-width:44px;height:44px;border-radius:10px;border:1.5px solid #e9c46a88;color:var(--gold);font-weight:900;font-size:18px;background:rgba(233,196,106,.08)}
 #btBid .bb button.ps{min-width:90px;color:#f0e2c6}
 #btBid .bb button.su{font-size:30px;min-width:64px;height:56px;background:var(--cream);color:#151515}
 #btBid .bb button.su.r{color:#c3001f}
@@ -689,7 +692,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #tvBar{position:absolute;left:348px;top:0;width:40px;height:460px;background:linear-gradient(90deg,#3e1f0c,#6b3a1a,#3e1f0c);box-shadow:0 0 10px rgba(0,0,0,.5)}
 .tv-tri{position:absolute;width:58px;height:190px}
 .tv-hit{position:absolute;width:58px;height:228px;cursor:pointer;z-index:4}
-.tv-dst{position:absolute;width:46px;height:46px;border-radius:50%;border:3px dashed var(--gold);box-shadow:0 0 14px var(--gold);animation:pulse 1s infinite;z-index:3;pointer-events:none}
+.tv-dst{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #ffd54a;background:radial-gradient(circle,rgba(255,213,74,.7) 0 5px,rgba(255,213,74,.28) 6px,rgba(255,213,74,.12) 70%);box-shadow:0 0 0 2.5px rgba(45,18,2,.9),inset 0 0 0 2px rgba(45,18,2,.55),0 0 16px #ffd54a;animation:pulse 1s infinite;z-index:3;pointer-events:none}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .ck{position:absolute;width:50px;height:50px;border-radius:50%;z-index:3;pointer-events:none;transition:left .25s,top .25s}
 #tvIn{touch-action:none}
@@ -720,6 +723,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #tvSide{position:absolute;left:812px;top:20px;width:130px;height:500px}
 .tv-off{position:absolute;left:0;width:130px;height:150px;border-radius:12px;background:rgba(40,20,8,.85);border:2px solid #a8742e;cursor:default}
 .tv-off.dst{border-color:var(--gold);box-shadow:0 0 18px var(--gold);cursor:pointer}
+.tv-off.turn{border-color:#ffd54a;box-shadow:0 0 0 2px rgba(255,213,74,.35),0 0 16px rgba(255,213,74,.45)}
+.tv-pl{position:absolute;left:6px;right:6px;display:flex;align-items:center;gap:7px}#tvOff1 .tv-pl{top:6px}#tvOff0 .tv-pl{bottom:6px}
+.tv-pl i{width:34px;height:34px;border-radius:50%;background:#3a2410 center/cover;border:2px solid #d9a845;flex:none}
+.tv-pl span{min-width:0;font-weight:900;font-size:13px;line-height:1.15;color:#f3e3bd;overflow:hidden}.tv-pl small{display:block;font-weight:800;font-size:11px;color:#e9c46a}
+.tv-off.turn .tv-pl i{border-color:#ffd54a;box-shadow:0 0 10px #ffd54a}
+#tvMid .obtn{display:block;margin:6px auto 0}
 .tv-off b{position:absolute;left:0;right:0;font-size:12px;text-align:center;color:#e9c46a}
 .tv-off .sl{position:absolute;left:8px;width:92px;height:7px;border-radius:3px}
 #tvOff1{top:0}#tvOff1 b{bottom:4px}#tvOff0{bottom:0}#tvOff0 b{top:4px}
@@ -733,7 +742,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes roll{0%{transform:rotate(-200deg) scale(.6)}}
 #tvMid .gbtn{font-size:20px;padding:8px 18px}
 #tvMid .obtn{padding:7px 12px;font-size:13px;margin-top:6px}
-#tvScore{margin-bottom:4px;font-size:13px;font-weight:800;color:#f0e2c6}
+
 #tvMsg{position:absolute;left:24px;width:776px;top:228px;text-align:center;pointer-events:none;z-index:6}
 #tvMsg span{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(20,10,4,.85);border:1.5px solid var(--gold);color:var(--gold);font-weight:800;font-size:15px;opacity:0;transition:opacity .3s}
 #tvMsg span.on{opacity:1}
@@ -743,7 +752,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  <div id="tvMsg"><span></span></div>
  <div id="tvSide">
   <div class="tv-off" id="tvOff1" data-tv="offb"><b></b></div>
-  <div id="tvMid"><div id="tvScore"></div><div id="tvDice"></div><div id="tvBtns"></div></div>
+  <div id="tvMid"><div id="tvDice"></div><div id="tvBtns"></div></div>
   <div class="tv-off" id="tvOff0" data-tv="off"><b></b></div>
  </div>
  <button class="ibtn pause" data-act="pause" aria-label="Duraklat" style="left:394px;top:24px;width:36px;height:36px;font-size:13px;z-index:7">❚❚</button>
@@ -881,8 +890,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #okey.myturn:not(.peek) #okStat{top:470px}
 #okey.myturn:not(.peek) .ttimer{left:704px;top:478px}
 #okey.myturn:not(.peek) #okMsg{top:58px}
-#okey.myturn:not(.peek) #okCift{transform:scale(.55);transform-origin:0 100%}
-#okey.myturn:not(.peek) #okSeri{transform:scale(.55);transform-origin:100% 100%}
+#okey.myturn:not(.peek) #okCift{transform:scale(.66);transform-origin:0 100%}
+#okey.myturn:not(.peek) #okSeri{transform:scale(.66);transform-origin:100% 100%}
 #okTurn{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%) scale(.6);z-index:12;pointer-events:none;opacity:0;font-family:'Playfair Display',serif;font-weight:900;font-size:46px;color:#ffe08a;text-shadow:0 3px 0 #5a3008,0 0 22px rgba(255,200,80,.85),0 0 4px #000;white-space:nowrap}
 #okTurn.on{animation:okTurn 1.5s ease forwards}
 @keyframes okTurn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
@@ -912,6 +921,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .oe .pl{display:inline-block;min-width:72px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:900}
 .oe .pl.on{background:linear-gradient(#2f9a57,#17693a);border:1.5px solid #7fe0a2;color:#eafff0}.oe .pl.off{background:linear-gradient(#a3162c,#5a0812);border:1.5px solid #e0606e;color:#ffe3e3}
 .oe .oe-p{color:#ff8a8a}.oe .neg{color:#8fe0b0}.oe .rs{color:#e8dcc0}.oe tr.w .rs{color:#ffe08a;font-size:17px}
+.oe.cmp td{padding:2px 6px}.oe.cmp .av{width:32px;height:32px}.oe.cmp .pl{padding:2px 10px;font-size:12px}.oe.cmp .oe-sub{margin:-8px 0 4px}.oe.cmp .oe-m{margin:6px auto 2px;padding:4px 18px;font-size:17px}.oe.cmp th{font-size:12px}
+.oe tr.tm b.tp{min-width:0;font-size:inherit;color:#fbf2dc}
+.oe tr.tm td{padding:7px 10px 3px;text-align:left;font-size:13.5px;color:#f3d58c;border-bottom:1px solid rgba(233,196,106,.45)}
+.oe tr.tm td>span{display:flex;align-items:center;gap:8px}.oe tr.tm em{font-style:normal;margin-left:auto;color:#fbf2dc;font-size:13px}.oe tr.tm b{min-width:82px;text-align:right;font-size:15px}
+.oe tr.tm.w td{background:rgba(233,196,106,.24);border-radius:10px}.oe tr.tm.w b{color:#ffe08a}
+.mars-b{text-align:center;margin:-6px 0 6px}.mars-b b{display:inline-block;font-family:'Playfair Display',serif;font-weight:900;font-size:64px;line-height:1;color:#ffe08a;letter-spacing:4px;
+ text-shadow:0 0 0 #000,0 3px 0 #8a5a10,0 6px 0 #3a1a05,0 0 26px rgba(255,200,80,.8);animation:marsIn .9s cubic-bezier(.2,1.6,.4,1) both,marsGlow 1.6s .9s ease-in-out infinite}
+.mars-b p{margin:4px 0 0;font-weight:800;font-size:14px;color:#f3e3bd}
+@keyframes marsIn{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes marsGlow{50%{text-shadow:0 3px 0 #8a5a10,0 6px 0 #3a1a05,0 0 44px rgba(255,220,120,1)}}
+.ps{display:flex;align-items:stretch;gap:10px;justify-content:center;margin:4px 0 6px}.ps-vs{align-self:center;font-weight:900;font-size:22px;opacity:.6}
+.ps-s{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 10px;border-radius:16px;background:rgba(0,0,0,.28);border:1.5px solid rgba(233,196,106,.3)}
+.ps-s.ld{border-color:#ffe08a;background:rgba(233,196,106,.16)}.ps-av{width:52px;height:52px;border-radius:50%;background:#3a2410 center/cover;border:2px solid #d9a845}
+.ps-n{font-size:16px}.ps-h{font-size:13px;opacity:.85}.ps-h em{font-style:normal;font-weight:900;color:#8fe0b0}
+.ps-t{font-family:'Playfair Display',serif;font-weight:900;font-size:34px;line-height:1;color:#ffe08a}.ps-t small{font-family:Nunito,sans-serif;font-size:13px;color:#e8dcc0}
+.ps-bar{width:100%;height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.ps-bar i{display:block;height:100%;background:linear-gradient(90deg,#e9c46a,#ffe08a)}
+.ps-f{text-align:center;margin:4px 0;font-size:15px}.ps-f .up{color:#8fe0b0}.ps-f .dn{color:#ff8a8a}
+.ps-d{margin:2px auto 4px;max-width:360px;font-size:13px}.ps-d summary{text-align:center;cursor:pointer;opacity:.75;font-weight:800;list-style:none}.ps-d summary::-webkit-details-marker{display:none}.ps-d summary::after{content:' ▾'}.ps-d table{margin-top:4px}
 .oe-m{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px auto 4px;padding:7px 20px;max-width:420px;border-radius:999px;background:rgba(30,8,4,.72);border:1.5px solid rgba(233,196,106,.55);font-weight:900;font-size:19px}
 .oe-m i{width:1px;height:24px;background:rgba(233,196,106,.5)}.oe-m span{display:inline-flex;align-items:center;gap:8px}
 .oe-m .ch{width:24px;height:24px;border-radius:50%;background:repeating-conic-gradient(#e53935 0 30deg,#fff 30deg 45deg);box-shadow:inset 0 0 0 4px #c62828,0 2px 3px rgba(0,0,0,.5)}
@@ -953,12 +979,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* 101: çerçeveli masa, ortadan çizgi — solda seriler, sağda çiftler ve gruplar */
 #okey.m101 #okBoard{border:2px solid rgba(233,196,106,.6);border-radius:12px;background:rgba(18,3,9,.34);box-shadow:inset 0 0 22px rgba(0,0,0,.45),0 3px 12px rgba(0,0,0,.35)}
 #okey.m101 #okBoard::before{display:block;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:22px 22px;border-radius:10px}
-#okey.m101 .okh{padding:20px 6px 6px}#okey.m101 .okwm+.okh{flex:1.8}#okey.m101 .okh+.okh{flex:1}
+#okey.m101 .okh{padding:8px 6px 18px}#okey.m101 .okwm+.okh{flex:1.8}#okey.m101 .okh+.okh{flex:1}
 .okwm{display:none;position:absolute;left:0;top:0;bottom:0;width:64.3%;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:rgba(243,213,140,.13);text-align:center;line-height:1}
 #okey.m101 .okwm{display:flex}.okwm b{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:36px;letter-spacing:.5px;transform:rotate(-8deg);white-space:nowrap}
 .okwm span{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:20px;letter-spacing:6px;margin-top:6px;transform:rotate(-8deg)}
 #okey.m101 .okh+.okh{border-left:2px solid rgba(233,196,106,.5)}
-#okey.m101 .okh>i{top:3px;bottom:auto;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:rgba(243,213,140,.75)}
+#okey.m101 .okh>i{top:auto;bottom:3px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:rgba(243,213,140,.75)}
 .okm{background:rgba(0,0,0,.14);border-bottom-width:2px}
 #okEmpty{color:rgba(255,255,255,.7)}
 /* oyuncu kartları: kenarda dikey kartlar */
@@ -1629,7 +1655,7 @@ let wSpin=false,wTimer=0;
 function openWheel(res){if(!res&&!wSpin&&wState().pending){const m=settleSpin();if(m)res=m}
  const w=wState(),ready=wReady(),adLeft=WHEEL_AD-(w.ad.d===today()?w.ad.n:0);
  openOv(`<h2>Şans Çarkı</h2><div class="wlay"><div class="whl"><svg class="ptr" viewBox="0 0 30 40"><path d="M15 40L2 12A13 13 0 1 1 28 12Z" fill="#d0142c" stroke="#fff3c4" stroke-width="2"/><circle cx="15" cy="13" r="5" fill="#fff3c4"/></svg>${wheelSVG()}</div><div class="wR"><div class="wsub">12 saatte bir ücretsiz çevirme hakkı!</div>
- <ul class="wodds"><li>Çip: 10.000 – 50.000</li><li>XP: 150 – 400</li><li>Tavla tahtası ya da pul seti</li><li>Nadir ödül: 250.000 çip</li></ul>
+ <ul class="wodds"><li>Çip: 5.000 – 50.000</li><li>XP: 150 – 400</li><li>Nadir ödül: 250.000 çip</li></ul>
  <div id="wRes">${res?`<div class="wres">${res}</div>`:wSpin?'<div class="wres" style="font-size:18px">Çark dönüyor…</div>':''}</div>
  <div class="row wbt" ${wSpin?'style="visibility:hidden"':''}>${ready?`<button class="gbtn" data-p="spin" style="font-size:22px;padding:12px 34px">Ücretsiz Çevir</button>`:
   `${adLeft>0?`<button class="gbtn" data-p="spinad">▶ Reklam izle ve çevir (${adLeft})</button>`:''}<button class="obtn" data-act="close">Kapat</button>`}</div>
@@ -1891,7 +1917,7 @@ const K=window.K={get bet(){return BET},fmt,ligOk:(b,t)=>ligOk(b,t),ligFor:b=>li
   try{const sk=recordMatch(g,won,o,(W.bal-b0)-bet,LAST_XP);const W2=won&&!o.tie;
    if(W2)chalEv('rowset',sk.cur);if(W2&&bet>0)chalEv('betwin',1);if(W2&&((g==='pisti'&&K.games.pisti.mode==4)||(g==='batak'&&K.games.batak.mode==1)))chalEv('teamwin',1);if(W2&&g==='tavla'&&raw>=8)chalEv('mars',1)}catch(e){}
   try{celebrate(g,won,o,W.bal-b0,bet)}catch(e){}},tip:(id,t)=>tip(id,t),prof:()=>({name:PF.name,av:PF.av,fr:PF.fr,lv:PF.lv,title:curTitle(),id:PF.id}),avHTML:(a,f,z)=>avHTML(a,f,z),openProfile:()=>{AVS=null;openProfile()},tm:{start:cb=>tmStart(cb),done:()=>tmDone(),stop:()=>tmStop(),on:()=>!!TM.cb},cupSVG:id=>cupSVG(id),cupSel:()=>cupSt().sel,ev:(k,n,g)=>ev(k,n,g),W};
-K.games.pisti={name:'Pişti',modes:[{m:2,label:'Tekli',sub:'Sen ve 1 rakip'},{m:4,label:'Eşli',sub:'4 kişi, Fadime Teyze ortağın'}],start:()=>startGame(),cont:()=>startRound(),on:()=>G.on,stop:()=>{if(G.net)K.net.leave();G.on=false;G.net=false},netEnter:s=>pNetEnter(s),netOff:()=>pNetOff(),netHint:(h,L)=>pNetHint(h,L),isNet:()=>!!G.net,
+K.games.pisti={_end:()=>endRound(),name:'Pişti',modes:[{m:2,label:'Tekli',sub:'Sen ve 1 rakip'},{m:4,label:'Eşli',sub:'4 kişi, Fadime Teyze ortağın'}],start:()=>startGame(),cont:()=>startRound(),on:()=>G.on,stop:()=>{if(G.net)K.net.leave();G.on=false;G.net=false},netEnter:s=>pNetEnter(s),netOff:()=>pNetOff(),netHint:(h,L)=>pNetHint(h,L),isNet:()=>!!G.net,
  resume:()=>{if(pendingAI){pendingAI=false;const t=G.st.turn;doPlay(t,aiPick(G.st,t))}}};
 function startGame(){const PT=innerHeight>innerWidth,SH=PT?Math.max(960,Math.min(1240,540*innerHeight/innerWidth)):540,SH2=SH/2-35;setTimeout(()=>coach('pisti',PT?[{x:270,y:SH-110,r:140,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:270,y:SH2,r:110,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:270,y:SH2,r:110,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:92,y:SH-260,r:85,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]:[{x:480,y:452,r:110,t:'Bunlar senin kartların. Atmak için dokun ya da yukarı doğru sürükle.'},{x:480,y:262,r:80,t:'Attığın kart yerdeki üst kartla aynıysa ya da <b>Vale</b> ise yerdeki bütün kartları alırsın.'},{x:480,y:262,r:80,t:'Yerde tek kart varken aynısını atarsan <b>PİŞTİ</b>: 10 puan! Vale ile Pişti 20 puan.'},{x:115,y:470,r:80,t:`Puanın burada. 151 puana ilk ulaşan kazanır.`}]),400);TARGET=151;K.cur=K.games.pisti;G.n=K.games.pisti.mode===4?4:2;G.total=[0,0];G.dealer=G.n-1;G.on=true;show('game');startRound()}
 function startRound(){closeOv();G.st=Engine.newRound(G.dealer,G.n);G.busy=false;render();SND.play('deal');maybeAI()}
@@ -1976,30 +2002,32 @@ function pNetEnter(s){const g=s.g;if(!g)return;
   const pe=$('#pile');pe.classList.add('go'+(lp%2));clearTimeout(G.colT);G.colT=setTimeout(()=>{drop=-1;apply()},430)}
  else{clearTimeout(G.colT);apply()}}
 const SHEET_ROWS=[['Kart çoğunluğu','kart'],['As','as'],['Vale','vale'],['Sinek 2','sinek2'],['Karo 10','karo10'],['Pişti','pisti']];
+/* Sade el sonu: iki taraf, bu el ve toplam (151'e çubuk); ayrıntılar istenirse açılır */
+function pAv(id){const r=document.querySelector(id);if(!r)return 'none';const bb=getComputedStyle(r,'::before').backgroundImage;if(bb&&bb.includes('url'))return bb.replace(/"/g,"'");for(const e of r.querySelectorAll('*')){const b=getComputedStyle(e).backgroundImage;if(b&&b!=='none'&&b.includes('url'))return b.replace(/"/g,"'")}return 'none'}
+function psPanel(o){const T=o.target,mx=Math.max(o.tot[0],o.tot[1]),lead=o.tot[0]===o.tot[1]?-1:o.tot[0]>o.tot[1]?0:1;
+ const side=i=>`<div class="ps-s${lead===i?' ld':''}"><i class="ps-av" style="background-image:${pAv(i?'#pO':'#pM')}"></i><b class="ps-n">${o.names[i]}</b>
+  <div class="ps-h">Bu el <em>+${o.here[i]}</em></div><div class="ps-t">${o.tot[i]}<small> / ${T}</small></div><div class="ps-bar"><i style="width:${Math.min(100,Math.round(o.tot[i]/T*100))}%"></i></div></div>`;
+ const det=o.sc?`<details class="ps-d"><summary>Puan ayrıntısı</summary><table>${SHEET_ROWS.map(([l,k])=>`<tr><td>${l}</td><td>${o.sc[0][k]}</td><td>${o.sc[1][k]}</td></tr>`).join('')}</table></details>`:'';
+ return `<h2>${o.title}</h2><div class="ps">${side(0)}<span class="ps-vs">–</span>${side(1)}</div>${o.foot||''}${det}<div class="row">${o.btns}</div>`}
+
 function pSheet(s){const g=s.g,mt=s.me%2,sc=[g.sheet[mt],g.sheet[1-mt]],tot=[g.total[mt],g.total[1-mt]],A=g.n===4?'Siz':'Sen',Bn=g.n===4?'Rakipler':PN[1];
- openOv(`<h2>El bitti</h2><table><tr><td></td><td>${A}</td><td>${esc(Bn)}</td></tr>${SHEET_ROWS.map(([l,k])=>`<tr><td>${l}</td><td>${sc[0][k]}</td><td>${sc[1][k]}</td></tr>`).join('')}
- <tr><td>Bu el</td><td>${sc[0].top}</td><td>${sc[1].top}</td></tr><tr class="t"><td>Toplam (151'e)</td><td>${tot[0]}</td><td>${tot[1]}</td></tr></table>
- ${g.over?'':'<p style="text-align:center;margin:6px 0;opacity:.85">Sonraki el birazdan başlıyor…</p>'}<div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>`)}
+ openOv(psPanel({title:'El bitti',names:[A,esc(Bn)],here:[sc[0].top,sc[1].top],tot,target:151,sc,foot:g.over?'':'<p class="ps-f">Sonraki el birazdan başlıyor…</p>',btns:'<button class="obtn" data-on="leave">Masadan kalk</button>'}))}
 function pFinal(s){const g=s.g,r=g.res,won=r.winners.includes(s.me),mt=s.me%2,tot=[g.total[mt],g.total[1-mt]];
  SND.play(won?'win':'lose');if(won)K.net.buzz([40,60,40]);
  const pay=s.bet&&won?` · <b style="color:var(--gold)">+${K.fmt(Math.floor(s.bet*g.n*.95/Math.max(1,r.winners.length)))} çip</b>`:'';
- openOv(`<h2>${g.n===4?(won?'Kazandınız!':'Kaybettiniz'):(won?'Kazandın!':'Kaybettin')}</h2><table><tr><td></td><td>${g.n===4?'Siz':'Sen'}</td><td>${esc(g.n===4?'Rakipler':PN[1])}</td></tr><tr class="t"><td>Toplam</td><td>${tot[0]}</td><td>${tot[1]}</td></tr></table>
- <p style="text-align:center;margin:6px 0">151 puana ulaşıldı${pay}</p><div class="row"><button class="gbtn" data-on="again">Devam et</button><button class="obtn" data-on="leave">Masadan kalk</button></div>`)}
+ const chip=s.bet?(won?`<b class="up">+${K.fmt(Math.floor(s.bet*g.n*.95/Math.max(1,r.winners.length)))} çip</b>`:`<b class="dn">−${K.fmt(s.bet)} çip</b>`):'';
+ openOv(psPanel({title:g.n===4?(won?'Kazandınız!':'Kaybettiniz'):(won?'Kazandın!':'Kaybettin'),names:[g.n===4?'Siz':'Sen',esc(g.n===4?'Rakipler':PN[1])],here:[0,0].map((_,i)=>(g.sheet&&g.sheet[i?1-mt:mt]||{}).top||0),tot,target:151,foot:chip?`<p class="ps-f">${chip}</p>`:'',btns:'<button class="gbtn" data-on="again">Devam et</button><button class="obtn" data-on="leave">Masadan kalk</button>'}))}
 
 /* ---------- El sonu ---------- */
 function endRound(){const sc=Engine.finish(G.st);G.total[0]+=sc[0].top;G.total[1]+=sc[1].top;G.dealer=(G.dealer+1)%G.n;render();
- const rows=[['Kart çoğunluğu','kart'],['As','as'],['Vale','vale'],['Sinek 2','sinek2'],['Karo 10','karo10'],['Pişti','pisti']]
-  .map(([l,k])=>`<tr><td>${l}</td><td>${sc[0][k]}</td><td>${sc[1][k]}</td></tr>`).join('');
  const A=G.n===4?'Siz':'Sen',Bn=G.n===4?'Rakipler':'Rakip';
  const done=(G.total[0]>=TARGET||G.total[1]>=TARGET)&&G.total[0]!==G.total[1];
  let title='El bitti';
  if(done){const won=G.total[0]>G.total[1];title=G.n===4?(won?'Kazandınız!':'Kaybettiniz'):(won?'Kazandın!':'Kaybettin');SND.play(won?'win':'lose');
   K.stat('pisti',won,{perf:Math.max(-5,Math.min(10,Math.round((G.total[0]-G.total[1])/10)))});G.on=false}
- openOv(`<h2>${title}</h2><table><tr><td></td><td>${A}</td><td>${Bn}</td></tr>${rows}
-  <tr><td>Bu el</td><td>${sc[0].top}</td><td>${sc[1].top}</td></tr>
-  <tr class="t"><td>Toplam (${TARGET}'e)</td><td>${G.total[0]}</td><td>${G.total[1]}</td></tr></table>
-  <div class="row">${done?'<button class="gbtn" data-act="newgame">Devam et</button>':'<button class="gbtn" data-act="cont">Devam et</button>'}
-  <button class="obtn" data-act="menu">Masadan kalk</button></div>`)}
+ let foot='';if(done){const lr=K.lastRes&&K.lastRes();if(lr&&lr.bet)foot=`<p class="ps-f">${lr.tie?'<b>Bahis iade</b>':lr.delta>0?`<b class="up">+${K.fmt(lr.delta)} çip</b>`:`<b class="dn">−${K.fmt(lr.bet)} çip</b>`}</p>`}
+ openOv(psPanel({title,names:[A,G.n===4?Bn:esc(PN[1]||Bn)],here:[sc[0].top,sc[1].top],tot:G.total,target:TARGET,sc,foot,
+  btns:(done?'<button class="gbtn" data-act="newgame">Devam et</button>':'<button class="gbtn" data-act="cont">Devam et</button>')+'<button class="obtn" data-act="menu">Masadan kalk</button>'}))}
 
 /* ---------- Menüye dönüş: her 2. dönüşte reklam ---------- */
 const AD_EVERY=2;
@@ -2648,9 +2676,8 @@ function render(){const s=T.st;if(!s)return;
  for(const p of dsts){if(p<1||p>24)continue;const n=Eng.mine(s,0,p)?Math.abs(s.pts[p]):0,k=Math.min(n,5),top=isTop(p),y=top?k*42:460-50-k*42;
   ck+=`<div class="tv-dst" style="left:${ptX(p)+6}px;top:${y+2}px"></div>`}
  $('#tvCk').innerHTML=ck;
- for(const P of [0,1]){const el=$('#tvOff'+P),n=s.off[P];
-  el.innerHTML=`<b>${P===0?'Senin toplanan':'Rakip'}: ${n}/15</b>`+Array.from({length:n},(_,k)=>`<div class="sl" style="${P===0?'bottom':'top'}:${8+k*8}px;background:${P===0?'linear-gradient(#fffaf0,#c9a46a)':'linear-gradient(#7a4a2a,#1a0a04)'}"></div>`).join('')}
- $('#tvScore').innerHTML=`Sen <span style="color:#c9b48c">vs</span> ${OPP}<br><span style="font-size:11px;color:#c9b48c">Tek oyun</span>`;
+ for(const P of [0,1]){const el=$('#tvOff'+P),n=s.off[P];el.classList.toggle('turn',s.turn===P&&!T.over);
+  el.innerHTML=`<div class="tv-pl"${P?' id="tvScore"':''}><i style="background-image:${P?T.oppAv||'url(img/av/e2.jpg)':'var(--myav)'}"></i><span>${P?OPP:'Sen'}<small>Toplanan ${n}/15</small></span></div>`+Array.from({length:n},(_,k)=>`<div class="sl" style="${P===0?'bottom':'top'}:${48+k*6}px;background:${P===0?'linear-gradient(#fffaf0,#c9a46a)':'linear-gradient(#7a4a2a,#1a0a04)'}"></div>`).join('')}
  let dh='';
  if(T.open)dh=dieH(T.open[0],'roll')+dieH(T.open[1],'b roll');
  else if(!T.rolling){const rem=s.dice.slice();dh=(T.full||[]).map(v=>{const k=rem.indexOf(v);const used=k<0;if(!used)rem.splice(k,1);
@@ -2658,7 +2685,7 @@ function render(){const s=T.st;if(!s)return;
  $('#tvDice').innerHTML=dh;T.rolledAnim=false;
  let bh='';
  if(s.turn===0&&T.needRoll&&!T.open)bh='<button class="gbtn" data-tv="roll">Zar at</button>';
- else if(s.turn===0&&!T.busy){if(!L.length)bh='<button class="gbtn" data-tv="end">Bitir</button>';if(T.hist.length)bh+='<br><button class="obtn" data-tv="undo">Geri al</button>'}
+ else if(s.turn===0&&!T.busy){if(!L.length)bh='<button class="gbtn" data-tv="end">Bitir</button>';if(T.hist.length)bh+='<button class="obtn" data-tv="undo">↶ Geri al</button>'}
  $('#tvBtns').innerHTML=bh}
 
 $('#tavla').addEventListener('click',e=>{const t=e.target.closest('[data-tv]');if(!t||K.paused)return;const v=t.dataset.tv;
@@ -2690,12 +2717,15 @@ function dropEnd(e){if(!D)return;const d=D;D=null;d.g.remove();
  if(m.length)doMove(m.reduce((a,b)=>a.d<=b.d?a:b));else{T.sel=null;render()}}
 $('#tvIn').addEventListener('pointerup',dropEnd);$('#tvIn').addEventListener('pointercancel',()=>{if(D){D.g.remove();D=null;T.sel=null;render()}});
 
+function tvPanel(o){const side=i=>`<div class="ps-s${o.w===i?' ld':''}"><i class="ps-av" style="background-image:${i?T.oppAv||'url(img/av/e2.jpg)':'var(--myav)'}"></i><b class="ps-n">${i?OPP:'Sen'}</b><div class="ps-h">Toplanan pul</div><div class="ps-t">${o.off[i]}<small> / 15</small></div><div class="ps-bar"><i style="width:${Math.round(o.off[i]/15*100)}%"></i></div></div>`;
+ const head=o.mars?`<div class="mars-b"><b>MARS!</b><p>${o.w===0?`${OPP} hiç pul toplayamadı · çifte galibiyet`:'Hiç pul toplayamadın · rakip çifte kazandı'}</p></div>`:`<h2>${o.w===0?'Kazandın!':'Kaybettin'}</h2>`;
+ return `${head}<div class="ps">${side(0)}<span class="ps-vs">–</span>${side(1)}</div>${o.chip?`<p class="ps-f">${o.chip}</p>`:''}<div class="row">${o.btns}</div>`}
 function gameOver(){if(T.over)return;T.over=true;T.busy=true;const s=T.st,w=Eng.done(s),mars=s.off[1-w]===0,pts=mars?2:1;T.score[w]+=pts;render();
  if(w===0&&mars)K.ach('tavla_mars');
  const matchDone=true;K.stat('tavla',w===0,{perf:w===0?(mars?8:4):0});K.SND.play(w===0?'win':'lose');
- const title=w===0?(mars?'Mars! Kazandın':'Kazandın!'):(mars?'Mars oldun!':'Kaybettin');
- wait(()=>K.openOv(`<h2>${title}</h2><table><tr><td>Toplanan pul</td><td>Sen ${s.off[0]} – ${s.off[1]} ${OPP}</td></tr></table>
- <div class="row">${matchDone?'<button class="gbtn" data-act="newgame">Devam et</button>':'<button class="gbtn" data-act="cont">Devam et</button>'}<button class="obtn" data-act="menu">Masadan kalk</button></div>`),900)}
+ const lr=K.lastRes&&K.lastRes(),chip=lr&&lr.bet?(lr.delta>0?`<b class="up">+${K.fmt(lr.delta)} çip</b>`:`<b class="dn">−${K.fmt(lr.bet)} çip</b>`):'';
+ if(mars)K.SND.play('win');
+ wait(()=>K.openOv(tvPanel({w,mars,off:s.off,chip,btns:'<button class="gbtn" data-act="newgame">Devam et</button><button class="obtn" data-act="menu">Masadan kalk</button>'})),900)}
 
 /* ---------- Online Tavla ---------- */
 const tvL=x=>T.me?25-x:x;
@@ -2704,11 +2734,11 @@ function tvSend(){T.busy=true;render();K.tm.done();const path=(T.path||[]).map(m
 function tvLoc(g,me){const p=Array(26).fill(0);for(let i=1;i<=24;i++)p[i]=me?-g.pts[25-i]:g.pts[i];
  return {pts:p,bar:me?[g.bar[1],g.bar[0]]:g.bar.slice(),off:me?[g.off[1],g.off[0]]:g.off.slice(),dice:(g.dice||[]).slice(),turn:g.turn===me?0:1}}
 const tvSleep=ms=>new Promise(r=>setTimeout(r,ms));
-function tvNetOff(){$('#tavla').classList.remove('net');OPP='Hüseyin Amca';if(!T.net)return;T.net=false;T.on=false;T.netId=null;K.tm.stop&&K.tm.stop()}
+function tvNetOff(){$('#tavla').classList.remove('net');OPP='Hüseyin Amca';T.oppAv=null;if(!T.net)return;T.net=false;T.on=false;T.netId=null;K.tm.stop&&K.tm.stop()}
 function tvNetEnter(s){const g=s.g;if(!g)return;
  if(!T.net||T.netId!==s.id){T.net=true;T.netId=s.id;T.seq=0;T.ver=-1;T.ended=0;T.st=null;T.on=true;T.over=false;T.chain=Promise.resolve();K.cur=K.games.tavla;K.closeOv();show('tavla');$('#tavla').classList.add('net')}
  if(s.ver===T.ver)return;if(T.st&&K.net.pendSkip(s,T.seq))return;T.ver=s.ver;
- const me=s.me,x=s.seats[1-me];T.me=me;OPP=K.net.esc(x&&x.name||'Rakip')+(s.away&&s.away[1-me]?' · uzakta':'');
+ const me=s.me,x=s.seats[1-me];T.me=me;T.oppAv=`url(img/av/${K.net.esc(x&&x.av||'e2')}.jpg)`;OPP=K.net.esc(x&&x.name||'Rakip')+(s.away&&s.away[1-me]?' · uzakta':'');
  if(g.seq<T.seq){T.seq=0;T.st=null;T.ended=0;T.over=false}
  const first=!T.st,evs=(g.ev||[]).filter(e=>e.q>T.seq);T.seq=g.seq||0;const fin=tvLoc(g,me);
  if(!first&&!evs.length&&fin.turn===0&&g.phase==='move'&&(T.path||[]).length)return;
@@ -2727,10 +2757,9 @@ function tvNetEnter(s){const g=s.g;if(!g)return;
   if(myT){if(!K.tm.on())K.tm.start(()=>K.net.tick())}else if(K.tm.on())K.tm.done();
   if(g.over&&!T.ended){T.ended=1;T.over=true;K.tm.stop&&K.tm.stop();setTimeout(()=>tvNetResult(s),900)}}).catch(()=>{})}
 function tvNetResult(s){const g=s.g,r=g.res,won=r.winners.includes(s.me),L=tvLoc(g,s.me);K.SND.play(won?'win':'lose');if(won)K.net.buzz([40,60,40]);
- const pay=s.bet?(won?`<b style="color:#8fe0b0">+${K.fmt(Math.floor(s.bet*2*.95))} çip</b>`:`<b style="color:#ff8a8a">−${K.fmt(s.bet)} çip</b>`):'';
- K.openOv(`<h2>${won?(r.mars?'Mars! Kazandın':'Kazandın!'):(r.mars?'Mars oldun!':'Kaybettin')}</h2><table><tr><td>Toplanan pul</td><td>Sen ${L.off[0]} – ${L.off[1]} ${OPP}</td></tr></table>
- <p style="text-align:center;margin:6px 0">${pay}</p><div class="row"><button class="gbtn" data-on="again">Devam et</button><button class="obtn" data-on="leave">Masadan kalk</button></div>`)}
-K.games.tavla={name:'Tavla',_st:()=>T.st,netEnter:tvNetEnter,netOff:tvNetOff,isNet:()=>!!T.net,start,cont:game,on:()=>T.on,stop:()=>{if(T.net)K.net.leave();T.on=false;tvNetOff()},render,
+ const chip=s.bet?(won?`<b class="up">+${K.fmt(Math.floor(s.bet*2*.95))} çip</b>`:`<b class="dn">−${K.fmt(s.bet)} çip</b>`):'';
+ K.openOv(tvPanel({w:won?0:1,mars:r.mars,off:L.off,chip,btns:'<button class="gbtn" data-on="again">Devam et</button><button class="obtn" data-on="leave">Masadan kalk</button>'}))}
+K.games.tavla={name:'Tavla',_st:()=>T.st,_over:()=>gameOver(),netEnter:tvNetEnter,netOff:tvNetOff,isNet:()=>!!T.net,start,cont:game,on:()=>T.on,stop:()=>{if(T.net)K.net.leave();T.on=false;tvNetOff()},render,
  resume:()=>{const f=T.pending;T.pending=null;if(f)f()},
  rules:()=>`<h3>Tavla</h3><ul>
 <li>Sen beyaz pullarla oynarsın; pulların sağ alttaki evine (1–6) doğru ilerler. Rakip ters yönde gider.</li>
@@ -2930,7 +2959,7 @@ function render(){if(!st)return;turnFx();const me=K.prof?K.prof():{name:'Sen'};
   const put=(el,L)=>{el.style.zoom='';for(const c of ['mb','sm','xs']){el.innerHTML=L.map(([m,i])=>mh(m,i,c)).join('');if(el.scrollHeight<=el.clientHeight+1)return}
    for(let z=.9;z>=.5&&el.scrollHeight>el.clientHeight+1;z-=.08)el.style.zoom=z.toFixed(2)};
   put($('#okMR'),R);put($('#okMS'),S);
-  $('#okEmpty').textContent=st.melds.length?'':`Açılan perler burada görünecek. Açmak için en az ${b.p} sayı ya da ${b.c} çift gerekir.`}
+  $('#okEmpty').textContent=''}
  else{$('#okMR').innerHTML='';$('#okMS').innerHTML='';$('#okEmpty').textContent=''}
  $('#okBoard').querySelectorAll('.okh>i').forEach(x=>x.style.display=O.m?'':'none');
  renderBar(disPh)}
@@ -3038,8 +3067,8 @@ function say(p,k){try{const L={side:{h:['Bu taş bana lazımdı.','Sağ ol, işi
 /* Ortak el sonu paneli (offline ve online aynı) */
 function oeAv(l){const e=document.querySelector('#ok'+l+' .oav');return e?getComputedStyle(e).backgroundImage.replace(/"/g,"'"):'none'}
 function oePanel(o){const pc=o.cols||[],hd=pc.map(c=>`<th>${c}</th>`).join('');
- const rows=o.rows.map(r=>`<tr class="${r.w?'w':''}${r.me?' me':''}"><td class="nm"><span><i class="cr">${r.w?'👑':''}</i><i class="av" style="background-image:${oeAv(r.l)}"></i><b>${r.name}</b></span></td>${r.cells.join('')}</tr>`).join('');
- return `<div class="oe">${o.sub?`<p class="oe-sub">${o.sub}</p>`:''}<table><tr><th>Oyuncu</th>${hd}</tr>${rows}</table>${o.extra||''}${o.money||''}<div class="row">${o.btns}</div></div>`}
+ const rows=o.rows.map(r=>r.html?r.html:`<tr class="${r.w?'w':''}${r.me?' me':''}"><td class="nm"><span><i class="cr">${r.w?'👑':''}</i><i class="av" style="background-image:${oeAv(r.l)}"></i><b>${r.name}</b></span></td>${r.cells.join('')}</tr>`).join('');
+ return `<div class="oe${o.cmp?' cmp':''}">${o.sub?`<p class="oe-sub">${o.sub}</p>`:''}<table><tr><th>Oyuncu</th>${hd}</tr>${rows}</table>${o.extra||''}${o.money||''}<div class="row">${o.btns}</div></div>`}
 const oeOpen=(op,txt)=>op?`<span class="pl on">${txt||'Açtı'}</span>`:'<span class="pl off">Açmadı</span>';
 const oePen=(v,f)=>`<span class="${v<0?'neg':v>0?'oe-p':''}">${v>0?'+':''}${v}</span>${f?`<small>${f} ceza dahil</small>`:''}`;
 function oeMoney(chip,xp){const c=chip==null?'':`<span><i class="ch"></i><b class="${chip.cls}">${chip.t}</b></span>`,x=`<span><i class="xp">XP</i><b class="up oexp">${xp!=null?'+'+K.fmt(xp)+' XP':'…'}</b></span>`;
@@ -3077,16 +3106,20 @@ function endHand(w,info={}){if(O.over)return;O.over=true;O.busy=true;O.sel=null;
   if(won)K.ach('okey_101');if(w===0)K.ach('okey_ilk');
   K.stat('okey',won,tie?{tie:true}:{perf});K.SND.play(won?'win':tie?'coin':'lose');
   if(O.esli){if(T[0]<T[1])win=new Set([0,2]);else if(T[1]<T[0])win=new Set([1,3]);else tieAll=true;
-   fin=`<p class="oe-sub" style="margin:6px 0 0">Sen + ${NM[2]}: ${T[0]} · ${NM[1]} + ${NM[3]}: ${T[1]}</p>`}
+}
   else{const ms=[0,1,2,3].filter(p=>O.score[p]===mn);if(ms.length===1)win=new Set(ms);else tieAll=true}
   mo=oeMoney(oeChipOff(),K.lastRes()&&K.lastRes().xp)}
  else{if(w===0)K.SND.play('coin');if(w>=0)win=new Set(O.esli?[w,(w+2)%4]:[w])}
  const multi=O.hands>1,cols=['Açılış','Ceza'].concat(multi?['Toplam']:[]).concat(['Sonuç']);
  const res=p=>last?(tieAll&&O.score[p]===(O.esli?Math.min(...T):mn)?'Berabere':win.has(p)?'Kazandı':'Kaybetti'):(win.has(p)?'Bitirdi':'—');
- const rows=(O.esli?[0,2,1,3]:[0,1,2,3]).map(p=>({l:p,name:p?NM[p]:'Sen',me:p===0||(O.esli&&p===2),w:win.has(p),cells:[`<td>${oeOpen(st.open[p],st.otype[p]==='pair'?'Çift':'Açtı')}</td>`,`<td>${oePen(pen[p],st.fine[p])}</td>`].concat(multi?[`<td>${O.score[p]}</td>`]:[]).concat([`<td class="rs">${res(p)}</td>`])}));
+ const prow=p=>({l:p,name:p?NM[p]:'Sen',me:p===0||(O.esli&&p===2),w:!O.esli&&win.has(p),cells:[`<td>${oeOpen(st.open[p],st.otype[p]==='pair'?'Çift':'Açtı')}</td>`,`<td>${oePen(pen[p],st.fine[p])}</td>`].concat(multi?[`<td>${O.score[p]}</td>`]:[]).concat([`<td class="rs">${O.esli?(p===w?'Bitirdi':''):res(p)}</td>`])});
+ /* Eşli: takım takım göster; sonuç takım satırında */
+ const team=(a,b,ti)=>{const tw=win.has(a),tr=last?(tieAll?'Berabere':tw?'Kazandı':'Kaybetti'):(tw?'Eli aldı':'');
+  return {html:`<tr class="tm${tw&&!tieAll?' w':''}"><td colspan="${cols.length+1}"><span><i class="cr">${tw&&!tieAll&&last?'👑':''}</i>${ti===0?'Senin takımın':'Rakip takım'}<em>Takım cezası <b class="tp">${T[ti]}</b></em><b>${tr}</b></span></td></tr>`}};
+ const rows=O.esli?[team(0,2,0),prow(0),prow(2),team(1,3,1),prow(1),prow(3)]:[0,1,2,3].map(prow);
  if(!last)mo=`<div class="oe-m" style="font-size:15px"><span class="eq">El ${O.hand} / ${O.hands} · maç sürüyor</span></div>`;
  const btns=(last?'<button class="gbtn" data-act="newgame">▶ Devam et</button>':'<button class="gbtn" data-act="cont">▶ Sonraki el</button>')+'<button class="obtn" data-act="menu">Masadan kalk</button>';
- wait(()=>K.openOv(`<h2>${last&&multi?'Maç Sonu':'El Sonu'}</h2>${oePanel({sub:head+(note?' · '+note:''),cols,rows,extra:fin,money:mo,btns})}`),last?900:700)}
+ wait(()=>K.openOv(`<h2>${last&&multi?'Maç Sonu':'El Sonu'}</h2>${oePanel({cmp:O.esli,sub:head+(note?' · '+note:''),cols,rows,extra:fin,money:mo,btns})}`),last?900:700)}
 
 /* ---------- senin hamlelerin ---------- */
 function canDraw(){return myTurn()&&st.phase==='draw'&&!O.busy&&!K.paused}
@@ -3214,16 +3247,13 @@ function lobbyHTML(){const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.game],lv=ONL
  return `<h2>Online ${G.t}</h2><div style="text-align:center;margin:-4px 0 4px;font-weight:800">${esc(m.name)} <small style="opacity:.7">${m.pid}</small> · Online çip: <b style="color:var(--gold)">${K.fmt(m.bal)}</b></div>
  <div style="text-align:center;font-size:12.5px;margin:0 0 6px;opacity:.9">Online seviye <b>${lv.l}</b> · ${K.fmt(lv.x)}/${K.fmt(lv.n)} XP · ${G.t}: ${gs.w||0} galibiyet, ${gs.l||0} mağlubiyet${gs.t?`, ${gs.t} beraberlik`:''}</div>
  ${m.daily||m.iflas?`<div class="row" style="margin:0 0 6px">${m.daily?'<button class="gbtn" data-on="claim" data-v="daily">Günlük online ödül: +10.000</button>':''}${m.iflas?'<button class="gbtn" data-on="claim" data-v="iflas">Mahalle desteği: +25.000</button>':''}</div>`:''}
- <div class="onrow"><button class="onb" data-on="tasks">📋 Görevler${tasksReady()?' <i class="ondot"></i>':''}</button><button class="onb" data-on="achs">🏆 Başarımlar${achsReady()?' <i class="ondot"></i>':''}</button><button class="onb" data-on="top">📊 Sıralama</button><button class="onb" data-on="friends">👥 Arkadaşlar</button></div>
- <div class="onrow">${Object.keys(GM).map(k=>`<button class="onb gsel${NET.game===k?' on':''}" data-on="game" data-v="${k}">${GM[k].t}</button>`).join('')}</div>
+ <div class="onrow mini"><button class="onb" data-on="tasks">📋 Görevler${tasksReady()?' <i class="ondot"></i>':''}</button><button class="onb" data-on="achs">🏆 Başarımlar${achsReady()?' <i class="ondot"></i>':''}</button><button class="onb" data-on="top">📊 Sıralama</button><button class="onb" data-on="friends">👥 Arkadaşlar</button></div>
+ <div class="onrow gm">${Object.keys(GM).map(k=>`<button class="onb gsel${NET.game===k?' on':''}" data-on="game" data-v="${k}">${GM[k].t}</button>`).join('')}</div>
  <div class="onrow">${G.modes.map((x,i)=>`<button class="onb${md===i?' on':''}" data-on="mode" data-v="${i}">${x}</button>`).join('')}</div>
  <div class="onrow">${SAL.map(([b,n])=>`<button class="onb${NET.bet===b?' on':''}${K.ligOk(m.bal,b)?'':' dim'}" data-on="bet" data-v="${b}">${n}<small>${K.fmt(b)}</small></button>`).join('')}</div>
- <div style="text-align:center;font-size:12.5px;opacity:.85;margin-top:-2px">${m.bal<5000?'Online çipin 5.000\'in altında. Masaya oturamazsın.':'Sadece kendi ligindeki oyuncularla oynayabilirsin.'}</div>
- <div class="row" style="margin-top:12px"><button class="gbtn" data-on="quick">Hızlı oyun</button><button class="obtn" data-on="create">Özel masa kur</button></div>
- <div class="onrow" style="margin-top:12px"><input id="onCode" maxlength="5" placeholder="Davet kodu" autocomplete="off" style="text-transform:uppercase"><button class="obtn" data-on="join">Katıl</button></div>
- ${m.room?`<div class="row"><button class="gbtn" data-on="resume">Masana dön</button></div>`:''}
- <p style="text-align:center;font-size:11.5px;opacity:.7;margin:6px 0 0">Online çip, seviye ve istatistikler offline oyundan ayrıdır.</p>
- <div class="row"><button class="obtn" data-act="close">Kapat</button></div>`}
+ <div style="text-align:center;font-size:12px;opacity:.85;margin-top:-2px">${m.bal<5000?'Online çipin 5.000\'in altında. Masaya oturamazsın.':'Sadece kendi ligindeki oyuncularla oynayabilirsin.'} Online çip ve seviye offline oyundan ayrıdır.</div>
+ ${m.room?`<div class="row" style="margin-top:6px"><button class="gbtn" data-on="resume">Masana dön</button></div>`:''}
+ <div class="onrow lob" style="margin-top:8px"><button class="gbtn" data-on="quick">Hızlı oyun</button><button class="obtn" data-on="create">Özel masa kur</button><input id="onCode" maxlength="5" placeholder="Kod" autocomplete="off" style="text-transform:uppercase"><button class="obtn" data-on="join">Katıl</button></div>`}
 /* ---------- Online görevler, başarımlar, sıralama, arkadaşlar ---------- */
 const TASKS=[['t1','Bugün 3 online maç oyna',5000,t=>[Math.min(3,t.n||0),3]],['t2','Bugün 1 online maç kazan',7500,t=>[Math.min(1,t.w||0),1]],['t3','Bugün 2 farklı oyunda oyna',5000,t=>[Math.min(2,(t.g||[]).length),2]]];
 const ACHS=[['a1','İlk online galibiyet',10000,m=>[Math.min(1,m.wins||0),1]],['a2','10 online galibiyet',25000,m=>[Math.min(10,m.wins||0),10]],['a3','50 online galibiyet',100000,m=>[Math.min(50,m.wins||0),50]],
@@ -3548,7 +3578,7 @@ function sit(id){gen++;clearAll();if(id==='tavla')initDock();const S=seats();las
 /* ---- Sohbet paneli (Hazır mesajlar · Tepkiler · Özel) ve Kahvehane ikramları ---- */
 const MSG=[['🤝','Hayırlı oyunlar!'],['🃏','Dağıt usta!'],['♠️','Elin bereketli olsun!'],['⚔️','Racon keselim!'],['👑','Usta iş!'],['🏆','Bu masa bizim!'],['🎲','Yine mi şanslısın?'],['⚡','Pes etmek yok!'],['🍵','Çaylar benden!'],['🔄','Rövanş istiyorum!'],['👋','Selamün aleyküm'],['🙏','Kolay gelsin']];
 const MREP=[['Hayırlı oyunlar evlat!','Sana da hayırlı olsun.','Eyvallah, bol şans!'],['Dağıttık bile, hadi bakalım!','Sabır evlat, sabır.','Kartlar yolda!'],['Senin de elin bereketli olsun.','Amin, amin!','Bereket bizden yana bugün.'],['Racon keselim de görelim!','Bu masada racon bende.','Hadi bakalım, kim kimi kesecek?'],['Eyvallah, sağ ol!','Daha neler göreceksin.','Ustadan öğrendik.'],['Bakarız bakarız…','O kadar emin olma!','Masa kimin, el sonunda belli olur.'],['Şans değil, ustalık!','Kart adamı tanımaz.','Hehe, alışacaksın.'],['Aynen öyle!','Pes eden kahvehaneye gelmesin.','Daha yeni başlıyoruz!'],['Oo çaylar senden, eyvallah!','Allah razı olsun.','Tavşan kanı olsun ama!'],['Olur, bir el daha!','Rövanş da veririz, merak etme.','Çay demlensin, oynarız.'],['Aleyküm selam evlat','Aleyküm selam, hoş geldin','Ve aleyküm selam!'],['Sağ ol yavrum','Eyvallah','Sana da kolay gelsin']];
-const RX=[['cay','Çay keyfi!','Oh be, demi tam yerinde.'],['kahkaha','Kahkaha!','Hahaha!'],['eyvah','Eyvah!','O el bizdeydi…'],['usta','Usta işi!','Ellerine sağlık!'],['alkis','Alkış!','Bravo, bravo!'],['vaybe','Vay be!','Bunu beklemiyordum!'],['dusun','Düşünüyorum…','Hmm, bakalım…'],['sinir','Sinir oldum!','Olmaz böyle şey!']];
+const RX=[['cay','Çay keyfi!','Oh be, demi tam yerinde.'],['kahkaha','Kahkaha!','Hahaha!'],['eyvah','Eyvah!','O el bizdeydi…'],['usta','Usta işi!','Ellerine sağlık!'],['alkis','Alkış!','Bravo, bravo!'],['vaybe','Vay be!','Bunu beklemiyordum!'],['dusun','Düşünüyorum','Hmm, bakalım…'],['sinir','Sinir oldum!','Olmaz böyle şey!']];
 const RXREP={kahkaha:['eyvah','sinir'],eyvah:['kahkaha','usta'],usta:['alkis','cay'],alkis:['usta','cay'],vaybe:['kahkaha','dusun'],dusun:['dusun','cay'],sinir:['kahkaha','cay'],cay:['cay','usta']};
 const IKRAM=[{k:'cay',n:'İnce Belli Çay',d:'Kahvehanenin klasiği, sohbetin yoldaşı.',p:1000,cap:'İnce belli çay, sohbetin demidir!'},
  {k:'demli',n:'Demli Çay',d:'Koyu, sert ve tavşan kanı… Ustaların tercihi.',p:1750,cap:'Koyu dem, usta oyuna yakışır!'},
