@@ -191,14 +191,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes wspin{to{transform:rotate(360deg)}}
 .wlay{display:flex;gap:26px;align-items:center;justify-content:center}
 .wR{width:380px}.wR .row{flex-direction:column;align-items:stretch}
-.wodds{margin:10px 0;padding:10px 14px 10px 30px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid #e9c46a33;font-size:14px;line-height:1.6;color:#f0e2c6}
+.wodds{margin:10px 0;padding:6px 16px;border-radius:14px;background:rgba(20,4,6,.55);border:1.5px solid #e9c46a66;font-size:16px;color:#f6ead0;list-style:none;font-weight:700}
+.wodds li{display:flex;align-items:center;gap:12px;padding:4px 0}.wodds li+li{border-top:1px solid rgba(233,196,106,.22)}.wodds svg{width:30px;height:30px;flex:none}
+.box.whbox{background:radial-gradient(ellipse at 50% 35%,#6a0f1c,#3a060e 70%,#250308);border-color:#e9c46a;box-shadow:0 0 0 2px #3a1a05,0 0 30px rgba(233,196,106,.35),inset 0 0 50px rgba(0,0,0,.5);overflow:visible}
+.wlogo{text-align:center;margin:-8px 0 -4px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:20px;color:#f3d27a;text-shadow:0 2px 0 #3a1a05}.wlogo i{font-style:normal;font-size:17px}
+.wsub i,.wcd i{font-style:normal;margin-right:8px}
+.wres{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;padding:8px 16px;border-radius:16px;background:rgba(20,4,6,.6);border:1.5px solid #e9c46a;box-shadow:0 0 18px rgba(233,196,106,.35);font-family:'Playfair Display',serif;font-weight:900;font-style:italic;font-size:28px;color:#ffe08a;animation:banIn .6s cubic-bezier(.2,1.6,.4,1)}
+.wres svg{width:42px;height:42px}.whbox .wR .row{margin-top:8px;gap:8px}
+.whbox .wR .wad{background:linear-gradient(#44c172,#1d7e41 60%,#14612f);color:#fff;border-color:#c4f7d4;box-shadow:0 4px 0 #0b4220,0 8px 18px rgba(0,0,0,.5);font-size:19px;padding:10px 18px}.wR .wad i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;margin-right:6px;border-radius:6px;background:#fff;color:#1d7e41;font-size:13px}.wR .wad em{font-style:normal;color:#ffe08a}
+.whbox .wR .wcl{background:linear-gradient(#b3202f,#6a0c16);border-color:#ff9a9a;color:#fff1f1;font-size:19px;padding:9px 18px}
+.wR .wfree{font-size:22px;padding:12px 34px}
+.whl svg .ls{animation:wls 1s steps(1) infinite}.whl svg .ls.a{animation-delay:.5s}@keyframes wls{50%{fill:#e9a83a}}
 .whl{position:relative;width:330px;height:330px;flex:none}
 .whl>svg{width:100%;height:100%}
 .whl .rot{transform-origin:150px 150px;transition:transform 4.6s cubic-bezier(.33,1,.68,1)}
 .whl .ptr{position:absolute;left:50%;top:-8px;width:30px;height:40px;margin-left:-15px;z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.6))}
 .wsub{text-align:center;margin:-6px 0 8px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid #e9c46a44;font-weight:800;font-size:14px}
 .wres{text-align:center;margin-top:8px;font-family:'Playfair Display',serif;font-weight:900;font-size:24px;color:var(--gold);animation:banIn .6s cubic-bezier(.2,1.6,.4,1)}
-.wcd{display:block;margin:8px auto 0;text-align:center;font-weight:800;color:#f0e2c6}
+.wcd{display:block;margin:8px auto 0;text-align:center;font-weight:800;color:#f0e2c6;font-size:15px}.wcd b{color:#ffe08a}
 .coll{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .coll>div{padding:8px;border-radius:14px;background:rgba(0,0,0,.28);border:1.5px solid #e9c46a44;text-align:center}
 .coll>div.on{border-color:var(--gold);box-shadow:0 0 12px #e9c46a66}
@@ -525,7 +535,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #pile.go0{transform:translate(370px,110px) scale(.5);opacity:0}#pile.go1{transform:translate(370px,-110px) scale(.5);opacity:0}
 .in0{animation:in0 .3s ease-out}.in1{animation:in1 .3s ease-out}
 @keyframes in0{from{transform:translateY(190px) scale(1.1)}}@keyframes in1{from{transform:translateY(-190px) scale(.8)}}
-#deck{position:absolute;left:280px;top:215px;width:76px;height:108px}
+#deck{position:absolute;left:280px;top:198px;width:76px;height:108px}
 .sideH{position:absolute;top:200px;width:62px;height:150px}.sideH .card{position:absolute;left:0;width:56px;height:84px}
 .ptag{position:absolute;padding:3px 10px;border-radius:999px;background:rgba(8,30,18,.75);border:1px solid #e9c46a55;font-size:12px;font-weight:800;white-space:nowrap}
 .ptag:empty{display:none}.ptag.turn{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px #e9c46a77}
@@ -537,7 +547,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #stage.port #myH .card .pp,#stage.port #pile .card .pp{font-size:32px}#stage.port #myH .card .ace,#stage.port #pile .card .ace{font-size:88px}#stage.port #myH .card .fl,#stage.port #pile .card .fl{font-size:62px}
 #stage.port #pile{left:210px;top:calc(50% - 125px);width:120px;height:180px}
 #stage.port #pile.go0{transform:translate(200px,300px) scale(.5)}#stage.port #pile.go1{transform:translate(200px,-240px) scale(.5)}
-#stage.port #oppH{top:78px}
+#stage.port #oppH{top:100px}
 #stage.port #pO{left:12px;top:10px!important;width:160px;padding:7px 12px}#stage.port #pM{left:12px;bottom:214px!important;width:160px;padding:7px 12px}
 #stage.port #game .pnl .sc{font-size:24px}
 #stage.port #deck{left:34px!important;top:calc(50% - 90px)}#stage.port #deckN{left:34px!important;top:calc(50% + 24px)}
@@ -567,6 +577,27 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .toast.big{font-size:84px;color:var(--gold);text-shadow:0 4px 0 #6b4512,0 0 30px #e9c46a,0 8px 20px #000}
 @keyframes tst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}35%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 .hint{position:absolute;left:0;right:0;bottom:180px;text-align:center;font-weight:800;font-size:14px;color:#e9c46a;opacity:.9}
+/* Eşli pişti yerleşimi */
+#deckN{left:270px;width:96px;top:312px}
+#deckN{display:block;margin:0;padding:2px 0;border-radius:999px;background:rgba(8,30,18,.8);border:1px solid #e9c46a88;color:#f3e3b5;font-size:12px}#deckN b{color:var(--gold);font-size:14px}
+#game.p4 .cap{display:none}
+#game.p4 #pO{transform:scale(.78);transform-origin:0 0;top:18px!important;left:18px}
+#game.p4 #pM{transform:scale(.78);transform-origin:0 100%;bottom:18px!important;left:18px}
+#game.p4 #oppH{top:40px}#game.p4 #oppH .card{width:52px;height:74px;margin:0 -5px}
+#game.p4 #tgT{top:122px!important}
+#game.p4 #lH{left:150px!important;top:214px}#game.p4 #rH{right:150px!important;top:214px}
+#game.p4 .sideH .card{width:52px;height:76px}
+#game.p4 #tgL{left:168px!important;top:180px!important}#game.p4 #tgR{right:132px!important;top:180px!important}
+#game.p4 #deck{left:306px;top:206px;transform:rotate(90deg)}
+#game.p4 #deckN{left:296px;top:306px}
+#stage.port #game.p4 #pO{transform:scale(.8);top:10px!important;left:10px!important}
+#stage.port #game.p4 #pM{transform:scale(.8);left:10px!important;bottom:214px!important}
+#stage.port #game.p4 #oppH{top:112px}
+#stage.port #game.p4 #tgT{top:196px!important}
+#stage.port #game.p4 #lH{left:14px!important;top:calc(50% - 230px)}#stage.port #game.p4 #rH{right:14px!important;top:calc(50% - 230px)}
+#stage.port #game.p4 #tgL{left:44px!important;top:calc(50% - 268px)!important}#stage.port #game.p4 #tgR{right:10px!important;top:calc(50% - 268px)!important}
+#stage.port #game.p4 #deck{left:54px!important;top:calc(50% - 100px);transform:rotate(90deg)}
+#stage.port #game.p4 #deckN{left:44px!important;top:calc(50% + 12px)}
 </style>
 <section id="game" class="scr">
  <div class="pnl" id="pO" style="top:30px"><div class="nm"><span>Rakip</span><span>101'e</span></div><div class="sc" id="sO">0</div><div class="sb" id="bO"></div></div>
@@ -890,8 +921,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #okey.myturn:not(.peek) #okStat{top:470px}
 #okey.myturn:not(.peek) .ttimer{left:704px;top:478px}
 #okey.myturn:not(.peek) #okMsg{top:58px}
-#okey.myturn:not(.peek) #okCift{transform:scale(.66);transform-origin:0 100%}
-#okey.myturn:not(.peek) #okSeri{transform:scale(.66);transform-origin:100% 100%}
+/* Sıra bende: Çift/Seri Diz tuşları köşedeki boşluğu doldursun */
+#okey.myturn:not(.peek) .okbig{transition:none;top:464px;width:156px;height:70px;flex-direction:row;gap:10px}
+#okey.myturn:not(.peek) #okCift{left:8px}#okey.myturn:not(.peek) #okSeri{right:8px}
+#okey.myturn.m101:not(.peek) .okbig{top:372px;width:70px;height:160px;flex-direction:column;gap:8px;padding:0 4px}
+#okey.myturn.m101:not(.peek) #okCift{left:5px}#okey.myturn.m101:not(.peek) #okSeri{right:5px}
+#okey.myturn.m101:not(.peek) .okbig b{font-size:14px;line-height:1.15;text-align:center;white-space:normal;width:min-content}
+#okey.myturn.m101:not(.peek) .okbig .ic .otl{width:18px;height:26px;font-size:12px}
 #okTurn{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%) scale(.6);z-index:12;pointer-events:none;opacity:0;font-family:'Playfair Display',serif;font-weight:900;font-size:46px;color:#ffe08a;text-shadow:0 3px 0 #5a3008,0 0 22px rgba(255,200,80,.85),0 0 4px #000;white-space:nowrap}
 #okTurn.on{animation:okTurn 1.5s ease forwards}
 @keyframes okTurn{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
@@ -1169,7 +1205,7 @@ const SUITS=['♠','♥','♦','♣'],RANKS=['A','2','3','4','5','6','7','8','9'
 const isRed=s=>s==='♥'||s==='♦';
 /* ---------- Desteler ---------- */
 const DECKS={
- klasik:{name:'Klasik',img:false,price:0},
+ klasik:{name:'Kahvehane',img:true,price:0,back:'img/kahve/back.jpg',front:'img/kahve/front.jpg',J:'img/kahve/J.jpg',Q:'img/kahve/Q.jpg',K:'img/kahve/K.jpg'},
  sultan:{price:100000,name:'Sultan',img:true,back:'img/sultan/back.jpg',front:'img/sultan/front.jpg',J:'img/sultan/J.jpg',Q:'img/sultan/Q.jpg',K:'img/sultan/K.jpg'},
  safir:{price:150000,name:'Safir',img:true,back:'img/safir/back.jpg',front:'img/safir/front.jpg',J:'img/safir/J.jpg',Q:'img/safir/Q.jpg',K:'img/safir/K.jpg'},
  lapis:{price:150000,name:'Lapis',img:true,back:'img/lapis/back.jpg',front:'img/lapis/front.jpg',J:'img/lapis/J.jpg',Q:'img/lapis/Q.jpg',K:'img/lapis/K.jpg'},
@@ -1633,19 +1669,19 @@ function openLevels(){let cum=0,rows='';for(let l=1;l<MAXLV;l++){const n=needXP(
 const WHEEL_CD=12*3600*1000,WHEEL_AD=2;
 const WHEEL=[{a:'10.000',b:'Çip',k:'chip',v:10000,w:24,i:'chip'},{a:'150',b:'XP',k:'xp',v:150,w:18,i:'xp'},{a:'15.000',b:'Çip',k:'chip',v:15000,w:8,i:'chips'},{a:'50.000',b:'Çip',k:'chip',v:50000,w:9,i:'chips'},
  {a:'400',b:'XP',k:'xp',v:400,w:11,i:'xp'},{a:'Nadir',b:'Ödül',k:'rare',v:250000,w:4,i:'chest'},{a:'25.000',b:'Çip',k:'chip',v:25000,w:20,i:'chips'},{a:'5.000',b:'Çip',k:'chip',v:5000,w:8,i:'chip'}];
-const WICON={chip:'<circle r="9" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/><circle r="4.5" fill="#fff3c4"/>',
- chips:'<g transform="translate(-6 3)"><circle r="8" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/></g><g transform="translate(6 -3)"><circle r="8" fill="#c0392b" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 3"/><circle r="3.5" fill="#fff3c4"/></g>',
- xp:'<path d="M0-11L3.2-3.5L11-3.4L4.8 1.6L7 9.5L0 5L-7 9.5L-4.8 1.6L-11-3.4L-3.2-3.5Z" fill="#f3d58c" stroke="#8a6420"/>',
- board:'<rect x="-12" y="-8" width="24" height="16" rx="2" fill="#6b3a1a" stroke="#f3d58c"/><path d="M-10-6L-8 0L-6-6M-4-6L-2 0L0-6M2 6L4 0L6 6M8 6L10 0" stroke="#f3d58c" fill="none" stroke-width="1.2"/>',
- pul:'<circle cx="-4" cy="2" r="7" fill="#f2dfb8" stroke="#8a6420"/><circle cx="5" cy="-2" r="7" fill="#4a2a16" stroke="#f3d58c"/>',
- chest:'<rect x="-11" y="-4" width="22" height="13" rx="2" fill="#8a4a1a" stroke="#f3d58c"/><path d="M-11-4Q0-14 11-4Z" fill="#a85a22" stroke="#f3d58c"/><rect x="-2.5" y="-2" width="5" height="6" fill="#f3d58c"/>'};
+const CHIP1=(x,y,r=9)=>`<g transform="translate(${x} ${y})"><ellipse cy="3" rx="${r}" ry="${r*.42}" fill="#7a0d16"/><ellipse rx="${r}" ry="${r*.42}" fill="#d8283a" stroke="#fff3c4" stroke-width="1.6" stroke-dasharray="3.2 2.6"/><ellipse rx="${r*.45}" ry="${r*.19}" fill="#fff3c4"/></g>`;
+const WICON={chip:CHIP1(0,4,10)+CHIP1(0,-1,10),
+ chips:CHIP1(-8,6,9)+CHIP1(-8,1,9)+CHIP1(8,6,9)+CHIP1(0,-3,9)+CHIP1(0,-8,9),
+ xp:'<path d="M0-13L3.8-4.2L13-4L5.7 1.9L8.3 11.3L0 6L-8.3 11.3L-5.7 1.9L-13-4L-3.8-4.2Z" fill="#f6c84a" stroke="#8a5a10" stroke-width="1.2"/><path d="M0-9L2.4-3L-1-2Z" fill="#fff6c8" opacity=".8"/>',
+ chest:'<rect x="-13" y="-3" width="26" height="14" rx="2" fill="#8a4a1a" stroke="#f3d58c" stroke-width="1.3"/><path d="M-13-3Q0-15 13-3Z" fill="#a85a22" stroke="#f3d58c" stroke-width="1.3"/><path d="M-7-9V11M7-9V11" stroke="#f3d58c" stroke-width="1.6"/><rect x="-3" y="-1" width="6" height="7" rx="1" fill="#f3d58c"/><circle cy="2.5" r="1.2" fill="#5a2a0a"/>'};
 let wAng=0;
 function wheelSVG(){const R=140,seg=360/WHEEL.length;let s='';
  WHEEL.forEach((x,i)=>{const a0=(i*seg-90-seg/2)*Math.PI/180,a1=((i+1)*seg-90-seg/2)*Math.PI/180;
-  s+=`<path d="M150 150L${150+R*Math.cos(a0)} ${150+R*Math.sin(a0)}A${R} ${R} 0 0 1 ${150+R*Math.cos(a1)} ${150+R*Math.sin(a1)}Z" fill="${i%2?'#0f4a2c':'#7a1020'}" stroke="#e9c46a" stroke-width="2"/>`;
-  s+=`<g transform="rotate(${i*seg} 150 150)"><g transform="translate(150 50)">${WICON[x.i]}</g><text x="150" y="80" text-anchor="middle" font-size="15" font-weight="900" fill="#fff3c4" font-family="Inter,sans-serif">${x.a}</text><text x="150" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#f3d58c" font-family="Inter,sans-serif">${x.b}</text></g>`});
- let studs='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;studs+=`<circle cx="${150+146*Math.cos(a)}" cy="${150+146*Math.sin(a)}" r="3.2" fill="${i%2?'#fff3c4':'#e9c46a'}"/>`}
- return `<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="149" fill="#3b2207" stroke="#e9c46a" stroke-width="3"/><g class="rot" id="whRot" style="transform:rotate(${wAng}deg)">${s}</g>${studs}
+  s+=`<path d="M150 150L${150+R*Math.cos(a0)} ${150+R*Math.sin(a0)}A${R} ${R} 0 0 1 ${150+R*Math.cos(a1)} ${150+R*Math.sin(a1)}Z" fill="url(#${i%2?'sg':'sr'})" stroke="#e9c46a" stroke-width="1.6"/>`;
+  s+=`<g transform="rotate(${i*seg} 150 150)"><g transform="translate(150 42) scale(.85)">${WICON[x.i]}</g><text x="150" y="${x.k==='rare'?78:79}" text-anchor="middle" font-size="${x.a.length>5?15.5:17}" font-weight="900" fill="#fff6dc" stroke="#3a0a08" stroke-width=".6" paint-order="stroke" font-family="Nunito,Inter,sans-serif">${x.a}</text><text x="150" y="96" text-anchor="middle" font-size="13" font-weight="900" fill="#f6d27a" font-family="Nunito,Inter,sans-serif">${x.b}</text></g>`});
+ let studs='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;studs+=`<circle class="${i%2?'ls a':'ls'}" cx="${150+146*Math.cos(a)}" cy="${150+146*Math.sin(a)}" r="3.4" fill="#fff3c4"/>`}
+ return `<svg viewBox="0 0 300 300"><defs><radialGradient id="sr" cx="150" cy="150" r="140" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#5a0812"/><stop offset="1" stop-color="#a51a2a"/></radialGradient><radialGradient id="sg" cx="150" cy="150" r="140" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#063a22"/><stop offset="1" stop-color="#16703f"/></radialGradient></defs>
+ <circle cx="150" cy="150" r="149" fill="#2a1406" stroke="#f0c75a" stroke-width="3.5"/><circle cx="150" cy="150" r="142" fill="none" stroke="#8a5a14" stroke-width="2"/><g class="rot" id="whRot" style="transform:rotate(${wAng}deg)">${s}</g>${studs}
  <circle cx="150" cy="150" r="30" fill="url(#hub)" stroke="#fff3c4" stroke-width="2"/><defs><radialGradient id="hub"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#9a6a1c"/></radialGradient></defs>
  <path d="M140 140h20l-2 18h-16z" fill="#a8321a" stroke="#fff" stroke-width="1"/><ellipse cx="150" cy="160" rx="13" ry="3" fill="#f6f1e7"/></svg>`}
 const wState=()=>LS.get('wheel',{last:0,ad:{d:'',n:0}});
@@ -1654,12 +1690,13 @@ const hms=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Mat
 let wSpin=false,wTimer=0;
 function openWheel(res){if(!res&&!wSpin&&wState().pending){const m=settleSpin();if(m)res=m}
  const w=wState(),ready=wReady(),adLeft=WHEEL_AD-(w.ad.d===today()?w.ad.n:0);
- openOv(`<h2>Şans Çarkı</h2><div class="wlay"><div class="whl"><svg class="ptr" viewBox="0 0 30 40"><path d="M15 40L2 12A13 13 0 1 1 28 12Z" fill="#d0142c" stroke="#fff3c4" stroke-width="2"/><circle cx="15" cy="13" r="5" fill="#fff3c4"/></svg>${wheelSVG()}</div><div class="wR"><div class="wsub">12 saatte bir ücretsiz çevirme hakkı!</div>
- <ul class="wodds"><li>Çip: 5.000 – 50.000</li><li>XP: 150 – 400</li><li>Nadir ödül: 250.000 çip</li></ul>
- <div id="wRes">${res?`<div class="wres">${res}</div>`:wSpin?'<div class="wres" style="font-size:18px">Çark dönüyor…</div>':''}</div>
- <div class="row wbt" ${wSpin?'style="visibility:hidden"':''}>${ready?`<button class="gbtn" data-p="spin" style="font-size:22px;padding:12px 34px">Ücretsiz Çevir</button>`:
-  `${adLeft>0?`<button class="gbtn" data-p="spinad">▶ Reklam izle ve çevir (${adLeft})</button>`:''}<button class="obtn" data-act="close">Kapat</button>`}</div>
- ${ready?'':`<span class="wcd">⏱ Sonraki ücretsiz hak: <b id="wCd">${hms(WHEEL_CD-(Date.now()-w.last))}</b></span>`}</div></div><div class="row" style="display:none"><button data-act="close"></button></div>`);$('#box').classList.add('wide');
+ const ico=k=>`<svg viewBox="-15 -15 30 30">${WICON[k]}</svg>`;
+ openOv(`<h2>Şans Çarkı</h2><div class="wlay"><div class="whl"><svg class="ptr" viewBox="0 0 30 40"><path d="M15 40L2 12A13 13 0 1 1 28 12Z" fill="#d0142c" stroke="#fff3c4" stroke-width="2"/><circle cx="15" cy="13" r="5" fill="#fff3c4"/></svg>${wheelSVG()}</div><div class="wR"><div class="wsub"><i>🎁</i>12 saatte bir ücretsiz çevirme hakkı!</div>
+ <ul class="wodds"><li>${ico('chips')}Çip: 5.000 – 50.000</li><li>${ico('xp')}XP: 150 – 400</li><li>${ico('chest')}Nadir ödül: 250.000 çip</li></ul>
+ <div id="wRes">${res?`<div class="wres"><span>${res}</span>${ico('chips')}</div>`:wSpin?'<div class="wres"><span style="font-size:20px">Çark dönüyor…</span></div>':''}</div>
+ <div class="row wbt" ${wSpin?'style="visibility:hidden"':''}>${ready?`<button class="gbtn wfree" data-p="spin">Ücretsiz Çevir</button>`:
+  `${adLeft>0?`<button class="gbtn wad" data-p="spinad"><i>▶</i> Reklam İzle ve Çevir <em>(${adLeft})</em></button>`:''}<button class="obtn wcl" data-act="close">Kapat</button>`}</div>
+ ${ready?'':`<span class="wcd"><i>🕓</i> Sonraki ücretsiz hak: <b id="wCd">${hms(WHEEL_CD-(Date.now()-w.last))}</b></span>`}</div></div><div class="row" style="display:none"><button data-act="close"></button></div>`);$('#box').classList.add('wide','whbox');
  clearInterval(wTimer);wTimer=setInterval(()=>{const e=$('#wCd');if(!e){clearInterval(wTimer);return}const left=WHEEL_CD-(Date.now()-wState().last);if(left<=0){clearInterval(wTimer);openWheel()}else e.textContent=hms(left)},1000)}
 /* Çark işlemi güvenli: hak tüketimi ile bekleyen ödül AYNI kayıtta yazılır; ödül tek kimlikle bir kez ödenir.
    Uygulama çark dönerken kapanırsa ödül bir sonraki açılışta verilir. */
@@ -1946,7 +1983,7 @@ function render(){const st=G.st;
  pe.innerHTML=vis.map((c,k)=>{const n=off+k,rot=((n*47)%23)-11,last=k===vis.length-1&&G.drop>=0;
   return cardH(c,last?'in'+dirOf(G.drop):'',`transform:rotate(${rot}deg) translate(${((n*13)%9)-4}px,${((n*7)%7)-3}px)`)}).join('');
  $('#deck').innerHTML=st.deck.length?[0,1,2].slice(0,Math.min(3,Math.ceil(st.deck.length/8))).map(k=>cardH(null,'',`left:${k*2}px;top:${-k*2}px`)).join(''):'';
- $('#deckN').textContent=st.deck.length?`Deste: ${st.deck.length}`:'Son el';
+ $('#deckN').innerHTML=st.deck.length?`Deste <b>${st.deck.length}</b>`:'Son el';
  const live=st.turn===0&&!G.busy;
  const mh=$('#myH');mh.classList.toggle('live',live);
  mh.innerHTML=st.hands[0].map((c,i)=>cardH(c,'',`order:${i}`).replace('<div class="card','<div data-i="'+i+'" class="card')).join('');
@@ -1954,7 +1991,7 @@ function render(){const st=G.st;
  $('#bO').textContent=`Bu el: ${st.caps[1].length} kart · ${st.pc[1]} pişti`;
  $('#bM').textContent=`Bu el: ${st.caps[0].length} kart · ${st.pc[0]} pişti`;
  $('#pO').classList.toggle('turn',st.turn%2===1);$('#pM').classList.toggle('turn',st.turn%2===0);
- $('#pO .nm span').textContent=G.n===4?'Rakipler':(G.net?PN[1]:'Rakip');$('#pM .nm span').textContent=G.n===4?'Siz':'Sen';$('#deck').style.left=$('#deckN').style.left=G.n===4?'330px':'';
+ $('#pO .nm span').textContent=G.n===4?'Rakipler':(G.net?PN[1]:'Rakip');$('#pM .nm span').textContent=G.n===4?'Siz':'Sen';$('#game').classList.toggle('p4',G.n===4);
  $('#pO .nm span+span').textContent=$('#pM .nm span+span').textContent=TARGET+"'e";
  for(const p of [0,1]){const n=st.caps[p].length,id=p?'#cO':'#cM';
   $(id).innerHTML=n?[0,1,2].slice(0,Math.min(3,Math.ceil(n/6))).map(k=>cardH(null,'',`left:${k*3}px;top:${-k*3}px`)).join(''):'';
@@ -2839,6 +2876,29 @@ function evalN(h,sty){const s=solve(h,false),p=pairsOf(h).n;const v=s.v*10+pot(s
 
 /* ---------- 101: açma, işleme ---------- */
 const BAR=()=>st&&st.bar?st.bar:{p:101,c:5};
+/* Istakadaki dizilişe göre per kontrolü (sıralı): küme ya da seri; grup birden fazla pere bölünebilir */
+function segMeld(T0){const n=T0.length;if(n<3)return null;const nj=T0.filter(t=>!isJ(t));if(!nj.length)return null;
+ if(n<=4){const v=en(nj[0]);if(nj.every(t=>en(t)===v)&&new Set(nj.map(ec)).size===nj.length)return {k:'set',n:v,t:T0.slice()}}
+ const i0=T0.findIndex(t=>!isJ(t)),c=ec(T0[i0]);
+ for(const dir of [1,-1]){const s0=en(T0[i0])-dir*i0;let ok=true;
+  for(let k=0;k<n;k++){const t=T0[k],want=s0+dir*k;if(want<1||want>13){ok=false;break}if(!isJ(t)&&(ec(t)!==c||en(t)!==want)){ok=false;break}}
+  if(ok){const a=s0,b=s0+dir*(n-1);return {k:'run',c,s:Math.min(a,b),e:Math.max(a,b),t:dir>0?T0.slice():T0.slice().reverse()}}}
+ return null}
+function groupMelds(G){const n=G.length,best=Array(n+1).fill(null);best[0]={v:0,m:[]};
+ for(let i=0;i<n;i++){if(!best[i])continue;for(let j=i+3;j<=n;j++){const m=segMeld(G.slice(i,j));if(!m)continue;const v=best[i].v+mval(m);if(!best[j]||v>best[j].v)best[j]={v,m:best[i].m.concat([m])}}}
+ return best[n]}
+const isPr=(a,b)=>isJ(a)||isJ(b)||(ec(a)===ec(b)&&en(a)===en(b));
+function groupPairs(G){const P=[];for(let i=0;i<G.length;){if(i+1<G.length&&isPr(G[i],G[i+1])){P.push([G[i],G[i+1]]);i+=2}else i++}return P}
+/* oyuncunun gönderdiği gruplardan açma planı (bütün taşlar açılamaz, en az bir taş elde kalmalı) */
+function planFromGroups(melds,handLen,need){let v=melds.reduce((a,m)=>a+mval(m),0);const used=melds.reduce((a,m)=>a+m.t.length,0);
+ if(used>=handLen){const m4=melds.find(m=>m.t.length>=4);if(m4){if(m4.k==='run'){m4.t.pop();m4.e--}else m4.t.pop()}else{melds.sort((a,b)=>mval(a)-mval(b));melds.shift()}v=melds.reduce((a,m)=>a+mval(m),0)}
+ return v>=need&&melds.length?melds:null}
+/* Istakadaki gruplar: aynı sırada yan yana duran taşlar (boşluk grubu böler) */
+function rackGroups(){const G=[];for(let r=0;r<2;r++){let cur=[];for(let c=0;c<15;c++){const id=st.rack[r*15+c],t=id==null?null:byId(id);if(t)cur.push(t);else{if(cur.length)G.push(cur);cur=[]}}if(cur.length)G.push(cur)}return G}
+function rackPlan(){let v=0;const melds=[],groups=[];for(const g of rackGroups()){const gm=groupMelds(g);if(gm){v+=gm.v;melds.push(...gm.m.map(m=>({...m,t:m.t.slice()})));groups.push(g)}}return {v,melds,groups}}
+function rackPairs(){const P=[];for(const g of rackGroups())P.push(...groupPairs(g));return P}
+function myOpenPlan(){const r=rackPlan();if(r.v<BAR().p)return null;return planFromGroups(r.melds,st.hands[0].length,BAR().p)}
+function myPairs(){let P=rackPairs();if(P.length*2>=st.hands[0].length)P=P.slice(0,-1);return P}
 function openPlan(h){const need=BAR().p,s=solve(h,true);if(s.v<need)return null;let melds=s.melds.map(m=>({...m,t:m.t.slice()}));
  if(!s.left.length){const m4=melds.find(m=>m.t.length>=4);
   if(m4){if(m4.k==='run'){m4.t.pop();m4.e--}else m4.t.pop()}
@@ -2855,7 +2915,7 @@ function layMeld(p,m){m.t.forEach(t=>takeOut(p,t));st.melds.push({o:p,k:m.k,t:m.
 function openHand(p,plan){plan=plan||openPlan(st.hands[p]);if(!plan)return false;const v=plan.reduce((a,m)=>a+mval(m),0),tl=plan.flatMap(m=>m.t),src=srcFor(p,tl.map(t=>t.id));
  plan.forEach(m=>layMeld(p,m));st.open[p]=true;st.otype[p]='run';st.otc[p]=st.tc;st.opts[p]=v;if(O.kat)st.bar.p=Math.max(st.bar.p,v+1);if(!p)st.mustOpen=false;
  const dur=animIn(tl,src);O.lastAnim=dur;setTimeout(()=>toast(p?`${NM[p]} ${v} açtı`:`${v} ile açtın!`),dur);return Math.max(1,dur)}
-function openPairs(p){const pr=pairsOf(st.hands[p]),need=BAR().c;if(pr.n<need)return false;let P=pr.P;if(!pr.left.length)P=P.slice(0,-1);if(P.length<need)return false;
+function openPairs(p,PP){const need=BAR().c;let P;if(PP)P=PP;else{const pr=pairsOf(st.hands[p]);if(pr.n<need)return false;P=pr.P;if(!pr.left.length)P=P.slice(0,-1)}if(P.length<need)return false;
  const tl=P.flat(),src=srcFor(p,tl.map(t=>t.id));
  P.forEach(x=>layMeld(p,{k:'pair',t:x}));st.open[p]=true;st.otype[p]='pair';st.otc[p]=st.tc;st.opts[p]=P.length;if(O.kat)st.bar.c=Math.max(st.bar.c,P.length+1);if(!p)st.mustOpen=false;
  const dur=animIn(tl,src);O.lastAnim=dur;setTimeout(()=>toast(p?`${NM[p]} ${P.length} çift açtı`:`${P.length} çiftle açtın!`),dur);return Math.max(1,dur)}
@@ -2911,10 +2971,10 @@ function toast(t,big){const e=$('#okToast');e.textContent=t;e.className='toast'+
 function wait(f,ms){setTimeout(()=>{if(!O.on)return;if(K.paused){O.pending=f;return}f()},K.sp(ms))}
 const myTurn=()=>O.on&&!O.over&&st&&st.turn===0;
 const MNAME=()=>O.m===3?'Eşli 101':O.m===2?'Katlamalı 101':O.m?'101 Okey':'Okey';
-function stats(){const H=st.hands[0],pr=pairsOf(H).n;
- if(!O.m){const v=Math.min(14,solve(H,false).v);return [`<div class="${v>=14?'ok':''}">Perde <b>${v}</b>/14 taş</div>`,`<div class="${pr>=7?'ok':''}">Çift <b>${pr}</b>/7</div>`]}
+function stats(){const H=st.hands[0],pr=rackPairs().length;
+ if(!O.m){const v=Math.min(14,rackPlan().melds.reduce((a,m)=>a+m.t.length,0));return [`<div class="${v>=14?'ok':''}">Perde <b>${v}</b>/14 taş</div>`,`<div class="${pr>=7?'ok':''}">Çift <b>${pr}</b>/7</div>`]}
  if(st.open[0]){const pen=H.reduce((a,t)=>a+(isJ(t)?101:en(t)),0);return [`<div>Elde <b>${H.length}</b> taş · ${pen} puan</div>`,`<div class="ok">Açtın <b>${st.otype[0]==='pair'?st.opts[0]+' çift':st.opts[0]}</b></div>`]}
- const v=solve(H,true).v,b=BAR();return [`<div class="${v>=b.p?'ok':''}">Sayı <b>${v}</b> / ${b.p}</div>`,`<div class="${pr>=b.c?'ok':''}">Çift <b>${pr}</b> / ${b.c}</div>`]}
+ const v=rackPlan().v,b=BAR(),rp=rackPairs().length;return [`<div class="${v>=b.p?'ok':''}">Sayı <b>${v}</b> / ${b.p}</div>`,`<div class="${rp>=b.c?'ok':''}">Çift <b>${rp}</b> / ${b.c}</div>`]}
 function turnFx(){if(O.drag)return;const mt=!!(myTurn()&&O.dealt),ok=$('#okey');ok.classList.toggle('myturn',mt);ok.classList.toggle('m101',!!O.m);
  if(mt&&!O.wasMt){const t=$('#okTurn');t.classList.remove('on');void t.offsetWidth;t.classList.add('on');try{K.SND.play('card')}catch(_){}try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(60)}catch(_){}}
  if(!mt)ok.classList.remove('peek');O.wasMt=mt}
@@ -2966,7 +3026,7 @@ function render(){if(!st)return;turnFx();const me=K.prof?K.prof():{name:'Sen'};
 function renderBar(disPh){const b=[];
  if(disPh){const H=st.hands[0],B=BAR();
   if(!O.m){const can=H.some(t=>winN(H.filter(x=>x!==t)));b.push(`<button data-ok="bitir" class="${can?'go':''}">Bitir</button>`)}
-  else if(!st.open[0]){const s=solve(H,true),pr=pairsOf(H).n,ok=!!openPlan(H);b.push(`<button data-ok="ac" class="${ok?'go':''}" ${ok?'':'disabled'}>Aç · ${s.v}</button>`);if(pr>=B.c-1)b.push(`<button data-ok="cac" class="${pr>=B.c?'go':''}" ${pr>=B.c?'':'disabled'}>Çift aç · ${pr}</button>`)}
+  else if(!st.open[0]){const s=rackPlan(),pr=rackPairs().length,ok=!!myOpenPlan();b.push(`<button data-ok="ac" class="${ok?'go':''}" ${ok?'':'disabled'}>Aç · ${s.v}</button>`);if(pr>=B.c-1)b.push(`<button data-ok="cac" class="${pr>=B.c?'go':''}" ${pr>=B.c?'':'disabled'}>Çift aç · ${pr}</button>`)}
   else{b.push('<button data-ok="yer">Yere aç / İşle</button>')}
   if(sidePend()){const can=st.open[0]?usable(0,st.sideT):!!openPlan(H);b.unshift(`<button data-ok="geri" class="${can?'':'go'}">Geri bırak</button>`)}
   else if(O.sel!==null)b.push('<button data-ok="at">At</button>')}
@@ -3128,7 +3188,7 @@ function meDeck(){if(!canDraw())return;if(O.net){if(!O.busy){sendHint({a:'draw'}
 function meSide(){if(!canDraw())return;const pv=st.dis[3],t=pv[pv.length-1];if(!t)return;if(O.net){if(!O.busy){sendHint({a:'side'});pv.pop();st.hands[0].push(t);if(O.wantSlot!=null&&st.rack[O.wantSlot]===null){st.rack[O.wantSlot]=t.id;O.wantSlot=null}else putSlot(t.id);K.SND.play('checker');st.phase='discard';O.optimDraw=true;render()}return netAct({a:'side'})}
  O.busy=true;drawSide(0);setTimeout(()=>{O.busy=false;render();hint()},K.sp(340))}
 function hint(){if(!O.m){const H=st.hands[0];if(H.some(t=>winN(H.filter(x=>x!==t))))msg('Elin bitiyor! Bitir tuşuna bas',3000);else msg('Bir taş seç ve at')}
- else if(sidePend()&&!st.open[0])msg(openPlan(st.hands[0])?'Soldan aldığın taşla açabilirsin: Aç tuşuna bas':`Sayın ${solve(st.hands[0],true).v}, ${BAR().p} için yetmiyor. Taşı Geri bırak ile geri koyabilirsin`,3500);
+ else if(sidePend()&&!st.open[0])msg(openPlan(st.hands[0])?(myOpenPlan()?'Soldan aldığın taşla açabilirsin: Aç tuşuna bas':'Açabilirsin: perlerini ıstakada yan yana diz, sonra Aç'):`Sayın ${solve(st.hands[0],true).v}, ${BAR().p} için yetmiyor. Taşı Geri bırak ile geri koyabilirsin`,3500);
  else if(sidePend())msg(usable(0,st.sideT)?'Soldan aldığın taşı kullan: Yere aç / İşle':'Bu taşı işleyemiyorsun: Geri bırak ile geri koy',3200);
  else if(!st.open[0]&&solve(st.hands[0],true).v>=BAR().p)msg(`Elin ${solve(st.hands[0],true).v} ediyor, ${BAR().p} barajını geçtin: açabilirsin!`,3000)}
 function meDiscard(id){if(!canDis())return;const t=byId(id);if(!t)return;if(O.net){if(sidePend())return msg(st.open[0]?'Soldan aldığın taşı önce işle ya da Geri bırak':'Soldan aldığın taşla önce aç ya da Geri bırak',3000);/* anında göster: taş hemen yere gitsin, sunucu cevabı sonra gelir */
@@ -3205,8 +3265,10 @@ function initUI(){const ok=$('#okey'),rack=$('#okRack');
   else if(a==='seri'){sortRun();O.sel=null;K.SND.play('deal');render()}
   else if(a==='cift'){sortPairs();O.sel=null;K.SND.play('deal');render()}
   else if(a==='bitir')meFinish(O.sel);
-  else if(a==='ac'){if(O.net){if(canDis())netAct({a:'open'})}else if(canDis()&&openHand(0)){render();hint()}}
-  else if(a==='cac'){if(O.net){if(canDis())netAct({a:'pairs'})}else if(canDis()&&openPairs(0)){render();hint()}}
+  else if(a==='ac'){const pl=myOpenPlan();if(!pl){msg('Istakada açacağın perleri yan yana diz (aralarında boşluk bırak)',2600);return}
+   if(O.net){if(canDis())netAct({a:'open',groups:pl.map(m=>m.t.map(t=>t.id))})}else if(canDis()&&openHand(0,pl)){render();hint()}}
+  else if(a==='cac'){const P=myPairs();if(P.length<BAR().c){msg('Çiftleri ıstakada yan yana diz',2400);return}
+   if(O.net){if(canDis())netAct({a:'pairs',pairs:P.map(x=>x.map(t=>t.id))})}else if(canDis()&&openPairs(0,P)){render();hint()}}
   else if(a==='yer'){if(!canDis())return;if(O.net)return netAct({a:'lay'});const n=layMore(0,false);if(st.sideT&&!st.hands[0].includes(st.sideT))st.sideT=null;render();msg(n?'Yere açtın, şimdi bir taş at':'İşlenecek ya da açılacak taş yok')}})}
 initUI();
 
@@ -3216,7 +3278,7 @@ O.hint=new Set();
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0,game:'okey',modeG:{okey:1,batak:0,pisti:0,tavla:0,papaz:0}};
 const GM={okey:{t:'Okey',modes:['Normal','101','Katlamalı']},pisti:{t:'Pişti',modes:['Tekli','Eşli']},tavla:{t:'Tavla',modes:['Tek oyun']},batak:{t:'Batak',modes:['İhaleli','Eşli','Gömmeli','Koz Maça','3-5-8']},papaz:{t:'Papaz Kimde',modes:['4 kişi']}};
 const ERR={bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
- yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
+ yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',gecersiz_per:'Istakadaki perlerden biri geçersiz',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
  islenmez:'Bu taş buraya işlenmez',son_tas:'Son taşını atarak bitirmelisin',cakisma:'Bir saniye, masa güncelleniyor',net:'İnternet bağlantısı yok',masa_yok:'Masa bulunamadı',
  acma_yok:'Açacak perin yok',atis_gecersiz:'Bu taşı atamazsın',baslatamazsin:'Masayı sadece masa sahibi başlatabilir',bilinmeyen:'Bu işlem yapılamadı',
  bitis_yok:'Bu elle bitiremezsin',bitmedi:'Oyun henüz bitmedi',bitti:'Bu el bitti',cekme_degil:'Şu an taş çekme sırası değil',gecersiz_koz:'Bu koz olmaz',
