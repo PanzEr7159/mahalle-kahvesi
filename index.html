@@ -1667,8 +1667,8 @@ function openLevels(){let cum=0,rows='';for(let l=1;l<MAXLV;l++){const n=needXP(
 
 /* ================= ŞANS ÇARKI (12 saatte bir) ================= */
 const WHEEL_CD=12*3600*1000,WHEEL_AD=2;
-const WHEEL=[{a:'10.000',b:'Çip',k:'chip',v:10000,w:24,i:'chip'},{a:'150',b:'XP',k:'xp',v:150,w:18,i:'xp'},{a:'15.000',b:'Çip',k:'chip',v:15000,w:8,i:'chips'},{a:'50.000',b:'Çip',k:'chip',v:50000,w:9,i:'chips'},
- {a:'400',b:'XP',k:'xp',v:400,w:11,i:'xp'},{a:'Nadir',b:'Ödül',k:'rare',v:250000,w:4,i:'chest'},{a:'25.000',b:'Çip',k:'chip',v:25000,w:20,i:'chips'},{a:'5.000',b:'Çip',k:'chip',v:5000,w:8,i:'chip'}];
+const WHEEL=[{a:'10.000',b:'Çip',k:'chip',v:10000,w:22,i:'chip'},{a:'150',b:'XP',k:'xp',v:150,w:16,i:'xp'},{a:'15.000',b:'Çip',k:'chip',v:15000,w:13,i:'chips'},{a:'50.000',b:'Çip',k:'chip',v:50000,w:4,i:'chips'},
+ {a:'400',b:'XP',k:'xp',v:400,w:8,i:'xp'},{a:'Nadir',b:'Ödül',k:'rare',v:250000,w:2,i:'chest'},{a:'25.000',b:'Çip',k:'chip',v:25000,w:9,i:'chips'},{a:'5.000',b:'Çip',k:'chip',v:5000,w:26,i:'chip'}];
 const CHIP1=(x,y,r=9)=>`<g transform="translate(${x} ${y})"><ellipse cy="3" rx="${r}" ry="${r*.42}" fill="#7a0d16"/><ellipse rx="${r}" ry="${r*.42}" fill="#d8283a" stroke="#fff3c4" stroke-width="1.6" stroke-dasharray="3.2 2.6"/><ellipse rx="${r*.45}" ry="${r*.19}" fill="#fff3c4"/></g>`;
 const WICON={chip:CHIP1(0,4,10)+CHIP1(0,-1,10),
  chips:CHIP1(-8,6,9)+CHIP1(-8,1,9)+CHIP1(8,6,9)+CHIP1(0,-3,9)+CHIP1(0,-8,9),
