@@ -877,6 +877,7 @@ button.lxProf{font:inherit;color:inherit;cursor:pointer;text-align:left}button.l
 .onPfXpT{font-size:11.5px;opacity:.75;margin-top:-3px}
 .onPfS{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.onPfS div{min-width:120px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(233,196,106,.22);text-align:center}.onPfS small{display:block;font-size:11px;opacity:.7}.onPfS b{font-size:20px;color:#ffe39a}
 .onPfG{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.onPfG div{width:118px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.3);font-size:12px;text-align:center}.onPfG b{display:block;color:#f3e3b5;font-size:13px}.onPfG span{opacity:.75}
+.wroom .ws .wX{position:absolute;top:-4px;right:12px;width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid #fff3c4;background:#c8242c;color:#fff;font:900 11px/1 Nunito,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:2}
 </style>
 <section id="game" class="scr">
  <div class="pnl" id="pO" style="top:30px"><div class="nm"><span>Rakip</span><span>101'e</span></div><div class="sc" id="sO">0</div><div class="sb" id="bO"></div></div>
@@ -2066,7 +2067,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
  else if(p==='bkgo'){const t=$('#bkIn');bkCheck(t?t.value.trim():'')}else if(p==='bkyes')bkRestore();else if(p==='bkno'){BK_PEND=null;openBackup('Geri yükleme iptal edildi. Kayıtların değişmedi.')}
  else if(p==='stats')openStats(v);else if(p==='chal')claimChal();else if(p==='cups')openCups();else if(p==='cupuse'){const c=cupSt();c.sel=v;LS.set('cups',c);openCups()}else if(p==='cupbuy')cupBuy(v);
  else if(p==='rtab')openOv(rulesHTML(v));else if(p==='recoach1'){try{localStorage.removeItem('coach_'+v)}catch(_){}flash('Öğretici bir sonraki oyunda tekrar gösterilecek')}
- else if(p==='avcancel'){AVS=null;openProfile()}else if(p==='avsave'){PF.av=AVS.av;PF.fr=AVS.fr;AVS=null;applyProf();try{K.net&&K.net.setFr&&K.net.setFr(PF.fr)}catch(_){}flash('Avatar kaydedildi');openProfile()}
+ else if(p==='avcancel'){AVS=null;if(MODE==='on'&&K.net&&K.net.prof)K.net.prof();else openProfile()}else if(p==='avsave'){PF.av=AVS.av;PF.fr=AVS.fr;AVS=null;applyProf();try{K.net&&K.net.setFr&&K.net.setFr(PF.fr)}catch(_){}flash('Avatar kaydedildi');if(MODE==='on'&&K.net&&K.net.prof)K.net.prof();else openProfile()}
  else if(p==='wheel')openWheel();else if(p==='spin')spinWheel(false);
  else if(p==='spinad'){const w=wState();if((w.ad.d===today()?w.ad.n:0)>=WHEEL_AD)return;closeOv();showAd(()=>{openWheel();setTimeout(()=>spinWheel(true),300)})}
  else if(p==='coll')openColl(b.dataset.t);else if(p==='tvuse'){const c=tvc();c[b.dataset.t]=v;LS.set('tvc',c);applyTvc();openColl(b.dataset.t)}
@@ -3628,7 +3629,7 @@ const SB_URL='https://pogvjvlgitrgszzkenym.supabase.co',SB_KEY='sb_publishable_B
 O.hint=new Set();
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0,game:'okey',modeG:{okey:1,batak:0,pisti:0,tavla:0,papaz:0}};
 const GM={okey:{t:'Okey',modes:['Normal','101','Katlamalı']},pisti:{t:'Pişti',modes:['Tekli','Eşli']},tavla:{t:'Tavla',modes:['Tek oyun']},batak:{t:'Batak',modes:['İhaleli','Eşli','Gömmeli','Koz Maça','3-5-8']},papaz:{t:'Papaz Kimde',modes:['4 kişi']}};
-const ERR={bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
+const ERR={bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',yer_yok:'Bu yer zaten boş',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
  yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',gecersiz_per:'Istakadaki perlerden biri geçersiz',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
  islenmez:'Bu taş buraya işlenmez',son_tas:'Son taşını atarak bitirmelisin',cakisma:'Bir saniye, masa güncelleniyor',net:'İnternet bağlantısı yok',masa_yok:'Masa bulunamadı',
  acma_yok:'Açacak perin yok',atis_gecersiz:'Bu taşı atamazsın',baslatamazsin:'Masayı sadece masa sahibi başlatabilir',bilinmeyen:'Bu işlem yapılamadı',
@@ -3646,7 +3647,7 @@ async function netInit(){await loadSB();
  const pf=K.prof(),av=pf.av&&pf.av!=='photo'&&pf.av.length<30?pf.av:null;
  const {data,error}=await NET.sb.rpc('me',{p_name:pf.name||null,p_av:av});if(error)throw error.message;NET.me=data;try{localStorage.setItem('mk_onl','1');localStorage.setItem('onCache',JSON.stringify({name:data.name,av:pf.av,fr:pf.fr,bal:data.bal,vip:data.vip||0}));K.renderEntry&&K.renderEntry()}catch(_){}if(!NET.invT)invPoll();setTimeout(badges,50);try{K.LS.set('vipLv',data.vip||0);NET.sb.rpc('set_fr',{p_fr:pf.fr||null}).then(()=>{},()=>{})}catch(_){}
  if(data.newacc&&!NET.naWarn){NET.naWarn=1;setTimeout(()=>K.flash('Bu internet ağından bugün çok hesap açıldı: başlangıç online çipi 5.000',3500),600)}
- if(data.room&&!NET.room&&!NET.resAsk){NET.resAsk=1;setTimeout(()=>{const sc=document.querySelector('.scr.on');if(NET.room||!sc||sc.id!=='onhome')return;
+ if(data.room&&data.room!==NET.left&&!NET.room&&!NET.resAsk){NET.resAsk=1;setTimeout(()=>{const sc=document.querySelector('.scr.on');if(NET.room||!sc||sc.id!=='onhome')return;
   K.openOv('<h2>Yarım kalan masan var</h2><p style="text-align:center">Bağlantın kopmuştu. Masan hâlâ açık, oyuna kaldığın yerden devam edebilirsin.</p><div class="row"><button class="gbtn" data-on="resume">Masana dön</button><button class="obtn" data-on="lobby2">Sonra</button></div>')},900)}
  return data}
 /* Yavaş internet: istek 15 sn'de dönmezse bağlantı sorunu say, yoklama yeniden dener */
@@ -3668,7 +3669,7 @@ function hb(){clearInterval(NET.hbT);NET.hbT=setInterval(()=>{if(!NET.room||!NET
 const MODE_N=['Normal','101','Katlamalı'],SAL=[[5000,'Çaylak'],[10000,'Esnaf'],[20000,'Ağa'],[50000,'Paşa'],[100000,'Sultan']];
 const ONLV=xp=>{let l=1,x=xp||0;while(l<100){const n=Math.round((600+30*Math.pow(l-1,1.38))/50)*50;if(x<n)return {l,x,n};x-=n;l++}return {l:100,x:0,n:1}};
 const SAL_IMG={5000:'caylak',10000:'esnaf',20000:'aga',50000:'pasa',100000:'sultan'};
-function lobbyHTML(){const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.game],lv=ONLV(m.xp),pf=K.prof();try{localStorage.setItem('onCache',JSON.stringify({name:m.name,av:pf.av,fr:pf.fr,bal:m.bal,vip:m.vip||0}))}catch(_){}
+function lobbyHTML(){NET.prof=0;const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.game],lv=ONLV(m.xp),pf=K.prof();try{localStorage.setItem('onCache',JSON.stringify({name:m.name,av:pf.av,fr:pf.fr,bal:m.bal,vip:m.vip||0}))}catch(_){}
  const dock=[['tasks','Görevler',tasksReady()?1:0],['achs','Başarımlar',achsReady()?1:0],['top','Sıralama',0],['friends','Arkadaşlar',0],['gifts','Hediyeler',m.gn||0],['notes','Bildirim',m.nn||0]]
   .map(([k,t,n])=>`<button class="lxD" data-on="${k}"${k==='gifts'?' id="onGiftB"':k==='notes'?' id="onNoteB"':''} aria-label="${t}"><span>${LXI[k]}</span>${n?(k==='gifts'||k==='notes'?` <i class="ondot n">${n}</i>`:' <i class="ondot"></i>'):''}<em>${t}</em></button>`).join('');
  const R=15,C=2*Math.PI*R,pct=Math.max(0,Math.min(1,lv.x/lv.n));
@@ -3683,7 +3684,7 @@ function lobbyHTML(){const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.game],lv=ONL
  <div class="lxMid"><div class="lxSeg">${G.modes.map((x,i)=>`<button class="${md===i?'on':''}" data-on="mode" data-v="${i}">${x}</button>`).join('')}</div>${(()=>{const ci=Math.max(0,SAL.findIndex(([b])=>b===NET.bet)),cur=SAL[ci];
   return `<div class="lxLg"><button class="lxLgB t${ci}" data-on="lgdrop" aria-label="Lig seç"><img src="img/ui/${SAL_IMG[cur[0]]||'caylak'}.jpg" alt=""><span><small>Ligin</small><b>${cur[1]}</b></span><em><i class="pchip"></i>${K.fmt(cur[0])}</em><i class="ar">▾</i></button>
   <div class="lxLgL">${SAL.map(([b,n],i)=>{const ok=K.ligOk(m.bal,b);return `<button class="lxLgI t${i}${NET.bet===b?' on':''}${ok?'':' dim'}" data-on="bet" data-v="${b}"><img src="img/ui/${SAL_IMG[b]||'caylak'}.jpg" alt=""><b>${n}</b><small><i class="pchip"></i>${K.fmt(b)}</small>${ok?'':'<i class="lk">🔒</i>'}</button>`}).join('')}<p>${m.bal<5000?'Online çipin 5.000\'in altında, masaya oturamazsın.':'Kendi ligindeki oyuncularla eşleşirsin'}</p></div></div>`})()}</div>
- <div class="lxBot">${m.room?`<button class="lxRes" data-on="resume">Masana dön</button>`:''}<button class="lxPlay" data-on="quick"><span>${LXI.play}</span>HIZLI OYUN</button><button class="lxDark" data-on="create">Özel masa kur</button><span class="lxCode"><input id="onCode" maxlength="5" placeholder="Masa kodu" autocomplete="off"><button data-on="join">Katıl</button></span></div></div>`}
+ <div class="lxBot">${m.room&&m.room!==NET.left?`<button class="lxRes" data-on="resume">Masana dön</button>`:''}<button class="lxPlay" data-on="quick"><span>${LXI.play}</span>HIZLI OYUN</button><button class="lxDark" data-on="create">Özel masa kur</button><span class="lxCode"><input id="onCode" maxlength="5" placeholder="Masa kodu" autocomplete="off"><button data-on="join">Katıl</button></span></div></div>`}
 /* ---------- Online görevler, başarımlar, sıralama, arkadaşlar ---------- */
 const TASKS=[['t1','Bugün 3 online maç oyna',5000,t=>[Math.min(3,t.n||0),3]],['t2','Bugün 1 online maç kazan',7500,t=>[Math.min(1,t.w||0),1]],['t3','Bugün 2 farklı oyunda oyna',5000,t=>[Math.min(2,(t.g||[]).length),2]]];
 const ACHS=[['a1','İlk online galibiyet',10000,m=>[Math.min(1,m.wins||0),1]],['a2','10 online galibiyet',25000,m=>[Math.min(10,m.wins||0),10]],['a3','50 online galibiyet',100000,m=>[Math.min(50,m.wins||0),50]],
@@ -3773,8 +3774,8 @@ function invPoll(){clearInterval(NET.invT);NET.invT=setInterval(async()=>{if(!NE
 setTimeout(()=>{try{if(localStorage.getItem('mk_onl'))netInit().catch(()=>{})}catch(_){}},4000);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function online(){K.openOv('<h2>Online</h2><p style="text-align:center">Sunucuya bağlanılıyor…</p>');
- try{await netInit();if(!NET.room)NET.sb.rpc('here',{p_room:null}).then(()=>{},()=>{});if(!NET.betSet||!K.ligOk(NET.me.bal,NET.bet))NET.bet=K.ligFor(NET.me.bal)||5000;K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">${errT(e)===ERR.net?'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.':'Bağlanılamadı: '+esc(errT(e))}</p><div class="row"><button class="gbtn" data-act="online">Tekrar dene</button><button class="obtn" data-act="entry">Girişe dön</button></div>`)}}
-function onProfHTML(){const m=NET.me,pf=K.prof(),lv=ONLV(m.xp),g=m.games||0,w=m.wins||0,S=m.stats||{};
+ try{if(NET.leaving)await NET.leaving;await netInit();if(!NET.room)NET.sb.rpc('here',{p_room:null}).then(()=>{},()=>{});if(!NET.betSet||!K.ligOk(NET.me.bal,NET.bet))NET.bet=K.ligFor(NET.me.bal)||5000;K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">${errT(e)===ERR.net?'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.':'Bağlanılamadı: '+esc(errT(e))}</p><div class="row"><button class="gbtn" data-act="online">Tekrar dene</button><button class="obtn" data-act="entry">Girişe dön</button></div>`)}}
+function onProfHTML(){NET.prof=1;const m=NET.me,pf=K.prof(),lv=ONLV(m.xp),g=m.games||0,w=m.wins||0,S=m.stats||{};
  const per=Object.keys(GM).map(k=>{const x=S[k]||{},t=(x.w||0)+(x.l||0)+(x.t||0);return `<div><b>${GM[k].t}</b><span>${t} maç · ${x.w||0} galibiyet</span></div>`}).join('');
  return `<div data-box="lobxb lxsub"><h2 class="lxT">Profilim</h2><div class="onPf"><button class="onPfAv" data-p="avatar" aria-label="Avatarı değiştir">${K.avHTML(pf.av,pf.fr,120)}<i class="pen">✎</i></button>
  <div class="onPfR"><h3>${esc(m.name)}</h3><div class="onPfId">Oyuncu ID: <b>${m.pid}</b><button data-on="cpid">Kopyala</button></div>
@@ -3782,19 +3783,19 @@ function onProfHTML(){const m=NET.me,pf=K.prof(),lv=ONLV(m.xp),g=m.games||0,w=m.
  <div class="onPfRow"><b style="color:#9fe0ff">Seviye ${lv.l}</b></div><div class="onPfXp"><i style="width:${Math.round(Math.max(0,Math.min(1,lv.x/lv.n))*100)}%"></i></div><div class="onPfXpT">${K.fmt(lv.x)} / ${K.fmt(lv.n)} XP</div></div></div>
  <div class="onPfS"><div><small>Oynanan maç</small><b>${K.fmt(g)}</b></div><div><small>Galibiyet</small><b>${K.fmt(w)}</b></div><div><small>Kazanma oranı</small><b>%${g?Math.round(w/g*100):0}</b></div></div>
  <div class="onPfG">${per}</div>
- <div class="lxBot"><button class="lxDark" data-on="achs">Başarımlar</button><button class="lxDark" data-on="top">Sıralama</button><button class="lxDark" data-on="friends">Arkadaşlar</button><button class="lxDark" data-on="lobby">Geri</button></div></div>`}
+ <div class="lxBot"><button class="lxDark" data-on="achs">Başarımlar</button><button class="lxDark" data-on="top">Sıralama</button><button class="lxDark" data-on="friends">Arkadaşlar</button><button class="lxDark" data-on="profback">Geri</button></div></div>`}
 function waitHTML(s){const host=!!(s.seats[s.me]&&s.seats[s.me].uid===s.host),n=s.seats.filter(Boolean).length,open=!s.priv||s.pub;
  const left=Math.max(0,Math.ceil((60000-(s.now-s.open_at))/1000));
  const ns=s.seats.length,pos=ns===2?['b','t']:ns===3?['b','r','l']:['b','r','t','l'],seat=i=>{const x=s.seats[i],L=pos[(i-s.me+ns)%ns];
-  return x?`<div class="ws ${L} f"><i style="background-image:url(img/av/${esc(x.av)}.jpg)"></i><b>${esc(x.name)}</b>${i===s.me?'<small>sen</small>':x.uid===s.host?'<small>masa sahibi</small>':''}</div>`
+  return x?`<div class="ws ${L} f"><i style="background-image:url(img/av/${esc(x.av)}.jpg)"></i><b>${esc(x.name)}</b>${i===s.me?'<small>sen</small>':x.bot?'<small>bot</small>':x.uid===s.host?'<small>masa sahibi</small>':''}${host&&s.priv&&i!==s.me?`<button class="wX" data-on="kick" data-v="${i}" aria-label="${esc(x.name)} masadan çıkar">✕</button>`:''}</div>`
    :`<button class="ws ${L} e" data-on="sit" data-v="${i}"><i></i><b>Otur</b></button>`};
  const info=open?(s.nobot?`${n}/${ns} oyuncu · Oyuncular bekleniyor (botsuz)`:`${n}/${ns} oyuncu · ${left?left+' sn sonra boş yerlere bot oturur':'Başlıyor…'}`)
-  :(host?'Arkadaşın gelince Başlat\'a bas. Masa dolmazsa hızlı oyuna açılır.':'Masa sahibinin başlatması bekleniyor…');
+  :(host?(n>=ns?'Masa hazır. Başlat\'a bas.':'Arkadaşın gelince ya da bot ekleyince Başlat\'a bas. Masa dolmazsa hızlı oyuna açılır.'):'Masa sahibinin başlatması bekleniyor…');
  return `<div data-box="lobxb lxsub wroom"><h2 class="lxT">${s.priv?'Özel masa':'Masa doluyor'}</h2><div class="wSub"><img src="img/ui/${({5000:'caylak',10000:'esnaf',20000:'aga',50000:'pasa',100000:'sultan'})[s.bet]||'caylak'}.jpg" alt=""><span>${(GM[s.game||'okey']||GM.okey).modes[s.mode]} ${(GM[s.game||'okey']||GM.okey).t} · <b>${LIGN(s.bet)}</b> · <i class="pchip"></i>${K.fmt(s.bet)}</span></div>
  ${s.priv?`<div class="wCode"><small>Davet kodu</small><b>${s.code}</b><button data-on="share">Paylaş</button></div>`:''}
  <div class="wtbl"><div class="wfelt">${n}/${ns}</div>${s.seats.map((_,i)=>seat(i)).join('')}</div>
  <p style="text-align:center;font-size:13px;opacity:.88;margin:4px 0 8px">${info}</p>
- <div class="lxBot" style="flex-wrap:wrap;gap:8px">${s.priv&&host&&!s.pub?`<button class="lxPlay" data-on="start"><span>${LXI.play}</span>BAŞLAT</button>`:''}${s.priv?`<button class="lxDark wI" data-on="friends" data-v="inv"><span>${LXI.friends}</span>Arkadaşını çağır</button>`:''}${s.priv&&host?`<button class="lxDark" data-on="nobot">${s.nobot?'Bot gelsin':'Botsuz bekle'}</button><button class="lxDark" data-on="close">Masayı kapat</button>`:''}<button class="lxDark" data-on="leave">Ayrıl</button></div></div>`}
+ <div class="lxBot" style="flex-wrap:wrap;gap:8px">${s.priv&&host&&!s.pub?`<button class="lxPlay" data-on="start"><span>${LXI.play}</span>BAŞLAT</button>`:''}${s.priv?`<button class="lxDark wI" data-on="friends" data-v="inv"><span>${LXI.friends}</span>Arkadaşını çağır</button>`:''}${s.priv&&host?`${!s.pub&&n<ns?'<button class="lxDark" data-on="addbot">+ Bot ekle</button>':''}<button class="lxDark" data-on="close">Masayı kapat</button>`:''}<button class="lxDark" data-on="leave">Ayrıl</button></div></div>`}
 const LIGN=b=>({5000:'Çaylak',10000:'Esnaf',20000:'Ağa',50000:'Paşa',100000:'Sultan'})[b]||'';
 function offAll(){for(const k of ['batak','pisti','tavla','papaz'])try{K.games[k].netOff()}catch(_){}}
 function poll(){clearTimeout(NET.timer);let d=NET.live?2000:(O.net&&st&&st.turn===0?1200:800);if(NET.due)d=Math.min(d,NET.due);NET.due=null;NET.timer=setTimeout(tick,d)}
@@ -3828,15 +3829,15 @@ function merge(m){try{const L=NET.last;if(!L||m.id!==NET.room||m.id!==L.id||m.ve
  return {...m,me,away:L.away,pinfo:L.pinfo,g:{...m.g,mine:L.g.mine}}}catch(_){return null}}
 async function tick(pre){if(!NET.room){unsub();return}sub();NET.ticking=true;try{await tick0(pre)}finally{NET.ticking=false;if(NET.kick){NET.kick=false;const q=NET.pre;NET.pre=null;clearTimeout(NET.timer);setTimeout(()=>tick(q&&(q.g&&q.g.mine||merge(q))?q:null),0)}}}
 /* Masada artık koltuğum yok (Devam et'e basmadım, uzun süre yoktum ya da masa gitti): ekranı temizle, açıkla, menüye dön */
-function kicked(s){const inGame=O.net||['batak','pisti','tavla','papaz'].some(k=>K.games[k].isNet&&K.games[k].isNet()),wasWait=NET.wasWait;
+function kicked(s,prev){const inGame=O.net||['batak','pisti','tavla','papaz'].some(k=>K.games[k].isNet&&K.games[k].isNet()),wasWait=NET.wasWait;
  NET.room=null;NET.last=null;unsub();clearTimeout(NET.timer);K.tm.stop();
  if(O.net){O.net=false;O.on=false}offAll();NET.wasWait=0;
  if(!inGame&&!wasWait){K.closeOv();return}
- const why=s&&s.status==='play'&&inGame?'Oyun sonunda "Devam et"e basmadığın için yerine bot oturdu.':wasWait&&!inGame?'Uzun süre bağlantın olmadığı için masadan çıkarıldın.':'Bu masadaki yerin artık yok.';
+ const why=s&&s.status==='play'&&inGame?'Oyun sonunda "Devam et"e basmadığın için yerine bot oturdu.':wasWait&&!inGame&&((s&&s.status==='wait')||(!s&&prev&&prev.status==='wait'&&prev.priv&&!prev.pub))?'Masa sahibi seni masadan çıkardı.':wasWait&&!inGame?'Uzun süre bağlantın olmadığı için masadan çıkarıldın.':'Bu masadaki yerin artık yok.';
  K.show('onhome');K.mode='on';K.openOv(`<h2>Masadan kalktın</h2><p style="text-align:center">${why}</p><div class="row"><button class="gbtn" data-on="lobby">Online'a dön</button></div>`)}
 async function tick0(pre){let s=pre;if(!s){try{s=await rs()}catch(e){poll();return}}
- if(s&&NET.last&&NET.last.id===s.id&&s.ver<NET.last.ver){poll();return}NET.last=s;turnNote(s);
- if(!s||s.me<0){kicked(s);return}
+ if(s&&NET.last&&NET.last.id===s.id&&s.ver<NET.last.ver){poll();return}const prev=NET.last;NET.last=s;turnNote(s);
+ if(!s||s.me<0){kicked(s,prev);return}
  if(s.status==='wait'){NET.wasWait=1;if((!O.net||O.over)&&!NET.sub)K.openOv(waitHTML(s));if((!s.priv||s.pub)&&!s.nobot&&s.now-s.open_at>60000)call({a:'tick',room:NET.room}).catch(()=>{})}
  else if(s.status==='play'||s.status==='over'){NET.sub=null;NET.game=s.game||'okey';if(NET.game!=='okey')K.games[NET.game].netEnter(s);else netEnter(s);
   const G=s.g;NET.due=null;if(G&&!G.over){
@@ -3903,11 +3904,11 @@ function useHandGroups(ids,kind){const H=(ids||[]).map(TID);let G,left;if(kind==
 async function netAct(b){if(!O.net||O.busy)return;O.busy=true;render();let r=null;NET.pendAt=Date.now();try{r=await call({...b,a:'act',x:b.a,room:NET.room});K.tm.done()}catch(e){msg(errT(e),3000)}NET.pendAt=0;O.busy=false;NET.ver=-1;feed(r)}
 /* Hamle cevabında gelen yeni durumu doğrudan kullan (ayrıca sormadan) */
 function feed(r){const p=r&&r.s&&r.s.id===NET.room?r.s:null;if(NET.ticking){if(p)NET.pre=p;NET.kick=true;return}clearTimeout(NET.timer);tick(p)}
-async function netGo(a,extra){try{const r=await call({a,...extra});NET.room=r.room||NET.room;O.over=false;NET.wasWait=0;tick()}catch(e){const m=String(e).split('|');if(m[0]==='lig_farki'){K.openOv(`<h2>Lig farkı var!</h2><p style="text-align:center;font-size:16px">Bu masa ${LIGN(+m[1])} ligi, sen ${LIGN(K.ligFor(NET.me.bal))||'—'} ligindesin.</p><div class="row"><button class="obtn" data-on="lobby">Tamam</button></div>`);return}K.flash?K.flash(errT(e)):alert(errT(e))}}
-async function netLeave(){const r=NET.room;NET.room=null;unsub();clearTimeout(NET.timer);if(O.net){O.net=false;O.on=false}offAll();K.tm.stop();if(r)try{await call({a:'leave',room:r})}catch(_){}}
+async function netGo(a,extra){try{const r=await call({a,...extra});NET.room=r.room||NET.room,NET.left=null;O.over=false;NET.wasWait=0;tick()}catch(e){const m=String(e).split('|');if(m[0]==='lig_farki'){K.openOv(`<h2>Lig farkı var!</h2><p style="text-align:center;font-size:16px">Bu masa ${LIGN(+m[1])} ligi, sen ${LIGN(K.ligFor(NET.me.bal))||'—'} ligindesin.</p><div class="row"><button class="obtn" data-on="lobby">Tamam</button></div>`);return}K.flash?K.flash(errT(e)):alert(errT(e))}}
+async function netLeave(){const r=NET.room;NET.room=null;unsub();clearTimeout(NET.timer);if(O.net){O.net=false;O.on=false}offAll();K.tm.stop();if(r){NET.left=r;NET.leaving=call({a:'leave',room:r}).catch(()=>{});await NET.leaving;NET.leaving=null}}
 function buzz(p){try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(_){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!b)return;const a=b.dataset.on;
- if(a==='myprof')K.openOv(onProfHTML());else if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
+ if(a==='myprof')K.openOv(onProfHTML());else if(a==='profback'){NET.prof=0;K.openOv(lobbyHTML())}else if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='game'){NET.game=b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='lgdrop'){const L=b.closest('.lxLg');if(L)L.classList.toggle('open')}
  else if(a==='bet'){const v=+b.dataset.v;if(!K.ligOk(NET.me.bal,v)){K.flash('Bu salon senin ligin değil');return}NET.bet=v;NET.betSet=1;K.openOv(lobbyHTML())}
@@ -3916,8 +3917,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!
  else if(a==='resume'){NET.room=NET.me.room;tick()}
  else if(a==='claim'){const k=b.dataset.v;b.disabled=true;NET.sb.rpc('claim',{p_kind:k}).then(({data,error})=>{if(error){K.flash(errT(error.message));b.disabled=false;return}
   NET.me.bal=data.bal;NET.me[k]=false;if(k==='iflas')NET.me.iflas=false;K.SND.play('coin');K.flash('+'+K.fmt(data.amt)+' online çip');K.openOv(lobbyHTML())},()=>{K.flash(ERR.net);b.disabled=false})}
- else if(a==='lobby')online();
- else if(a==='lobby2')K.openOv(lobbyHTML());
+ else if(a==='lobby'){if(NET.prof&&NET.me&&!document.querySelector('#box .onPf'))K.openOv(onProfHTML());else online()}
+ else if(a==='lobby2')K.net.lobby();
  else if(a==='vip')vipHTML().then(vipShow,e=>K.flash(errT(e)));
  else if(a==='vipclaim'){b.disabled=true;NET.sb.rpc('vip_claim',{p_to:'on'}).then(({data,error})=>{if(error){b.disabled=false;return K.flash(errT(error.message))}NET.me.bal=data.bal;NET.me.vipc=true;K.SND.play('coin');K.flash('+'+K.fmt(data.amt)+' online çip · VIP ödülü');vipHTML().then(vipShow)},()=>{b.disabled=false;K.flash(ERR.net)})}
  else if(a==='gifts')giftsHTML().then(h=>K.openOv(h),e=>K.flash(errT(e)));
@@ -3944,14 +3945,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!
  else if(a==='pblock'){const u=b.dataset.v,L=blocked(),on=L.includes(u);K.LS.set('blocked',on?L.filter(x=>x!==u):[...L,u]);K.flash(on?'Engel kaldırıldı':'Oyuncu engellendi');K.openOv(playersHTML())}
  else if(a==='prep')K.openOv(reportHTML(b.dataset.v));
  else if(a==='prep2'){NET.sb.rpc('report',{p_uid:b.dataset.u,p_reason:b.dataset.v,p_room:NET.room}).then(()=>{},()=>{});K.flash('Şikâyetin alındı, teşekkürler');K.openOv(playersHTML())}
- else if(a==='start'||a==='nobot')call({a,room:NET.room}).then(kick).catch(e=>K.flash(errT(e)));
+ else if(a==='start'||a==='nobot'||a==='addbot')call({a,room:NET.room}).then(kick).catch(e=>K.flash(errT(e)));
+ else if(a==='kick')call({a,room:NET.room,seat:+b.dataset.v}).then(kick).catch(e=>K.flash(errT(e)));
  else if(a==='sit')call({a:'sit',room:NET.room,seat:+b.dataset.v}).then(kick).catch(e=>K.flash(errT(e)));
  else if(a==='close'){const r=NET.room;NET.wasWait=0;call({a:'close',room:r}).catch(()=>{});NET.room=null;unsub();online()}
  else if(a==='leave'){NET.wasWait=0;netLeave();K.show('onhome');K.mode='on';online()}
  else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(async e=>{if(e==='lig_disi'){K.flash('Ligin değişti, yeni ligine geçiyorsun');await netLeave();NET.betSet=0;K.games.okey.online()}else K.flash(errT(e))})}
  else if(a==='share'){const t=`Mahalle Kahvesi'nde Okey masama gel! Davet kodu: ${$('#box b')?.textContent||''}\nhttps://panzer7159.github.io/mahalle-kahvesi/`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);K.flash('Kopyalandı')}}});
 
-K.net={lobby:()=>{if(NET.me)K.openOv(lobbyHTML())},setFr:f=>{if(NET.sb&&NET.me)NET.sb.rpc('set_fr',{p_fr:f||null}).then(()=>{},()=>{})},call:b=>call({...b,room:NET.room}),act:async b=>{NET.pendAt=Date.now();let r;try{r=await call({...b,a:'act',x:b.a,room:NET.room})}finally{NET.pendAt=0}NET.ver=-1;feed(r)},pendSkip:(s,q)=>pendSkip(s,q),tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},hint:h=>sendHint(h),
+K.net={lobby:()=>{if(!NET.me)return;if(NET.prof&&!document.querySelector('#box .onPf'))K.openOv(onProfHTML());else K.openOv(lobbyHTML())},prof:()=>{if(NET.me)K.openOv(onProfHTML())},setFr:f=>{if(NET.sb&&NET.me)NET.sb.rpc('set_fr',{p_fr:f||null}).then(()=>{},()=>{})},call:b=>call({...b,room:NET.room}),act:async b=>{NET.pendAt=Date.now();let r;try{r=await call({...b,a:'act',x:b.a,room:NET.room})}finally{NET.pendAt=0}NET.ver=-1;feed(r)},pendSkip:(s,q)=>pendSkip(s,q),tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},hint:h=>sendHint(h),
  chat:m=>{try{const L=NET.last;if(NET.ch&&L&&L.me>=0)NET.ch.send({type:'broadcast',event:'c',payload:{...m,seat:L.me,room:NET.room}})}catch(_){}},
  ikram:async k=>{const r=await call({a:'ikram',k,room:NET.room});if(r&&r.bal!=null&&NET.me)NET.me.bal=r.bal;return r},
  info:()=>{const L=NET.last;return {me:L?L.me:0,n:L&&L.seats?L.seats.length:4}},bal:()=>NET.me?NET.me.bal:0,table:()=>NET.last,leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
