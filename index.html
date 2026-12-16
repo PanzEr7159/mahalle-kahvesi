@@ -451,11 +451,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lamp{position:absolute;top:0;width:26px;height:44px;border-radius:6px 6px 10px 10px;background:linear-gradient(#ffd27a,#e08a2a);box-shadow:0 0 30px 12px rgba(255,170,60,.35);border:2px solid #4a2a10}
 .lamp::before{content:"";position:absolute;left:11px;top:-30px;width:2px;height:30px;background:#4a2a10}
 .mtop{position:absolute;left:24px;right:24px;top:18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;color:var(--gold);text-shadow:0 2px 0 #3b2207,0 0 18px rgba(233,196,106,.35)}
+.logo{position:relative;width:186px;height:52px;flex:none}.logo img{position:absolute;left:-10px;top:-17px;height:116px;width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));pointer-events:none}
 .logo small{display:block;font-family:Nunito;font-size:13px;font-weight:800;color:#f0d9a8;text-shadow:0 1px 3px #000,0 0 8px #000;letter-spacing:.02em}
 .ibtn{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(233,196,106,.5);background:rgba(20,10,4,.6);color:var(--gold);font-size:20px;display:grid;place-items:center}
-.tiles{position:absolute;left:0;right:0;top:86px;display:flex;justify-content:center;gap:14px}
-.tile{position:relative;width:166px;height:262px;border-radius:16px;padding:6px;background:linear-gradient(150deg,#f7d98a,#9a6a1e 50%,#f0cf7d);box-shadow:0 14px 30px rgba(0,0,0,.6);transition:transform .2s}
+.tiles{position:absolute;left:0;right:0;top:126px;display:flex;justify-content:center;gap:14px}
+.tile{position:relative;width:160px;height:244px;border-radius:16px;padding:6px;background:linear-gradient(150deg,#f7d98a,#9a6a1e 50%,#f0cf7d);box-shadow:0 14px 30px rgba(0,0,0,.6);transition:transform .2s}
 .tile:active{transform:scale(.97)}
 .tin{position:relative;height:100%;border-radius:11px;overflow:hidden;background:#3a0a10 center/cover;display:flex;flex-direction:column;align-items:center}
 .tin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(transparent,rgba(20,4,2,.92) 60%)}
@@ -484,16 +484,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .steam{position:absolute;left:30px;bottom:96px;width:16px;height:46px;border-left:3px solid rgba(255,255,255,.25);border-radius:50%;filter:blur(2px);animation:st 3s ease-in-out infinite}
 @keyframes st{0%{opacity:0;transform:translateY(10px) scaleX(1)}50%{opacity:.8}100%{opacity:0;transform:translateY(-20px) scaleX(-1)}}
 </style>
-<section id="entry" class="scr on"><div class="abg"><div class="abgImg"></div><i class="abgGlow g1"></i><i class="abgGlow g2"></i><i class="abgRay r1"></i><i class="abgRay r2"></i><div class="abgFl"><i class="fl c" style="--x:8%;--d:26s;--dl:-3s;--r:-18deg"><b>A</b><em>♠</em></i><i class="fl t" style="--x:22%;--d:31s;--dl:-14s;--r:12deg"><b style="color:#c3001f">7</b></i><i class="fl d" style="--x:36%;--d:24s;--dl:-8s;--r:25deg"><u></u><u></u><u></u></i><i class="fl c r" style="--x:62%;--d:29s;--dl:-20s;--r:16deg"><b>K</b><em>♥</em></i><i class="fl t" style="--x:76%;--d:27s;--dl:-5s;--r:-10deg"><b style="color:#1d4fb8">12</b></i><i class="fl d" style="--x:88%;--d:33s;--dl:-17s;--r:-22deg"><u></u><u></u><u></u></i><i class="fl c" style="--x:50%;--d:35s;--dl:-27s;--r:8deg"><b>Q</b><em>♣</em></i><i class="fl t" style="--x:94%;--d:30s;--dl:-24s;--r:20deg"><b style="color:#1d1d1d">3</b></i></div><i class="abgDust a"></i><i class="abgDust b"></i><div class="abgTea"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><svg viewBox="0 0 60 80"><path d="M12 22h36l-5 50H17z" fill="rgba(170,40,20,.85)" stroke="#e9c46a" stroke-width="2"/><path d="M12 22h36" stroke="#f6dc9a" stroke-width="3"/><ellipse cx="30" cy="76" rx="26" ry="4" fill="#c99a3a"/></svg></div><i class="abgVig"></i></div>
- <div class="enLogo"><b>Mahalle Kahvesi</b><small>Kahvehane keyfi cebinde</small></div>
+<section id="entry" class="scr on"><div class="abg"><div class="abgImg"></div><i class="abgGlow g1"></i><i class="abgGlow g2"></i><i class="abgRay r1"></i><i class="abgRay r2"></i><div class="abgFl"><i class="fl c" style="--x:8%;--d:26s;--dl:-3s;--r:-18deg"><b>A</b><em>♠</em></i><i class="fl t" style="--x:22%;--d:31s;--dl:-14s;--r:12deg"><b style="color:#c3001f">7</b></i><i class="fl d" style="--x:36%;--d:24s;--dl:-8s;--r:25deg"><u></u><u></u><u></u></i><i class="fl c r" style="--x:62%;--d:29s;--dl:-20s;--r:16deg"><b>K</b><em>♥</em></i><i class="fl t" style="--x:76%;--d:27s;--dl:-5s;--r:-10deg"><b style="color:#1d4fb8">12</b></i><i class="fl d" style="--x:88%;--d:33s;--dl:-17s;--r:-22deg"><u></u><u></u><u></u></i><i class="fl c" style="--x:50%;--d:35s;--dl:-27s;--r:8deg"><b>Q</b><em>♣</em></i><i class="fl t" style="--x:94%;--d:30s;--dl:-24s;--r:20deg"><b style="color:#1d1d1d">3</b></i></div><i class="abgDust a"></i><i class="abgDust b"></i><div class="abgTea"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><img src="img/ui/cay_gercek.webp" alt=""></div><i class="abgVig"></i></div>
+ <div class="enLogo"><img src="img/ui/logo_big.webp" alt="Mahalle Kahvesi"></div>
  <div class="enCards"><button class="enC on" data-act="online" id="enOn"></button><button class="enC off" data-act="offline" id="enOff"></button></div>
  <div class="enTop"><button class="enT" data-act="rules" aria-label="Nasıl oynanır">?</button><button class="enT wide" data-act="feedback">⚠ Hata bildir</button></div>
  <p class="enFoot">Misafir olarak oynuyorsun · Google ve Facebook ile giriş yakında</p>
 </section>
-<section id="onhome" class="scr"><div class="abg"><div class="abgImg"></div><i class="abgGlow g1"></i><i class="abgGlow g2"></i><i class="abgRay r1"></i><i class="abgRay r2"></i><div class="abgFl"><i class="fl c" style="--x:8%;--d:26s;--dl:-3s;--r:-18deg"><b>A</b><em>♠</em></i><i class="fl t" style="--x:22%;--d:31s;--dl:-14s;--r:12deg"><b style="color:#c3001f">7</b></i><i class="fl d" style="--x:36%;--d:24s;--dl:-8s;--r:25deg"><u></u><u></u><u></u></i><i class="fl c r" style="--x:62%;--d:29s;--dl:-20s;--r:16deg"><b>K</b><em>♥</em></i><i class="fl t" style="--x:76%;--d:27s;--dl:-5s;--r:-10deg"><b style="color:#1d4fb8">12</b></i><i class="fl d" style="--x:88%;--d:33s;--dl:-17s;--r:-22deg"><u></u><u></u><u></u></i><i class="fl c" style="--x:50%;--d:35s;--dl:-27s;--r:8deg"><b>Q</b><em>♣</em></i><i class="fl t" style="--x:94%;--d:30s;--dl:-24s;--r:20deg"><b style="color:#1d1d1d">3</b></i></div><i class="abgDust a"></i><i class="abgDust b"></i><div class="abgTea"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><svg viewBox="0 0 60 80"><path d="M12 22h36l-5 50H17z" fill="rgba(170,40,20,.85)" stroke="#e9c46a" stroke-width="2"/><path d="M12 22h36" stroke="#f6dc9a" stroke-width="3"/><ellipse cx="30" cy="76" rx="26" ry="4" fill="#c99a3a"/></svg></div><i class="abgVig"></i></div></section>
+<section id="onhome" class="scr"><div class="abg"><div class="abgImg"></div><i class="abgGlow g1"></i><i class="abgGlow g2"></i><i class="abgRay r1"></i><i class="abgRay r2"></i><div class="abgFl"><i class="fl c" style="--x:8%;--d:26s;--dl:-3s;--r:-18deg"><b>A</b><em>♠</em></i><i class="fl t" style="--x:22%;--d:31s;--dl:-14s;--r:12deg"><b style="color:#c3001f">7</b></i><i class="fl d" style="--x:36%;--d:24s;--dl:-8s;--r:25deg"><u></u><u></u><u></u></i><i class="fl c r" style="--x:62%;--d:29s;--dl:-20s;--r:16deg"><b>K</b><em>♥</em></i><i class="fl t" style="--x:76%;--d:27s;--dl:-5s;--r:-10deg"><b style="color:#1d4fb8">12</b></i><i class="fl d" style="--x:88%;--d:33s;--dl:-17s;--r:-22deg"><u></u><u></u><u></u></i><i class="fl c" style="--x:50%;--d:35s;--dl:-27s;--r:8deg"><b>Q</b><em>♣</em></i><i class="fl t" style="--x:94%;--d:30s;--dl:-24s;--r:20deg"><b style="color:#1d1d1d">3</b></i></div><i class="abgDust a"></i><i class="abgDust b"></i><div class="abgTea"><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><img src="img/ui/cay_gercek.webp" alt=""></div><i class="abgVig"></i></div></section>
 <section id="menu" class="scr" style="background:linear-gradient(rgba(15,7,2,.35),rgba(15,7,2,.55)),url(img/kahvehane.jpg) center/cover">
  <div class="mtop">
-  <div style="display:flex;gap:16px;align-items:center"><div class="logo">Mahalle Kahvesi<small>Kahvehane keyfi cebinde</small></div><button class="pfc" id="pfChip" data-p="profile" aria-label="Oyuncu profili"></button></div>
+  <div style="display:flex;gap:16px;align-items:center"><div class="logo"><img src="img/ui/logo_wide.webp" alt="Mahalle Kahvesi"></div><button class="pfc" id="pfChip" data-p="profile" aria-label="Oyuncu profili"></button></div>
   <div style="display:flex;gap:10px;align-items:center">
    <button class="ifl" id="iflasBtn" data-act="iflas" style="display:none" aria-label="Mahalle desteği al">☕ Destek</button>
    <button class="gold" data-act="market" aria-label="Offline çipler ve market"><i class="pchip"></i><span id="goldN">0</span><em class="offTag">Offline</em><b class="plus">+</b></button>
@@ -811,18 +811,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .abgDust.a{box-shadow:60px 480px rgba(255,225,170,.7),140px 380px rgba(255,225,170,.5),230px 520px rgba(255,225,170,.6),300px 300px rgba(255,225,170,.45),390px 450px rgba(255,225,170,.7),470px 360px rgba(255,225,170,.5),560px 510px rgba(255,225,170,.6),640px 330px rgba(255,225,170,.45),720px 470px rgba(255,225,170,.65),800px 390px rgba(255,225,170,.5),880px 530px rgba(255,225,170,.6),930px 320px rgba(255,225,170,.4)}
 .abgDust.b{width:3px;height:3px;animation-duration:38s;animation-delay:-12s;box-shadow:90px 540px rgba(255,210,140,.45),200px 420px rgba(255,210,140,.55),330px 560px rgba(255,210,140,.4),420px 400px rgba(255,210,140,.5),520px 580px rgba(255,210,140,.45),610px 430px rgba(255,210,140,.55),700px 560px rgba(255,210,140,.4),840px 440px rgba(255,210,140,.5)}
 @keyframes abgDust{0%{transform:translate(0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(40px,-420px);opacity:0}}
-.abgTea{position:absolute;left:46px;bottom:24px;width:48px;height:64px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}.abgTea svg{width:100%;height:100%}
-.abgTea .st{position:absolute;left:18px;bottom:52px;width:14px;height:46px;border-radius:50%;border-left:3px solid rgba(255,255,255,.55);filter:blur(2px);opacity:0;animation:abgSteam 3.6s ease-out infinite}
+.abgTea{position:absolute;left:30px;bottom:14px;width:118px;height:80px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}.abgTea img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.abgTea .st{position:absolute;left:48px;bottom:64px;width:14px;height:46px;border-radius:50%;border-left:3px solid rgba(255,255,255,.55);filter:blur(2px);opacity:0;animation:abgSteam 3.6s ease-out infinite}
 .abgTea .s2{left:24px;animation-delay:1.2s}.abgTea .s3{left:12px;animation-delay:2.4s}
 @keyframes abgSteam{0%{transform:translateY(0) scaleX(1);opacity:0}25%{opacity:.8}100%{transform:translateY(-44px) scaleX(1.8) skewX(18deg);opacity:0}}
 .abgVig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65))}
 /* ===== Giriş ekranı ===== */
 #entry,#onhome{background:#140a04}
-.enLogo{position:absolute;left:0;right:0;top:46px;text-align:center;z-index:2}
+.enLogo{position:absolute;left:0;right:0;top:12px;text-align:center;z-index:2;pointer-events:none}.enLogo img{height:238px;width:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.65));animation:enFloat 5s ease-in-out infinite}@keyframes enFloat{50%{transform:translateY(-4px)}}
 .enLogo b{display:block;font:900 58px/1 'Playfair Display',serif;color:#ffd77a;text-shadow:0 3px 0 #5a2a08,0 0 26px rgba(255,190,80,.55);animation:enGlow 3.4s ease-in-out infinite}
 .enLogo small{display:block;margin-top:6px;font-size:15px;letter-spacing:1.5px;color:#f3e3b5;opacity:.85}
 @keyframes enGlow{0%,100%{text-shadow:0 3px 0 #5a2a08,0 0 18px rgba(255,190,80,.4)}50%{text-shadow:0 3px 0 #5a2a08,0 0 34px rgba(255,200,90,.85)}}
-.enCards{position:absolute;left:0;right:0;top:190px;display:flex;justify-content:center;gap:26px;z-index:2}
+.enCards{position:absolute;left:0;right:0;top:268px;display:flex;justify-content:center;gap:26px;z-index:2}
 .enC{position:relative;width:228px;height:178px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:22px;cursor:pointer;color:#f6e7c1;font-family:Nunito,sans-serif;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:transform .2s}
 .enC:active{transform:scale(.97)}
 .enC.on{background:radial-gradient(ellipse at 50% 0%,rgba(255,200,90,.30),transparent 65%),linear-gradient(160deg,rgba(60,30,10,.82),rgba(20,10,4,.9));border:2px solid #ffd77a;box-shadow:0 0 0 2px #6b3e0f,0 0 30px rgba(255,190,70,.45),0 16px 30px rgba(0,0,0,.7);animation:enPulse 2.8s ease-in-out infinite}
@@ -862,6 +862,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .enTop{position:absolute;top:14px;right:16px;display:flex;gap:8px;z-index:3}
 .enT{min-width:36px;height:36px;padding:0 12px;border-radius:18px;border:1px solid rgba(233,196,106,.55);background:rgba(0,0,0,.45);color:#f3e3b5;font:900 15px Nunito,sans-serif;cursor:pointer}.enT.wide{font-size:12.5px}
 .lxTL{position:absolute!important;left:16px;top:16px;z-index:3!important;display:flex;gap:6px}.lxTL .lxBack{position:static!important}
+.lxhome .lxLogo{position:absolute;left:50%;top:0;transform:translateX(-50%);height:108px;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.lxhome .lxDock{position:absolute;right:14px;top:8px;margin:0;z-index:3}
+.lxhome .lxTop{justify-content:space-between;margin:46px 0 12px}
+.lxTR{display:flex;align-items:center;gap:9px}
+button.lxProf{font:inherit;color:inherit;cursor:pointer;text-align:left}button.lxProf:active{transform:scale(.97)}
+.lxhome .lxGames{margin-bottom:12px}.lxhome .lxG{width:176px;height:232px}.lxhome .lxG span{font-size:20px}
+.onPf{display:flex;gap:20px;align-items:center;justify-content:center;margin:2px 0 12px}
+.onPfAv{position:relative;padding:0;border:0;background:none;cursor:pointer}.onPfAv .pen{position:absolute;right:4px;bottom:6px;width:28px;height:28px;border-radius:50%;background:#e9c46a;color:#3a1d06;font-style:normal;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.onPfR{display:flex;flex-direction:column;gap:6px;min-width:280px}.onPfR h3{margin:0;font:900 24px 'Playfair Display',serif;color:#ffe39a}
+.onPfId{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85}.onPfId button{padding:3px 10px;border-radius:12px;border:1px solid rgba(233,196,106,.5);background:rgba(0,0,0,.4);color:#f3e3b5;font:800 12px Nunito,sans-serif;cursor:pointer}
+.onPfRow{display:flex;gap:10px;align-items:center}.onPfRow .lxChip{font-size:18px}.onPfRow .lxVip{cursor:pointer}
+.onPfXp{height:12px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.onPfXp i{display:block;height:100%;background:linear-gradient(90deg,#4fb3ff,#9fe0ff)}
+.onPfXpT{font-size:11.5px;opacity:.75;margin-top:-3px}
+.onPfS{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.onPfS div{min-width:120px;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(233,196,106,.22);text-align:center}.onPfS small{display:block;font-size:11px;opacity:.7}.onPfS b{font-size:20px;color:#ffe39a}
+.onPfG{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.onPfG div{width:118px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.3);font-size:12px;text-align:center}.onPfG b{display:block;color:#f3e3b5;font-size:13px}.onPfG span{opacity:.75}
 </style>
 <section id="game" class="scr">
  <div class="pnl" id="pO" style="top:30px"><div class="nm"><span>Rakip</span><span>101'e</span></div><div class="sc" id="sO">0</div><div class="sb" id="bO"></div></div>
@@ -2480,7 +2495,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   const ds=LS.get('dice',{f:[0,0,0,0,0,0,0],d:0,n:0}),tot=ds.f.reduce((a,b)=>a+b,0)||1;
   const bars=ds.n?`<h3>Tavla zar istatistikleri</h3><p style="font-size:13px">${ds.n} atış. Zarlar tamamen rastgele; her sayının beklenen oranı %16,7, çift gelme oranı %16,7.</p><div class="dbar">${[1,2,3,4,5,6].map(v=>{const p=ds.f[v]/tot*100;return `<div><span>${v}</span><i style="width:${(p*3.2).toFixed(0)}%"></i><b>%${p.toFixed(1).replace('.',',')}</b></div>`}).join('')}<div><span>Çift</span><i style="width:${(ds.d/ds.n*320).toFixed(0)}%"></i><b>%${(ds.d/ds.n*100).toFixed(1).replace('.',',')}</b></div></div>`:'';
   openOv(`<h2>Lig ve istatistikler</h2>${leagueHTML()}<h3>Kazanılan / kaybedilen</h3><table><tr><td></td><td>Kazanılan</td><td>Kaybedilen</td></tr>${rows}</table>${bars}<div class="row"><button class="obtn" data-act="close">Tamam</button></div>`)}
- else if(a==='soon'){const e=$('#menu .logo small');const o=e.textContent;e.textContent='Bu oyun yakında geliyor';setTimeout(()=>e.textContent=o,1600)}
+ else if(a==='soon')flash('Bu oyun yakında geliyor')
  else if(a==='pause'){if(!K.cur||!K.cur.on())return;const onl=K.cur.isNet&&K.cur.isNet();paused=!onl;openOv(`<h2>${onl?'Online masa':'Duraklatıldı'}</h2>${onl?'<p style="text-align:center">Online oyun durmaz. Masadan kalkarsan yerine bot oturur ve bahsin gider.</p>':BET?`<p style="text-align:center">Masada <b style="color:var(--gold)">${betLabel(BET)}</b> var. Menüye dönersen bahsi kaybedersin.</p>`:''}<div class="row"><button class="gbtn" data-act="close">${onl?'Masaya dön':'Devam et'}</button><button class="obtn" data-act="settings">Ayarlar</button><button class="obtn" data-act="feedback">Hata bildir</button><button class="obtn" data-act="menu">${onl?'Masadan kalk':'Menüye dön'}</button></div>`)}
  else if(a==='feedback')openFeedback(b.dataset.k||'hata');
  else if(a==='fbsend')sendFeedback();
@@ -3659,12 +3674,11 @@ function lobbyHTML(){const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.game],lv=ONL
  const R=15,C=2*Math.PI*R,pct=Math.max(0,Math.min(1,lv.x/lv.n));
  const reward=m.daily?`<button class="lxRw" data-on="claim" data-v="daily"><span class="ch">${LXI.chest}</span><span><b>Günlük ödül</b><small>${m.dday||1}. gün hazır</small></span><em>+${K.fmt(K.DAILY_DAYS[(m.dday||1)-1])}</em></button>`
   :m.iflas?`<button class="lxRw" data-on="claim" data-v="iflas"><span class="ch">${LXI.chest}</span><span><b>Mahalle desteği</b><small>Çipin azaldı</small></span><em>+25.000</em></button>`:'';
- return `<div class="lobx" data-box="lobxb lxhome"><span class="lxTL"><button class="lxBack" data-act="entry" aria-label="Giriş ekranına dön">⌂ Giriş</button><button class="lxBack" data-act="rules" aria-label="Nasıl oynanır">?</button><button class="lxBack" data-act="feedback">⚠ Hata bildir</button></span><h2 class="lxT">Online ${G.t}</h2>
- <div class="lxTop"><div class="lxProf">${K.avHTML(pf.av,pf.fr,54)}<div class="lxPN"><b>${esc(m.name)}</b><small>${m.pid}</small><span class="lxChip"><i class="pchip"></i>${K.fmt(m.bal)}</span></div>
-  <div class="lxLv" title="Online seviye"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="${R}" class="bg"/><circle cx="20" cy="20" r="${R}" class="fg" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${lv.l}</b><small>Seviye</small></div></div>
-  ${reward}
-  <button class="lxVip" data-on="vip" aria-label="VIP sayfası"><span>${LXI.crown}</span><b>VIP ${m.vip||0}</b>${m.vip&&!m.vipc?'<i class="ondot"></i>':''}</button>
-  <div class="lxDock">${dock}</div></div>
+ return `<div class="lobx" data-box="lobxb lxhome"><span class="lxTL"><button class="lxBack" data-act="entry" aria-label="Giriş ekranına dön">⌂ Giriş</button><button class="lxBack" data-act="rules" aria-label="Nasıl oynanır">?</button><button class="lxBack" data-act="feedback">⚠ Hata bildir</button></span><img class="lxLogo" src="img/ui/logo_wide.webp" alt="Mahalle Kahvesi"><div class="lxDock">${dock}</div>
+ <div class="lxTop"><button class="lxProf" data-on="myprof" aria-label="Profilim">${K.avHTML(pf.av,pf.fr,54)}<div class="lxPN"><b>${esc(m.name)}</b><small>${m.pid}</small><span class="lxChip"><i class="pchip"></i>${K.fmt(m.bal)}</span></div>
+  <div class="lxLv" title="Online seviye"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="${R}" class="bg"/><circle cx="20" cy="20" r="${R}" class="fg" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${lv.l}</b><small>Seviye</small></div></button>
+  <div class="lxTR">${reward}
+  <button class="lxVip" data-on="vip" aria-label="VIP sayfası"><span>${LXI.crown}</span><b>VIP ${m.vip||0}</b>${m.vip&&!m.vipc?'<i class="ondot"></i>':''}</button></div></div>
  <div class="lxGames">${Object.keys(GM).map(k=>`<button class="lxG${NET.game===k?' on':''}" data-on="game" data-v="${k}" style="--im:url(img/${k}.jpg)"><span>${GM[k].t}</span></button>`).join('')}</div>
  <div class="lxMid"><div class="lxSeg">${G.modes.map((x,i)=>`<button class="${md===i?'on':''}" data-on="mode" data-v="${i}">${x}</button>`).join('')}</div>${(()=>{const ci=Math.max(0,SAL.findIndex(([b])=>b===NET.bet)),cur=SAL[ci];
   return `<div class="lxLg"><button class="lxLgB t${ci}" data-on="lgdrop" aria-label="Lig seç"><img src="img/ui/${SAL_IMG[cur[0]]||'caylak'}.jpg" alt=""><span><small>Ligin</small><b>${cur[1]}</b></span><em><i class="pchip"></i>${K.fmt(cur[0])}</em><i class="ar">▾</i></button>
@@ -3760,6 +3774,15 @@ setTimeout(()=>{try{if(localStorage.getItem('mk_onl'))netInit().catch(()=>{})}ca
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function online(){K.openOv('<h2>Online</h2><p style="text-align:center">Sunucuya bağlanılıyor…</p>');
  try{await netInit();if(!NET.room)NET.sb.rpc('here',{p_room:null}).then(()=>{},()=>{});if(!NET.betSet||!K.ligOk(NET.me.bal,NET.bet))NET.bet=K.ligFor(NET.me.bal)||5000;K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">${errT(e)===ERR.net?'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.':'Bağlanılamadı: '+esc(errT(e))}</p><div class="row"><button class="gbtn" data-act="online">Tekrar dene</button><button class="obtn" data-act="entry">Girişe dön</button></div>`)}}
+function onProfHTML(){const m=NET.me,pf=K.prof(),lv=ONLV(m.xp),g=m.games||0,w=m.wins||0,S=m.stats||{};
+ const per=Object.keys(GM).map(k=>{const x=S[k]||{},t=(x.w||0)+(x.l||0)+(x.t||0);return `<div><b>${GM[k].t}</b><span>${t} maç · ${x.w||0} galibiyet</span></div>`}).join('');
+ return `<div data-box="lobxb lxsub"><h2 class="lxT">Profilim</h2><div class="onPf"><button class="onPfAv" data-p="avatar" aria-label="Avatarı değiştir">${K.avHTML(pf.av,pf.fr,120)}<i class="pen">✎</i></button>
+ <div class="onPfR"><h3>${esc(m.name)}</h3><div class="onPfId">Oyuncu ID: <b>${m.pid}</b><button data-on="cpid">Kopyala</button></div>
+ <div class="onPfRow"><span class="lxChip"><i class="pchip"></i>${K.fmt(m.bal)}</span><button class="lxVip" data-on="vip"><span>${LXI.crown}</span><b>VIP ${m.vip||0}</b></button></div>
+ <div class="onPfRow"><b style="color:#9fe0ff">Seviye ${lv.l}</b></div><div class="onPfXp"><i style="width:${Math.round(Math.max(0,Math.min(1,lv.x/lv.n))*100)}%"></i></div><div class="onPfXpT">${K.fmt(lv.x)} / ${K.fmt(lv.n)} XP</div></div></div>
+ <div class="onPfS"><div><small>Oynanan maç</small><b>${K.fmt(g)}</b></div><div><small>Galibiyet</small><b>${K.fmt(w)}</b></div><div><small>Kazanma oranı</small><b>%${g?Math.round(w/g*100):0}</b></div></div>
+ <div class="onPfG">${per}</div>
+ <div class="lxBot"><button class="lxDark" data-on="achs">Başarımlar</button><button class="lxDark" data-on="top">Sıralama</button><button class="lxDark" data-on="friends">Arkadaşlar</button><button class="lxDark" data-on="lobby">Geri</button></div></div>`}
 function waitHTML(s){const host=!!(s.seats[s.me]&&s.seats[s.me].uid===s.host),n=s.seats.filter(Boolean).length,open=!s.priv||s.pub;
  const left=Math.max(0,Math.ceil((60000-(s.now-s.open_at))/1000));
  const ns=s.seats.length,pos=ns===2?['b','t']:ns===3?['b','r','l']:['b','r','t','l'],seat=i=>{const x=s.seats[i],L=pos[(i-s.me+ns)%ns];
@@ -3884,7 +3907,7 @@ async function netGo(a,extra){try{const r=await call({a,...extra});NET.room=r.ro
 async function netLeave(){const r=NET.room;NET.room=null;unsub();clearTimeout(NET.timer);if(O.net){O.net=false;O.on=false}offAll();K.tm.stop();if(r)try{await call({a:'leave',room:r})}catch(_){}}
 function buzz(p){try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(_){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!b)return;const a=b.dataset.on;
- if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
+ if(a==='myprof')K.openOv(onProfHTML());else if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='game'){NET.game=b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='lgdrop'){const L=b.closest('.lxLg');if(L)L.classList.toggle('open')}
  else if(a==='bet'){const v=+b.dataset.v;if(!K.ligOk(NET.me.bal,v)){K.flash('Bu salon senin ligin değil');return}NET.bet=v;NET.betSet=1;K.openOv(lobbyHTML())}
