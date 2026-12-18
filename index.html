@@ -1876,10 +1876,10 @@ const avURL=id=>id==='photo'?(LS.get('avphoto','')||'img/av/e1.jpg'):`img/av/${i
 const avLock=id=>AVLOCK[id]||0;
 const frLock=f=>(FRAMES.find(x=>x[0]===f)||[0,0,1])[2];
 /* Görünüm dükkânı: seviye kilitli avatar ve çerçeveler beklemeden çiple de alınabilir */
-const cosOwn=()=>{const o=LS.get('cosOwn',[]);return Array.isArray(o)?o:[]};
+const cosOwn=()=>{const o=LS.get('cosOwn',[]),n=LS.get('cosOn',[]);return [...(Array.isArray(o)?o:[]),...(Array.isArray(n)?n:[])]};const cosLv=()=>Math.max(PF.lv,+(LS.get('onLv',0))||0);
 const cosPrice=l=>5000+2000*l;
 const vipLv=()=>+(LS.get('vipLv',0))||0;
-const avLk=id=>PF.lv<avLock(id)&&!cosOwn().includes('av:'+id),frLk=f=>f==='vip'?vipLv()<1:PF.lv<frLock(f)&&!cosOwn().includes('fr:'+f);
+const avLk=id=>cosLv()<avLock(id)&&!cosOwn().includes('av:'+id),frLk=f=>f==='vip'?vipLv()<1:cosLv()<frLock(f)&&!cosOwn().includes('fr:'+f);
 const curTitle=()=>{const un=TITLES.filter(t=>PF.lv>=t[0]);const c=PF.title&&un.find(t=>t[1]===PF.title);return c?c[1]:un[un.length-1][1]};
 function vipWreath(){let lv='';for(const side of [-1,1])for(let i=0;i<10;i++){const a=(90+side*(12+i*16))*Math.PI/180,r=i%2?53:47,x=r*Math.cos(a),y=r*Math.sin(a),rot=(a*180/Math.PI)+90*side+(side>0?-28:28)+180;
   lv+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.5" ry="3.2" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#wg-vip)" stroke="#7a3fb8" stroke-width=".6"/>`}
@@ -1921,11 +1921,11 @@ function openTitles(){openOv(`<h2>Unvanlar</h2><p style="text-align:center;margi
  <div class="row"><button class="obtn" data-p="profile">Profile dön</button><button class="gbtn" data-act="close">Tamam</button></div>`)}
 let AVS=null;
 const fmtK=n=>n>=1e6?(Math.round(n/1e5)/10+'').replace('.',',')+'M':n>=1e3?(Math.round(n/100)/10+'').replace('.',',')+'B':fmt(n);
-function cosAsk(k,id,l){const pr=cosPrice(l),nm=k==='av'?(AVNAME[id]||'Bu avatar'):(FRAMES.find(x=>x[0]===id)||[0,'Bu çerçeve'])[1],ok=W.bal>=pr;
+function cosAsk(k,id,l){const on=MODE==='on'&&K.net&&K.net.bal&&K.net.bal()!=null,bal=on?K.net.bal():0,pr=cosPrice(l),nm=k==='av'?(AVNAME[id]||'Bu avatar'):(FRAMES.find(x=>x[0]===id)||[0,'Bu çerçeve'])[1],ok=on&&bal>=pr;
  openOv(`<h2>${k==='av'?'Avatar':'Çerçeve'} satın al</h2><div style="display:flex;justify-content:center;margin:2px 0 6px">${k==='av'?avHTML(id,AVS.fr,110):avHTML(AVS.av,id,110)}</div>
- <p style="text-align:center;margin:0"><b>${esc0(nm)}</b> seviye ${l}'te ücretsiz açılır.<br>Beklemek istemezsen şimdi <b style="color:var(--gold)">${fmt(pr)} çip</b>e alabilirsin.</p>
- <p style="text-align:center;font-size:12.5px;opacity:.8;margin:4px 0 0">Bakiyen: ${fmt(W.bal)} çip</p>
- <div class="row"><button class="obtn" data-p="cosno">Vazgeç</button><button class="gbtn" data-p="cosbuy" data-v="${k}:${id}" ${ok?'':'disabled'}>${ok?'Satın al':'Çip yetmiyor'}</button></div>`)}
+ <p style="text-align:center;margin:0"><b>${esc0(nm)}</b> seviye ${l}'te ücretsiz açılır.<br>Beklemek istemezsen şimdi <b style="color:var(--gold)">${fmt(pr)} online çip</b>e alabilirsin.</p>
+ ${on?`<p style="text-align:center;font-size:12.5px;opacity:.8;margin:4px 0 0">Online çipin: ${fmt(bal)}</p>`:`<p style="text-align:center;font-size:12.5px;color:#ffd27a;margin:6px 0 0">Avatar ve çerçeveler online çiple alınır. Online'a girip buradan satın alabilirsin.</p>`}
+ <div class="row"><button class="obtn" data-p="cosno">Vazgeç</button>${on?`<button class="gbtn" data-p="cosbuy" data-v="${k}:${id}" ${ok?'':'disabled'}>${ok?'Satın al':'Online çip yetmiyor'}</button>`:''}</div>`)}
 const esc0=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function openAvatar(){if(!AVS)AVS={av:PF.av,fr:PF.fr,tab:avCatOf(PF.av)};const cat=AVCAT.find(c=>c.k===AVS.tab)||AVCAT[0],ph=LS.get('avphoto','');
  let tiles='';
@@ -2062,9 +2062,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b
  else if(p==='titles')openTitles();else if(p==='title'){PF.title=v;applyProf();openTitles()}
  else if(p==='avatar'){AVS=null;openAvatar()}else if(p==='avtab'){AVS.tab=v;openAvatar()}
  else if(p==='av'||p==='fr'){if(p==='fr'&&v==='vip'&&b.dataset.lk!=null){flash('VIP çerçevesi online VIP oyunculara özel. Online menüdeki 👑 VIP sayfasına bak.',3200);return}if(b.dataset.lk){cosAsk(p,v,+b.dataset.lk);return}if(p==='av')AVS.av=v;else AVS.fr=v;openAvatar()}
- else if(p==='cosbuy'){const [k,id]=v.split(':'),l=k==='av'?avLock(id):frLock(id),pr=cosPrice(l);if(cosOwn().includes(v)){openAvatar();return}
-  if(W.bal<pr){flash(`${fmt(pr-W.bal)} çip daha lazım`);return}addGold(-pr,k==='av'?`Avatar: ${AVNAME[id]||id}`:`Çerçeve: ${(FRAMES.find(x=>x[0]===id)||[0,id])[1]}`,'market','cos-'+v);
-  LS.set('cosOwn',[...cosOwn(),v]);SND.play('coin');if(k==='av')AVS.av=id;else AVS.fr=id;flash('Satın alındı, senin oldu!');openAvatar()}
+ else if(p==='cosbuy'){const [k,id]=v.split(':');if(cosOwn().includes(v)){openAvatar();return}
+  if(!(MODE==='on'&&K.net&&K.net.cosBuy)){flash('Avatar ve çerçeveler online çiple alınır');return}
+  b.disabled=true;K.net.cosBuy(v).then(()=>{SND.play('coin');if(k==='av')AVS.av=id;else AVS.fr=id;flash('Satın alındı, senin oldu!');openAvatar()},e=>{b.disabled=false;flash(e)})}
  else if(p==='cosno')openAvatar()
  else if(p==='upload'){$('#avFile').click()}
  else if(p==='phedit'){const ph=LS.get('avphoto','');if(!ph)return;const im=new Image();im.onload=()=>openCrop(im);im.src=ph}
@@ -3638,7 +3638,7 @@ const SB_URL='https://pogvjvlgitrgszzkenym.supabase.co',SB_KEY='sb_publishable_B
 O.hint=new Set();
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0,game:'okey',modeG:{okey:1,batak:0,pisti:0,tavla:0,papaz:0}};
 const GM={okey:{t:'Okey',modes:['Normal','101','Katlamalı']},pisti:{t:'Pişti',modes:['Tekli','Eşli']},tavla:{t:'Tavla',modes:['Tek oyun']},batak:{t:'Batak',modes:['İhaleli','Eşli','Gömmeli','Koz Maça','3-5-8']},papaz:{t:'Papaz Kimde',modes:['4 kişi']}};
-const ERR={bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',yer_yok:'Bu yer zaten boş',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
+const ERR={urun_yok:'Bu ürün bulunamadı',bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',yer_yok:'Bu yer zaten boş',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
  yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',gecersiz_per:'Istakadaki perlerden biri geçersiz',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
  islenmez:'Bu taş buraya işlenmez',son_tas:'Son taşını atarak bitirmelisin',cakisma:'Bir saniye, masa güncelleniyor',net:'İnternet bağlantısı yok',masa_yok:'Masa bulunamadı',
  acma_yok:'Açacak perin yok',atis_gecersiz:'Bu taşı atamazsın',baslatamazsin:'Masayı sadece masa sahibi başlatabilir',bilinmeyen:'Bu işlem yapılamadı',
@@ -3654,7 +3654,7 @@ async function netInit(){await loadSB();
  const {data:{session}}=await NET.sb.auth.getSession();
  if(!session){const r=await NET.sb.auth.signInAnonymously();if(r.error)throw (r.error.message||'giris_yok')}
  const pf=K.prof(),av=pf.av&&pf.av!=='photo'&&pf.av.length<30?pf.av:null;
- const {data,error}=await NET.sb.rpc('me',{p_name:pf.name||null,p_av:av});if(error)throw error.message;NET.me=data;try{localStorage.setItem('mk_onl','1');localStorage.setItem('onCache',JSON.stringify({name:data.name,av:pf.av,fr:pf.fr,bal:data.bal,vip:data.vip||0}));K.renderEntry&&K.renderEntry()}catch(_){}if(!NET.invT)invPoll();setTimeout(badges,50);try{K.LS.set('vipLv',data.vip||0);NET.sb.rpc('set_fr',{p_fr:pf.fr||null}).then(()=>{},()=>{})}catch(_){}
+ const {data,error}=await NET.sb.rpc('me',{p_name:pf.name||null,p_av:av});if(error)throw error.message;NET.me=data;try{K.LS.set('cosOn',data.cos||[]);K.LS.set('onLv',ONLV(data.xp).l);K.LS.set('vipLv',data.vip||0)}catch(_){}try{localStorage.setItem('mk_onl','1');localStorage.setItem('onCache',JSON.stringify({name:data.name,av:pf.av,fr:pf.fr,bal:data.bal,vip:data.vip||0}));K.renderEntry&&K.renderEntry()}catch(_){}if(!NET.invT)invPoll();setTimeout(badges,50);try{K.LS.set('vipLv',data.vip||0);NET.sb.rpc('set_fr',{p_fr:pf.fr||null}).then(()=>{},()=>{})}catch(_){}
  if(data.newacc&&!NET.naWarn){NET.naWarn=1;setTimeout(()=>K.flash('Bu internet ağından bugün çok hesap açıldı: başlangıç online çipi 5.000',3500),600)}
  if(data.room&&data.room!==NET.left&&!NET.room&&!NET.resAsk){NET.resAsk=1;setTimeout(()=>{const sc=document.querySelector('.scr.on');if(NET.room||!sc||sc.id!=='onhome')return;
   K.openOv('<h2>Yarım kalan masan var</h2><p style="text-align:center">Bağlantın kopmuştu. Masan hâlâ açık, oyuna kaldığın yerden devam edebilirsin.</p><div class="row"><button class="gbtn" data-on="resume">Masana dön</button><button class="obtn" data-on="lobby2">Sonra</button></div>')},900)}
@@ -3970,7 +3970,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!
  else if(a==='again'){call({a:'again',room:NET.room}).then(()=>{K.openOv('<h2>Devam</h2><p style="text-align:center">Diğer oyuncular bekleniyor… Hazır olmayanların yerine bot oturur.</p><div class="row"><button class="obtn" data-on="leave">Masadan kalk</button></div>');tick()}).catch(async e=>{if(e==='lig_disi'){K.flash('Ligin değişti, yeni ligine geçiyorsun');await netLeave();NET.betSet=0;K.games.okey.online()}else K.flash(errT(e))})}
  else if(a==='share'){const t=`Mahalle Kahvesi'nde Okey masama gel! Davet kodu: ${$('#box b')?.textContent||''}\nhttps://panzer7159.github.io/mahalle-kahvesi/`;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);K.flash('Kopyalandı')}}});
 
-K.net={lobby:()=>{if(!NET.me)return;if(NET.prof&&!document.querySelector('#box .onPf'))K.openOv(onProfHTML());else K.openOv(lobbyHTML())},prof:()=>{if(NET.me)K.openOv(onProfHTML())},setFr:f=>{if(NET.sb&&NET.me)NET.sb.rpc('set_fr',{p_fr:f||null}).then(()=>{},()=>{})},call:b=>call({...b,room:NET.room}),act:async b=>{NET.pendAt=Date.now();let r;try{r=await call({...b,a:'act',x:b.a,room:NET.room})}finally{NET.pendAt=0}NET.ver=-1;feed(r)},pendSkip:(s,q)=>pendSkip(s,q),tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},hint:h=>sendHint(h),
+K.net={bal:()=>NET.me?NET.me.bal:null,cosBuy:async v=>{const {data,error}=await NET.sb.rpc('cos_buy',{p_item:v});if(error)throw errT(error.message);NET.me.bal=data.bal;NET.me.cos=data.cos;K.LS.set('cosOn',data.cos||[])},lobby:()=>{if(!NET.me)return;if(NET.prof&&!document.querySelector('#box .onPf'))K.openOv(onProfHTML());else K.openOv(lobbyHTML())},prof:()=>{if(NET.me)K.openOv(onProfHTML())},setFr:f=>{if(NET.sb&&NET.me)NET.sb.rpc('set_fr',{p_fr:f||null}).then(()=>{},()=>{})},call:b=>call({...b,room:NET.room}),act:async b=>{NET.pendAt=Date.now();let r;try{r=await call({...b,a:'act',x:b.a,room:NET.room})}finally{NET.pendAt=0}NET.ver=-1;feed(r)},pendSkip:(s,q)=>pendSkip(s,q),tick:()=>call({a:'tick',room:NET.room}).catch(()=>{}),refresh:()=>{NET.ver=-1;kick()},hint:h=>sendHint(h),
  chat:m=>{try{const L=NET.last;if(NET.ch&&L&&L.me>=0)NET.ch.send({type:'broadcast',event:'c',payload:{...m,seat:L.me,room:NET.room}})}catch(_){}},
  ikram:async k=>{const r=await call({a:'ikram',k,room:NET.room});if(r&&r.bal!=null&&NET.me)NET.me.bal=r.bal;return r},
  info:()=>{const L=NET.last;return {me:L?L.me:0,n:L&&L.seats?L.seats.length:4}},bal:()=>NET.me?NET.me.bal:0,table:()=>NET.last,leave:()=>netLeave(),err:e=>errT(e),esc:x=>esc(x),buzz:p=>buzz(p),me:()=>NET.me};
