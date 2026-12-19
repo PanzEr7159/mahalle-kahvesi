@@ -887,6 +887,52 @@ button.lxProf{font:inherit;color:inherit;cursor:pointer;text-align:left}button.l
 .shFs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 .shF{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:7px 9px;border-radius:12px;text-align:left;border:1px solid rgba(233,196,106,.35);background:rgba(0,0,0,.35);color:#f6e7c1;cursor:pointer}
 .shF span{grid-row:1/3;width:34px;height:34px;display:grid;place-items:center;color:#e9c46a}.shF span svg{width:26px;height:26px}.shF b{font-size:13px}.shF small{font-size:10.5px;opacity:.75}.shF.off{opacity:.5;cursor:default}
+.lxArka{position:relative;display:flex;align-items:center;gap:7px;padding:5px 14px 5px 8px;border-radius:30px;border:2px solid #ffcf7a;cursor:pointer;color:#fff3d6;background:linear-gradient(#8c1d2a,#4e0b14);box-shadow:0 0 0 2px #2a0509,0 0 18px rgba(255,120,90,.45);animation:arkGlow 2.4s ease-in-out infinite;text-align:left}
+.lxArka .arkIc{width:38px;height:38px;flex:none}.lxArka b{display:block;font:900 15px Nunito,sans-serif;line-height:1.05}.lxArka small{font-size:10.5px;opacity:.8}
+.lxNew{position:absolute;top:-9px;right:-6px;padding:1px 7px;border-radius:9px;background:#ffcf3a;color:#3a1d06;font:900 10px Nunito,sans-serif;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+@keyframes arkGlow{50%{box-shadow:0 0 0 2px #2a0509,0 0 28px rgba(255,140,90,.75)}}
+.arkSub{text-align:center;font-size:12.5px;margin:-2px 0 10px;color:#e8d7b0}.arkSub b{color:#ffe39a}
+.arkCards{display:flex;gap:22px;justify-content:center;margin-bottom:12px}
+.arkC{position:relative;width:230px;height:230px;padding:0;border-radius:18px;overflow:hidden;border:2px solid #e9c46a;cursor:pointer;background:#000;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.arkC img{width:100%;height:100%;object-fit:cover;display:block}.arkC span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.88));text-align:center}
+.arkC b{display:block;font:900 20px 'Playfair Display',serif;color:#ffe39a}.arkC small{font-size:11.5px;color:#f3e3b5}.arkC:active{transform:scale(.97)}
+.sbBets{display:flex;gap:6px;justify-content:center}.sbBets button{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:16px;border:1px solid rgba(233,196,106,.45);background:rgba(0,0,0,.4);color:#f6e7c1;font:800 13px Nunito,sans-serif;cursor:pointer}.sbBets button .pchip{width:14px;height:14px}.sbBets button.on{background:linear-gradient(#ffe48a,#d99a2a);color:#3a1d06;border-color:#fff0b8}.sbBets button:disabled{opacity:.35}
+.zarTop{display:grid;grid-template-columns:190px 1fr 130px;align-items:center;gap:14px;margin:0 6px 10px}
+.zarDice{display:flex;gap:14px;justify-content:center}
+.die{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:72px;height:72px;padding:9px;box-sizing:border-box;border-radius:14px;background:radial-gradient(circle at 30% 25%,#fffaf0,#efe1c4 70%,#d8c39a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12),0 6px 14px rgba(0,0,0,.55)}
+.die b{width:13px;height:13px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a3020,#120a05);visibility:hidden}
+.d1 .p4,.d2 .p0,.d2 .p8,.d3 .p0,.d3 .p4,.d3 .p8,.d4 .p0,.d4 .p2,.d4 .p6,.d4 .p8,.d5 .p0,.d5 .p2,.d5 .p4,.d5 .p6,.d5 .p8,.d6 .p0,.d6 .p2,.d6 .p3,.d6 .p5,.d6 .p6,.d6 .p8{visibility:visible}
+.d1 .p4{background:radial-gradient(circle at 35% 35%,#d0222a,#6a0a0f);width:17px;height:17px}
+.die.roll{animation:dieRoll .25s linear infinite}.die.roll.zB{animation-duration:.3s}
+@keyframes dieRoll{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(90deg) translateY(-8px)}50%{transform:rotate(180deg) translateY(0)}75%{transform:rotate(270deg) translateY(-6px)}100%{transform:rotate(360deg)}}
+.zarMsg{text-align:center;font-size:14px}.zarMsg .won,.mayHead .won{color:#7dff9a;font-size:19px}.zarMsg .lost,.mayHead .lost{color:#ff8a8a;font-size:17px}
+.zarHist{display:flex;gap:4px;justify-content:center;margin-top:7px}.zarHist i{font-style:normal;font-size:11px;font-weight:900;min-width:20px;padding:2px 4px;border-radius:7px;background:rgba(255,255,255,.08);color:#d9c9a5}.zarHist i.w{background:rgba(90,200,120,.25);color:#9fffb4}
+.zarBal{text-align:center;padding:8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(233,196,106,.25)}.zarBal small{display:block;font-size:11px;opacity:.75}.zarBal b{color:#ffe39a;font-size:17px}
+.zarPicks{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 4px 10px}
+.zarPicks button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 3px;border-radius:12px;border:1px solid rgba(233,196,106,.35);background:rgba(0,0,0,.38);color:#f6e7c1;cursor:pointer}
+.zarPicks b{font-size:12.5px}.zarPicks small{font-size:10px;opacity:.7}.zarPicks em{font-style:normal;font-weight:900;font-size:15px;color:#ffe39a}
+.zarPicks button.on{border:2px solid #ffe39a;background:linear-gradient(rgba(233,196,106,.32),rgba(120,70,10,.35));box-shadow:0 0 12px rgba(233,196,106,.35)}
+.zarb .lxBot,.mayb .lxBot{margin-top:10px}.zarWin{font-size:13px;color:#e8d7b0}.zarWin b{color:#ffe39a}
+.lxPlay:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.mayCfg{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto}.mayRow{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px}.mayRow>b{color:#e9c46a;font-size:13px;text-align:right}.mayRow .sbBets{justify-content:flex-start}
+.mayMines{display:flex;gap:6px}.mayMines button{min-width:40px;padding:5px 8px;border-radius:12px;border:1px solid rgba(233,196,106,.45);background:rgba(0,0,0,.4);color:#f6e7c1;font:900 14px Nunito,sans-serif;cursor:pointer}.mayMines button.on{background:#b3202c;border-color:#ffb3a0;color:#fff}
+.mayInfo{font-size:13px;color:#f3e3b5}.mayNote{text-align:center;color:#ffd27a;font-size:13px;margin:8px 0 0}
+.mayPlay{display:flex;gap:18px;justify-content:center;align-items:center}
+.mayGrid{display:grid;grid-template-columns:repeat(5,56px);grid-template-rows:repeat(5,56px);gap:6px;padding:10px;border-radius:16px;background:radial-gradient(circle,#1f5b3a,#0f3320);box-shadow:inset 0 0 0 2px #6b4a1a,inset 0 0 30px rgba(0,0,0,.6),0 8px 20px rgba(0,0,0,.5)}
+.mc{position:relative;padding:0;border:0;border-radius:12px;background:rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}.mc svg{width:52px;height:52px}.mc:not(:disabled):active{transform:scale(.92)}
+.mc.lift svg{transform:translateY(-10px) rotate(-8deg);transition:transform .2s}
+.mc.ok{background:rgba(255,220,120,.16);box-shadow:inset 0 0 0 2px rgba(255,220,120,.5)}.mc.ok .pchip{width:30px;height:30px}
+.mc.bm{background:rgba(0,0,0,.35)}.mc.bm svg{width:40px;height:40px}.mc.hit{background:radial-gradient(circle,#ff6a3a,#8a1408);box-shadow:0 0 18px #ff5a2a}.mc.dim{opacity:.45}
+.maySide{display:flex;flex-direction:column;gap:9px;width:250px;align-items:stretch}.mayHead{display:flex;flex-direction:column;gap:3px;text-align:center;font-size:14px;min-height:46px;justify-content:center}.mayHead b{color:#ffe39a}
+.mayStat{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.35);font-size:13px}.mayStat small{opacity:.75}.mayStat b{color:#ffe39a;text-align:right}
+.maySide .lxPlay,.maySide .lxDark{justify-content:center}.mCash{background:linear-gradient(#a6ff9e,#3dbb4d 55%,#1d7a2a)!important;color:#062a0a!important;border-color:#e6ffe0!important}.mayHint{font-size:10.5px;text-align:center;opacity:.65}
+.shFirst{display:flex;align-items:center;gap:12px;margin:0 4px 8px;padding:6px 14px;border-radius:14px;border:2px solid #ffcf3a;background:linear-gradient(90deg,rgba(140,29,42,.75),rgba(60,20,10,.7));position:relative}.shFirst .chipPile,.shFirst svg{max-height:40px}
+.shFT{font:900 11px Nunito,sans-serif;letter-spacing:1px;color:#3a1d06;background:#ffcf3a;padding:2px 8px;border-radius:8px}.shFB{display:flex;flex-direction:column}.shFB b{color:#ffe39a;font-size:16px}.shFB small{font-size:10.5px;opacity:.8}.shFP{margin-left:auto;display:flex;align-items:center;gap:8px}.shFP b{font-size:17px;color:#fff}
+.pk.pkz{position:relative}.pkPr{font-style:normal;font-weight:900;color:#fff;font-size:13px}.pkBo{position:absolute;z-index:3;top:3px;left:3px;font-style:normal;font-size:10px;font-weight:900;padding:1px 6px;border-radius:8px;background:#2e9b4a;color:#fff}
+.pkPop{position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:10px;font-weight:900;padding:1px 8px;border-radius:8px;background:#ffcf3a;color:#3a1d06}.pk.pop{box-shadow:0 0 0 2px #ffcf3a,0 0 16px rgba(255,207,58,.45)}
+.shPk.packs.pk2 .pk{padding:4px 4px 5px;gap:2px}.shPk .pk .cpP{transform:scale(.62);transform-origin:center bottom;margin:-14px 0 -4px}.shFirst .cpP{transform:scale(.7);transform-origin:center;margin:-8px -6px}
+.shPk .pkT b{font-size:13px}.shPk .pkT span{font-size:11px!important;margin:0!important}.shPk .pkSoon{font-size:9.5px;padding:1px 7px}
+.shFirst{padding:3px 12px;margin-bottom:6px}.shFs{gap:6px}.shF{padding:5px 8px}.shH{margin:3px 4px 3px}.shBal{margin:-6px 0 2px}
 </style>
 <section id="game" class="scr">
  <div class="pnl" id="pO" style="top:30px"><div class="nm"><span>Rakip</span><span>101'e</span></div><div class="sc" id="sO">0</div><div class="sb" id="bO"></div></div>
@@ -3638,14 +3684,14 @@ const SB_URL='https://pogvjvlgitrgszzkenym.supabase.co',SB_KEY='sb_publishable_B
 O.hint=new Set();
 const NET={sb:null,me:null,room:null,ver:-1,seq:0,seat:0,timer:null,st:null,mode:1,bet:0,again:false,ended:0,game:'okey',modeG:{okey:1,batak:0,pisti:0,tavla:0,papaz:0}};
 const GM={okey:{t:'Okey',modes:['Normal','101','Katlamalı']},pisti:{t:'Pişti',modes:['Tekli','Eşli']},tavla:{t:'Tavla',modes:['Tek oyun']},batak:{t:'Batak',modes:['İhaleli','Eşli','Gömmeli','Koz Maça','3-5-8']},papaz:{t:'Papaz Kimde',modes:['4 kişi']}};
-const ERR={urun_yok:'Bu ürün bulunamadı',bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',yer_yok:'Bu yer zaten boş',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
+const ERR={oyun_yok:'Oyun bulunamadı',oyun_bitti:'Bu oyun bitti',once_ac:'Önce bir fincan kaldır',gecersiz_kare:'Bu fincan açılamaz',urun_yok:'Bu ürün bulunamadı',bekle:'Bir saniye',ihale_degil:'Şu an ihale zamanı değil',gecersiz_ihale:'Bu ihale olmaz',bu_kart_olmaz:'Bu kartı atamazsın',gecersiz_kart:'Geçersiz kart',lig_disi:'Çipin bu salonun aralığında değil',yer_dolu:'Bu yer dolu',yetki_yok:'Bunu sadece masa sahibi yapabilir',yer_yok:'Bu yer zaten boş',giris_yok:'Giriş yapılamadı',cip_yetmez:'Online çipin yetmiyor',kod_yok:'Bu kodla bekleyen masa yok',masa_dolu:'Masa dolu',sira_degil:'Sıra sende değil',
  yan_kullan:'Soldan aldığın taşla önce aç ya da Geri bırak',sayi_yetmez:'Sayın açmaya yetmiyor',gecersiz_per:'Istakadaki perlerden biri geçersiz',cift_yetmez:'Çiftin açmaya yetmiyor',el_bitmedi:'Elin henüz bitmedi',
  islenmez:'Bu taş buraya işlenmez',son_tas:'Son taşını atarak bitirmelisin',cakisma:'Bir saniye, masa güncelleniyor',net:'İnternet bağlantısı yok',masa_yok:'Masa bulunamadı',
  acma_yok:'Açacak perin yok',atis_gecersiz:'Bu taşı atamazsın',baslatamazsin:'Masayı sadece masa sahibi başlatabilir',bilinmeyen:'Bu işlem yapılamadı',
  bitis_yok:'Bu elle bitiremezsin',bitmedi:'Oyun henüz bitmedi',bitti:'Bu el bitti',cekme_degil:'Şu an taş çekme sırası değil',gecersiz_koz:'Bu koz olmaz',
  geri_yok:'Geri bırakılacak taş yok',gomme_degil:'Şu an kart gömme zamanı değil',isleme_yok:'İşlenecek taş yok',koz_degil:'Şu an koz seçme zamanı değil',
  masada_degilsin:'Bu masada değilsin',oyun_degil:'Şu an oynama zamanı değil',oyun_yok:'Oyun başlamamış',profil_yok:'Profil bulunamadı',yan_bos:'Soldan alınacak taş yok',
- hata:'Bir hata oldu, tekrar dene',bugun_alindi:'Bugün bunu zaten aldın',vip_degil:'Bu ödül VIP oyunculara özel',hediye_gonderildi:'Bu arkadaşına bugün hediye gönderdin',gecersiz_miktar:'Geçersiz miktar',cip_kilit:'Çip göndermek için hesabın en az 3 günlük olmalı ve 20 online maç oynamış olmalısın',cip_gunluk:'Günde en fazla 50.000 çip gönderebilirsin',cip_alici_dolu:'Arkadaşın bugün alabileceği çip sınırına ulaştı',cip_kalmali:'Gönderdikten sonra en az 5.000 çipin kalmalı',iflas_degil:'Mahalle desteği çipi 5.000\'in altına düşünce alınır',lig_farki:'Lig farkı var'};
+ hata:'Bir hata oldu, tekrar dene',bugun_alindi:'Bugün bunu zaten aldın',vip_degil:'Bu ödül VIP oyunculara özel',hediye_gonderildi:'Bu arkadaşına bugün hediye gönderdin',gecersiz_miktar:'Geçersiz miktar',cip_kilit:'Çip göndermek için hesabın en az 3 günlük olmalı ve 20 online maç oynamış olmalısın',cip_gunluk:'Günde en fazla 15.000 çip gönderebilirsin',cip_alici_dolu:'Arkadaşın bugün alabileceği çip sınırına ulaştı',cip_kalmali:'Gönderdikten sonra en az 5.000 çipin kalmalı',iflas_degil:'Mahalle desteği çipi 5.000\'in altına düşünce alınır',lig_farki:'Lig farkı var'};
 const errT=e=>{const k=String(e&&e.message||e||'');if(ERR[k])return ERR[k];if(/fetch|network|internet|load failed|timeout|abort/i.test(k))return ERR.net;return 'Bir hata oldu, tekrar dene'};
 const TID=id=>id>=104?{id,c:-1,n:0,f:true}:{id,c:Math.floor((id%52)/13),n:id%13+1,f:false};
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase)return ok();const s=document.createElement('script');s.src='js/supabase.js';s.onload=ok;s.onerror=()=>no('net');document.head.appendChild(s)})}
@@ -3693,7 +3739,7 @@ function lobbyHTML(){NET.prof=0;const m=NET.me,G=GM[NET.game],md=NET.modeG[NET.g
  <div class="lxMid"><div class="lxSeg">${G.modes.map((x,i)=>`<button class="${md===i?'on':''}" data-on="mode" data-v="${i}">${x}</button>`).join('')}</div>${(()=>{const ci=Math.max(0,SAL.findIndex(([b])=>b===NET.bet)),cur=SAL[ci];
   return `<div class="lxLg"><button class="lxLgB t${ci}" data-on="lgdrop" aria-label="Lig seç"><img src="img/ui/${SAL_IMG[cur[0]]||'caylak'}.jpg" alt=""><span><small>Ligin</small><b>${cur[1]}</b></span><em><i class="pchip"></i>${K.fmt(cur[0])}</em><i class="ar">▾</i></button>
   <div class="lxLgL">${SAL.map(([b,n],i)=>{const ok=K.ligOk(m.bal,b);return `<button class="lxLgI t${i}${NET.bet===b?' on':''}${ok?'':' dim'}" data-on="bet" data-v="${b}"><img src="img/ui/${SAL_IMG[b]||'caylak'}.jpg" alt=""><b>${n}</b><small><i class="pchip"></i>${K.fmt(b)}</small>${ok?'':'<i class="lk">🔒</i>'}</button>`}).join('')}<p>${m.bal<5000?'Online çipin 5.000\'in altında, masaya oturamazsın.':'Kendi ligindeki oyuncularla eşleşirsin'}</p></div></div>`})()}</div>
- <div class="lxBot">${m.room&&m.room!==NET.left?`<button class="lxRes" data-on="resume">Masana dön</button>`:''}<button class="lxPlay" data-on="quick"><span>${LXI.play}</span>HIZLI OYUN</button><button class="lxDark" data-on="create">Özel masa kur</button><span class="lxCode"><input id="onCode" maxlength="5" placeholder="Masa kodu" autocomplete="off"><button data-on="join">Katıl</button></span></div></div>`}
+ <div class="lxBot">${m.room&&m.room!==NET.left?`<button class="lxRes" data-on="resume">Masana dön</button>`:''}<button class="lxArka" data-on="arka">${ARKAIC}<span><b>Arka Masa</b><small>Zar · Mayın</small></span>${K.LS.get('arkaSeen',0)?'':'<i class="lxNew">Yeni</i>'}</button><button class="lxPlay" data-on="quick"><span>${LXI.play}</span>HIZLI OYUN</button><button class="lxDark" data-on="create">Özel masa kur</button><span class="lxCode"><input id="onCode" maxlength="5" placeholder="Masa kodu" autocomplete="off"><button data-on="join">Katıl</button></span></div></div>`}
 /* ---------- Online görevler, başarımlar, sıralama, arkadaşlar ---------- */
 const TASKS=[['t1','Bugün 3 online maç oyna',5000,t=>[Math.min(3,t.n||0),3]],['t2','Bugün 1 online maç kazan',7500,t=>[Math.min(1,t.w||0),1]],['t3','Bugün 2 farklı oyunda oyna',5000,t=>[Math.min(2,(t.g||[]).length),2]]];
 const ACHS=[['a1','İlk online galibiyet',10000,m=>[Math.min(1,m.wins||0),1]],['a2','10 online galibiyet',25000,m=>[Math.min(10,m.wins||0),10]],['a3','50 online galibiyet',100000,m=>[Math.min(50,m.wins||0),50]],
@@ -3756,8 +3802,8 @@ async function notesHTML(){const {data,error}=await NET.sb.rpc('notes_list');if(
  <p class="lxNote">Uygulama arka plandayken haber almak için Ayarlar'dan "Telefon bildirimi"ni aç.</p>${backB}</div>`}
 function chipStack(n){let h='';for(let i=0;i<n;i++)h+=`<i class="pchip" style="bottom:${i*5}px;left:${(i%2)*4}px"></i>`;return `<span class="cStk">${h}</span>`}
 function chipHTML(pid,name){return `<div data-box="lobxb lxsub"><h2 class="lxT">Çip gönder</h2><p style="text-align:center;margin:0 0 8px"><b style="color:#f6e7c1">${esc(name)}</b> adlı arkadaşına online çip gönder<br><small style="opacity:.75">Bakiyen: ${K.fmt(NET.me.bal)} online çip</small></p>
- <div class="cPk">${[[5000,2],[10000,4],[25000,7]].map(([a,n])=>`<button class="cP" data-on="fchip2" data-v="${esc(pid)}" data-a="${a}" ${NET.me.bal-a<5000?'disabled':''}>${chipStack(n)}<b>${K.fmt(a)}</b><small>çip</small></button>`).join('')}</div>
- <p class="lxNote">Günde en fazla 50.000 çip gönderebilirsin, gönderdikten sonra en az 5.000 çipin kalmalı. Hesabın en az 3 günlük olmalı ve 20 online maç oynamış olmalısın. Arkadaşın çipi Hediyeler'den alır.</p>
+ <div class="cPk">${[[5000,3],[10000,6]].map(([a,n])=>`<button class="cP" data-on="fchip2" data-v="${esc(pid)}" data-a="${a}" ${NET.me.bal-a<5000?'disabled':''}>${chipStack(n)}<b>${K.fmt(a)}</b><small>çip</small></button>`).join('')}</div>
+ <p class="lxNote">Günde en fazla 15.000 çip gönderebilirsin, gönderdikten sonra en az 5.000 çipin kalmalı. Hesabın en az 3 günlük olmalı ve 20 online maç oynamış olmalısın. Arkadaşın çipi Hediyeler'den alır.</p>
  <div class="row"><button class="obtn" data-on="friends">Geri</button></div></div>`}
 function badges(){const m=NET.me||{};const set=(id,n)=>{const b=document.getElementById(id);if(!b)return;let i=b.querySelector('.ondot');if(n){if(!i){i=document.createElement('i');i.className='ondot n';b.append(' ',i)}i.textContent=n}else if(i)i.remove()};
  set('onGiftB',m.gn);set('onNoteB',m.nn);const o=document.querySelector('.mside .onl');if(o)o.classList.toggle('dot',!!(m.gn||m.nn))}
@@ -3784,12 +3830,55 @@ setTimeout(()=>{try{if(localStorage.getItem('mk_onl'))netInit().catch(()=>{})}ca
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function online(){K.openOv('<h2>Online</h2><p style="text-align:center">Sunucuya bağlanılıyor…</p>');
  try{if(NET.leaving)await NET.leaving;await netInit();if(!NET.room)NET.sb.rpc('here',{p_room:null}).then(()=>{},()=>{});if(!NET.betSet||!K.ligOk(NET.me.bal,NET.bet))NET.bet=K.ligFor(NET.me.bal)||5000;K.openOv(lobbyHTML())}catch(e){K.openOv(`<h2>Online</h2><p style="text-align:center">${errT(e)===ERR.net?'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.':'Bağlanılamadı: '+esc(errT(e))}</p><div class="row"><button class="gbtn" data-act="online">Tekrar dene</button><button class="obtn" data-act="entry">Girişe dön</button></div>`)}}
+
+const ARKAIC='<svg class="arkIc" viewBox="0 0 48 48"><rect x="5" y="14" width="20" height="20" rx="4" fill="#f6ecd6" stroke="#3a1d06" stroke-width="2" transform="rotate(-12 15 24)"/><g fill="#2a1306" transform="rotate(-12 15 24)"><circle cx="10" cy="19" r="2"/><circle cx="15" cy="24" r="2"/><circle cx="20" cy="29" r="2"/></g><path d="M27 34c0-8 3-14 9-14s9 6 9 14z" fill="#c77a3a" stroke="#3a1d06" stroke-width="2"/><path d="M25 34h22" stroke="#3a1d06" stroke-width="3" stroke-linecap="round"/><path d="M30 26c2-2 10-2 12 0" stroke="#f3c38a" stroke-width="2" fill="none" opacity=".8"/></svg>';
+const SBETS=[1000,5000,10000,25000,50000,100000];
+const fmtK2=v=>v>=1000000?(v/1000000)+'M':v>=1000?(v/1000)+'B':String(v);
+NET.zar=NET.zar||{bet:5000,pick:'ust',hist:[]};NET.may=NET.may||{bet:5000,mines:3,g:null,last:null};
+const ZPICK=[['ust','7\'den büyük','8-12',2.2],['alt','7\'den küçük','2-6',2.2],['yedi','Tam 7','toplam 7',5.5],['tek','Toplam tek','3,5,7…',1.85],['cift','Toplam çift','2,4,6…',1.85],['cift_zar','Çift zar','1-1 … 6-6',5.5],['duses','Düşeş','6-6',33]];
+const dieH=(n,cls='')=>`<i class="die d${n} ${cls}">${Array.from({length:9},(_,i)=>`<b class="p${i}"></b>`).join('')}</i>`;
+const betRow=(cur,on)=>`<div class="sbBets">${SBETS.map(v=>`<button class="${v===cur?'on':''}" data-on="${on}" data-v="${v}"${NET.me.bal<v?' disabled':''}><i class="pchip"></i>${fmtK2(v)}</button>`).join('')}</div>`;
+function arkaHTML(){K.LS.set('arkaSeen',1);return `<div data-box="lobxb lxsub"><h2 class="lxT">Arka Masa</h2><p class="arkSub">Online çiple oynanır · el başına en fazla 100.000 çip · Online çipin: <b>${K.fmt(NET.me.bal)}</b></p>
+ <div class="arkCards"><button class="arkC" data-on="zar"><img src="img/ui/g_zar.webp" alt=""><span><b>Zar Atmaca</b><small>Tahmin et, zar at</small></span></button><button class="arkC" data-on="mayin"><img src="img/ui/g_mayin.webp" alt=""><span><b>Mayın Tarlası</b><small>Fincanı kaldır, bombaya dikkat</small></span></button></div>
+ <div class="lxBot"><button class="lxDark" data-on="lobby2">Geri</button></div></div>`}
+function zarHTML(res){const z=NET.zar,P=ZPICK.find(x=>x[0]===z.pick)||ZPICK[0],d=res?[res.d1,res.d2]:(z.lastD||[6,6]);
+ const msg=res?(res.ok?`<b class="won">Kazandın! +${K.fmt(res.win)}</b>`:`<b class="lost">Olmadı… ${d[0]+d[1]} geldi</b>`):`<span>Tahminini seç, çipini koy, zarı at.</span>`;
+ return `<div data-box="lobxb lxsub wide zarb"><h2 class="lxT">Zar Atmaca</h2>
+ <div class="zarTop"><div class="zarDice">${dieH(d[0],'zA')}${dieH(d[1],'zB')}</div><div class="zarMsg">${msg}<div class="zarHist">${z.hist.slice(0,8).map(h=>`<i class="${h.ok?'w':''}">${h.s}</i>`).join('')}</div></div>
+ <div class="zarBal"><small>Online çip</small><b>${K.fmt(NET.me.bal)}</b></div></div>
+ <div class="zarPicks">${ZPICK.map(([k,t,d2,m])=>`<button class="${k===z.pick?'on':''}" data-on="zpick" data-v="${k}"><b>${t}</b><small>${d2}</small><em>x${String(m).replace('.',',')}</em></button>`).join('')}</div>
+ ${betRow(z.bet,'zbet')}
+ <div class="lxBot"><button class="lxDark" data-on="arka">Geri</button><button class="lxPlay" data-on="zroll"${NET.me.bal<z.bet?' disabled':''}><span>🎲</span>ZAR AT · ${K.fmt(z.bet)}</button><span class="zarWin">Kazanırsan: <b>${K.fmt(Math.floor(z.bet*P[3]))}</b></span></div></div>`}
+const CUP='<svg viewBox="0 0 60 60" class="cupS"><ellipse cx="30" cy="50" rx="26" ry="7" fill="#7a3f17"/><path d="M10 49c0-22 8-38 20-38s20 16 20 38z" fill="url(#cg)" stroke="#4a2209" stroke-width="2"/><path d="M15 36c6-3 24-3 30 0M13 43c7-3 27-3 34 0" stroke="#ffd59a" stroke-width="1.6" fill="none" opacity=".55"/><ellipse cx="24" cy="22" rx="4" ry="7" fill="#ffe0b0" opacity=".35"/><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8a4519"/><stop offset=".45" stop-color="#e0924c"/><stop offset="1" stop-color="#7a3a12"/></linearGradient></defs></svg>';
+const BOMB='<svg viewBox="0 0 60 60"><circle cx="27" cy="36" r="15" fill="#1d1b1b" stroke="#000" stroke-width="2"/><circle cx="22" cy="31" r="4" fill="#5a5656"/><rect x="33" y="16" width="8" height="9" rx="2" fill="#444" transform="rotate(35 37 20)"/><path d="M40 16c4-5 8-4 10-8" stroke="#c9a46a" stroke-width="2" fill="none"/><circle cx="50" cy="8" r="4" fill="#ffcf3a"/><circle cx="50" cy="8" r="2" fill="#fff"/></svg>';
+function mayinHTML(note){const M=NET.may,g=M.g;
+ if(!g||g.status!=='play'&&!M.showEnd){
+  return `<div data-box="lobxb lxsub wide mayb"><h2 class="lxT">Mayın Tarlası</h2><p class="arkSub">25 fincanın altına bombalar saklandı. Fincan kaldırdıkça çarpan büyür, istediğin an <b>Çipi al</b>. Bombayı bulursan yatırdığın gider.</p>
+  <div class="mayCfg"><div class="mayRow"><b>Bomba sayısı</b><div class="mayMines">${[1,3,5,8,12,20,24].map(n=>`<button class="${n===M.mines?'on':''}" data-on="mmines" data-v="${n}">${n}</button>`).join('')}</div></div>
+  <div class="mayRow"><b>İlk fincanda</b><span class="mayInfo">x${String(mm(M.mines,1)).replace('.',',')} · güvenli ihtimal %${Math.round((25-M.mines)/25*100)}</span></div>
+  <div class="mayRow"><b>Çip</b>${betRow(M.bet,'mbet')}</div></div>
+  ${note?`<p class="mayNote">${note}</p>`:''}
+  <div class="lxBot"><button class="lxDark" data-on="arka">Geri</button><button class="lxPlay" data-on="mstart"${NET.me.bal<M.bet?' disabled':''}><span>${LXI.play}</span>BAŞLA · ${K.fmt(M.bet)}</button><span class="zarWin">Online çip: <b>${K.fmt(NET.me.bal)}</b></span></div></div>`}
+ const op=new Set(g.opened||[]),bombs=new Set(g.bombs||[]),end=g.status!=='play',k=op.size,cur=Math.floor(g.bet*g.mult);
+ const cells=Array.from({length:25},(_,i)=>{const o=op.has(i),bm=bombs.has(i);let inner=CUP,cls='';
+  if(o&&bm){inner=BOMB;cls='bm hit'}else if(o){inner='<i class="pchip"></i>';cls='ok'}else if(end&&bm){inner=BOMB;cls='bm'}else if(end){cls='dim'}
+  return `<button class="mc ${cls}" data-on="mopen" data-v="${i}"${o||end?' disabled':''} aria-label="Fincan ${i+1}">${inner}</button>`}).join('');
+ const head=end?(g.status==='boom'?`<b class="lost">Bomba! ${K.fmt(g.bet)} çip gitti</b>`:`<b class="won">Kazandın! +${K.fmt(g.win||cur)}</b>`):
+  k?`<span>Şu an: <b>x${String(g.mult).replace('.',',')}</b> = <b class="won">${K.fmt(cur)}</b></span><span>Sıradaki: x${String(g.next).replace('.',',')}</span>`:`<span>Bir fincan seç</span><span>İlk fincan: x${String(g.next).replace('.',',')}</span>`;
+ return `<div data-box="lobxb lxsub wide mayb"><h2 class="lxT">Mayın Tarlası</h2><div class="mayPlay"><div class="mayGrid">${cells}</div>
+ <div class="maySide"><div class="mayHead">${head}</div><div class="mayStat"><small>Yatırılan</small><b>${K.fmt(g.bet)}</b><small>Bomba</small><b>${g.mines}</b><small>Online çip</small><b>${K.fmt(NET.me.bal)}</b></div>
+ ${end?`<button class="lxPlay" data-on="mnew">TEKRAR</button><button class="lxDark" data-on="arka">Geri</button>`:`<button class="lxPlay mCash" data-on="mcash"${k?'':' disabled'}>ÇİPİ AL${k?' · '+K.fmt(cur):''}</button><small class="mayHint">Oyun kayıtlı, çıkarsan geri gelince devam edersin.</small><button class="lxDark" data-on="arka">Geri</button>`}</div></div></div>`}
+const mm=(m,k)=>{let f=1;for(let i=0;i<k;i++)f*=(25-i)/(25-m-i);return k?Math.round(f*0.94*100)/100:1};
+async function sideRpc(fn,args){const {data,error}=await NET.sb.rpc(fn,args);if(error)throw error.message;if(data&&data.bal!=null)NET.me.bal=data.bal;return data}
+async function mayOpenPage(){try{const g=await sideRpc('may_start',{p_bet:0,p_mines:1});NET.may.g=g;NET.may.showEnd=false}catch(e){if(String(e)!=='gecersiz_miktar'){K.flash(errT(e));return}NET.may.g=null}K.openOv(mayinHTML())}
 function shopHTML(){const m=NET.me;
- const packs=PACKS.map(([n,c],i)=>`<div class="pk t${i} pkz">${chipPile([1,2,3,3,4,5][i]||1,[2,3,3,5,5,6][i]||2)}<span class="pkT"><b>${n}</b><span>${K.fmt(c)} çip</span><i class="pkSoon">Yakında</i></span></div>`).join('');
+ const OP=[['Küçük',50000,'19,99',0],['Orta',150000,'49,99',20],['Büyük',400000,'119,99',33],['Mega',1000000,'249,99',60],['Ultra',3000000,'649,99',85],['Efsane',10000000,'1.749,99',130]];
+ const first=`<div class="shFirst"><span class="shFT">İLK ALIMA ÖZEL</span>${chipPile(2,3)}<span class="shFB"><b>${K.fmt(75000)} çip</b><small>Tek seferlik teklif</small></span><span class="shFP"><b>9,99 TL</b><i class="pkSoon">Yakında</i></span></div>`;
+ const packs=OP.map(([n,c,pr,bo],i)=>`<div class="pk t${i} pkz${i===3?' pop':''}">${i===3?'<i class="pkPop">En popüler</i>':''}${bo?`<i class="pkBo">+%${bo}</i>`:''}${chipPile([1,2,3,3,4,5][i]||1,[2,3,3,5,5,6][i]||2)}<span class="pkT"><b>${n}</b><span>${K.fmt(c)} çip</span><em class="pkPr">${pr} TL</em><i class="pkSoon">Yakında</i></span></div>`).join('');
  const free=[[m.daily?'claim':'',m.daily?'Günlük ödül':'Günlük ödül alındı',m.daily?`+${K.fmt(K.DAILY_DAYS[(m.dday||1)-1])} çip · ${m.dday||1}. gün`:'Yarın yeniden gel','chest','daily'],['tasks','Günlük görevler','Görevleri bitir, çip kazan','tasks',''],['gifts','Hediyeler',m.gn?`${m.gn} hediyen bekliyor`:'Arkadaşların çip gönderebilir','gifts',''],['vip','VIP günlük ödül','VIP seviyene göre her gün çip','crown','']]
   .map(([a,t,d,ic,v])=>`<button class="shF${a?'':' off'}"${a?` data-on="${a}"${v?` data-v="${v}"`:''}`:' disabled'}><span>${LXI[ic]||''}</span><b>${t}</b><small>${d}</small></button>`).join('');
  return `<div data-box="lobxb lxsub wide"><h2 class="lxT">Online Mağaza</h2><p class="shBal">Online çipin: <i class="pchip"></i><b>${K.fmt(m.bal)}</b></p>
- <div class="shH">Çip paketleri</div><div class="packs pk2 shPk">${packs}</div><p class="shN">Online çip paketleri çok yakında açılacak. Çipler yalnızca oyun içinde kullanılır; paraya çevrilemez.</p>
+ <div class="shH">Çip paketleri</div>${first}<div class="packs pk2 shPk">${packs}</div><p class="shN">Online çip paketleri çok yakında açılacak. Çipler yalnızca oyun içinde kullanılır; paraya çevrilemez.</p>
  <div class="shH">Bedava çip</div><div class="shFs">${free}</div>
  <div class="lxBot"><button class="lxDark" data-on="lobby2">Geri</button></div></div>`}
 function onProfHTML(){NET.prof=1;const m=NET.me,pf=K.prof(),lv=ONLV(m.xp),g=m.games||0,w=m.wins||0,S=m.stats||{};
@@ -3925,7 +4014,15 @@ async function netGo(a,extra){try{const r=await call({a,...extra});NET.room=r.ro
 async function netLeave(){const r=NET.room;NET.room=null;unsub();clearTimeout(NET.timer);if(O.net){O.net=false;O.on=false}offAll();K.tm.stop();if(r){NET.left=r;NET.leaving=call({a:'leave',room:r}).catch(()=>{});await NET.leaving;NET.leaving=null}}
 function buzz(p){try{if(K.SET.vib!==false&&navigator.vibrate)navigator.vibrate(p)}catch(_){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(!b)return;const a=b.dataset.on;
- if(a==='myprof')K.openOv(onProfHTML());else if(a==='shop')K.openOv(shopHTML());else if(a==='profback'){NET.prof=0;K.openOv(lobbyHTML())}else if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
+ if(a==='arka')K.openOv(arkaHTML());else if(a==='zar')K.openOv(zarHTML());else if(a==='zpick'){NET.zar.pick=b.dataset.v;K.openOv(zarHTML())}else if(a==='zbet'){NET.zar.bet=+b.dataset.v;K.openOv(zarHTML())}
+ else if(a==='zroll'){const z=NET.zar;b.disabled=true;document.querySelectorAll('#box .die').forEach(e=>e.classList.add('roll'));K.SND&&K.SND.play('dice');const t0=Date.now();
+  sideRpc('zar_play',{p_bet:z.bet,p_pick:z.pick}).then(r=>setTimeout(()=>{z.lastD=[r.d1,r.d2];z.hist.unshift({s:r.d1+r.d2,ok:r.ok});K.openOv(zarHTML(r));if(r.ok)K.SND&&K.SND.play('coin')},Math.max(0,750-(Date.now()-t0)))).catch(e=>{K.flash(errT(e));K.openOv(zarHTML())})}
+ else if(a==='mayin')mayOpenPage();else if(a==='mmines'){NET.may.mines=+b.dataset.v;K.openOv(mayinHTML())}else if(a==='mbet'){NET.may.bet=+b.dataset.v;K.openOv(mayinHTML())}
+ else if(a==='mstart'){b.disabled=true;sideRpc('may_start',{p_bet:NET.may.bet,p_mines:NET.may.mines}).then(g=>{NET.may.g=g;NET.may.showEnd=false;K.openOv(mayinHTML())}).catch(e=>{K.flash(errT(e));K.openOv(mayinHTML())})}
+ else if(a==='mopen'){if(NET.may.busy)return;NET.may.busy=1;b.classList.add('lift');sideRpc('may_open',{p_id:NET.may.g.id,p_cell:+b.dataset.v}).then(g=>{NET.may.g=g;NET.may.showEnd=g.status!=='play';NET.may.busy=0;K.openOv(mayinHTML());K.SND&&K.SND.play(g.boom?'lose':g.status==='cash'?'win':'checker')}).catch(e=>{NET.may.busy=0;K.flash(errT(e));mayOpenPage()})}
+ else if(a==='mcash'){b.disabled=true;sideRpc('may_cash',{p_id:NET.may.g.id}).then(g=>{NET.may.g=g;NET.may.showEnd=true;K.openOv(mayinHTML());K.SND&&K.SND.play('win')}).catch(e=>{K.flash(errT(e));mayOpenPage()})}
+ else if(a==='mnew'){NET.may.g=null;NET.may.showEnd=false;K.openOv(mayinHTML())}
+ else if(a==='myprof')K.openOv(onProfHTML());else if(a==='shop')K.openOv(shopHTML());else if(a==='profback'){NET.prof=0;K.openOv(lobbyHTML())}else if(a==='mode'){NET.modeG[NET.game]=+b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='game'){NET.game=b.dataset.v;K.openOv(lobbyHTML())}
  else if(a==='lgdrop'){const L=b.closest('.lxLg');if(L)L.classList.toggle('open')}
  else if(a==='bet'){const v=+b.dataset.v;if(!K.ligOk(NET.me.bal,v)){K.flash('Bu salon senin ligin değil');return}NET.bet=v;NET.betSet=1;K.openOv(lobbyHTML())}
