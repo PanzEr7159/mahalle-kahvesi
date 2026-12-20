@@ -1,0 +1,88 @@
+# Mahalle Kahvesi — proje notları (devir dosyası)
+
+Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıldıktan sonra işe başlamadan önce bu dosya baştan sona okunur.
+
+## 1. Çalışma kuralları (kullanıcının istekleri)
+
+- Onay olmadan hiçbir işe başlanmaz. Kullanıcı bir şey söylediğinde önce yapılacaklar listesine eklenir, plan anlatılır, "yap" denince başlanır. Bu konuda defalarca uyardı.
+- Kredi harcayan her işte (ElevenLabs görsel/ses vb.) önce kaç kredi gideceği ve kalan söylenir; onay yoksa harcanmaz, bitince harcanan ve kalan bildirilir.
+- Her değişiklikten sonra etkilenen ekranlar telefon boyutunda, dikey ve yatay gezilir: kesilen yazı, örtülen ya da kaybolan buton, anlaşılmayan ekran aranır, düzeltilir, yeniden test edilir, kullanıcıya bildirilir.
+- Sunucu (Supabase edge function / SQL) değişikliği için açık izin alınır.
+- Güzelleme yok, gerçekçi ve doğru olan söylenir; yapılamayacak şeye "yapamam" denir.
+- Çalışan oyunlar bozulmaz, kayıtlar silinmez, test edilmeyen şeye "test edildi" denmez.
+- Şimdilik özel müzik/şarkı üretilmez.
+- Kullanıcı sadece iPhone'dan çalışıyor, bilgisayarı yok. Cevaplar kısa, mobil uyumlu, Türkçe.
+
+## 2. Genel kararlar
+
+- Uygulama adı: Mahalle Kahvesi. Oyunlar: Okey (Normal, 101, Katlamalı), Pişti, Tavla, Batak, Papaz Kimde.
+- Tema: loş, mum ışıklı, gerçekçi Türk kahvehanesi. Düğme/istatistik yığını değil, görsel olarak zengin arayüz.
+- Oyunlar yatay; uygulama (Play Store) sürümünde Pişti dikey olacak.
+- Oyun uzunlukları sabit: Tavla tek oyun, Batak ve Papaz Kimde tek el, Pişti 151'de biter. Papaz Kimde'de kart soldakinden çekilir, çiftler "Çiftleri at" butonuyla atılır.
+- 4 kişilik oyunlarda sıra saat yönünün tersine.
+- Açılışta her seferinde Online / İnternetsiz seçimi; Online kartında hesabın mini profili; arka plan hareketli.
+- Logolar: büyük amblem giriş ekranında, yatay tabela offline menüde ve online ana ekranın tepesinde.
+
+## 3. Online / offline
+
+- Tamamen ayrı: çip, XP/seviye, istatistik birbirine yansımaz.
+- Offline sadece internet yokken oynamak için. VIP, mağaza, avatar/çerçeve satın alma, Arka Masa yalnızca online.
+- Giriş şimdilik misafir; Google ve Facebook girişi sonra.
+- Hata/öneri bildirimleri: Yigit.sd.59@gmail.com.
+
+## 4. Çip ekonomisi
+
+- Başlangıç çipi 50.000. Çipler gerçek paraya çevrilemez. Masa havuzundan %5 kesinti.
+- Ligler: Çaylak bahis 5.000 (5k–75k çip), Esnaf 10.000 (75k–200k), Ağa 20.000 (200k–450k), Paşa 50.000 (450k–1M), Sultan 100.000 (1M üstü). Sınırlarda küçük tolerans. Lig kuralı özel masada da geçerli.
+- Günlük ödül 7 gün artan: 10.000 / 11.000 / 12.000 / 13.500 / 15.000 / 17.500 / 25.000.
+- Şans Çarkı: ödül büyüdükçe olasılık düşer.
+- Menüye dönüşte her 3 seferde bir reklam; "Devam et"te reklam yok.
+- Arkadaşa çip gönderme: seçenekler 5.000 ve 10.000, günde toplam en fazla 15.000. Günlük bedava 1.000'lik hediye de var.
+
+## 5. Mağaza (online, satış açılana kadar "Yakında")
+
+- İlk alım teklifi: 75.000 çip — 9,99 TL (tek sefer).
+- Küçük 50.000 — 19,99 TL · Orta 150.000 — 49,99 TL (+%20) · Büyük 400.000 — 119,99 TL (+%33) · Mega 1.000.000 — 249,99 TL (+%60, En popüler) · Ultra 3.000.000 — 649,99 TL (+%85) · Efsane 10.000.000 — 1.749,99 TL (+%130).
+- Pişti'de Klasik deste ücretsiz; Sultan, Safir, Lapis, Zümrüt desteleri ve tavla takımları paralı, çarktan çıkmaz.
+- Avatar ve çerçeveler online çiple alınır (sunucu: `cos_buy`, `cos_items`, `profiles.cos`); online seviye kilitleri açar.
+
+## 6. VIP
+
+- Yalnızca online, 50 seviye. 1 TL = 1 VP; ekranlarda "TL" yazmaz. Eşikler `vip_cfg` tablosunda, kolayca değişir.
+- Her seviyenin günlük çip ödülü (1000 × (seviye+1)); VIP'lere dumanlı özel çerçeve.
+- VIP salonu ve reklamsız oyun yok.
+
+## 7. Online masalar
+
+- Hızlı oyun ve özel masa (kodla katılma, istenen yere oturma).
+- Özel masada "+ Bot ekle"; masa sahibi kırmızı ✕ ile bot/oyuncu çıkarır. "Masayı kapat" yok, sadece "Ayrıl".
+- Sahip ayrılınca masa rastgele bir gerçek oyuncuya geçer; kimse kalmazsa kapanır. Kodla gelen arkadaş botun yerine oturur.
+
+## 8. Arka Masa (yalnızca online)
+
+- Online ana ekranda Hızlı Oyun'un solunda belirgin bordo buton, "Yeni" rozetli.
+- Zar Atmaca (7 tahmin, açık ödemeler, kasa ~%8) ve Mayın Tarlası (1–24 bomba, çarpan = adil oran × 0,94, tek oyunda en fazla 10M kazanç).
+- El başına en fazla 100.000 çip; günlük kayıp sınırı YOK (kullanıcı kararı).
+- Sonuçlar sunucuda (`zar_play`, `may_start`, `may_open`, `may_cash`; kayıt `side_log`, `mayin`).
+- Karar verilmemiş öneri: gerçek parayla satış açılınca Arka Masa'ya "oranlar açık" bilgilendirmesi eklemek.
+
+## 9. Kullanıcının hesabı
+
+- ADMİN, ID KH-952D35: seviye 100, VIP 50, bütün online başarımlar açık, ~50 milyon online çip. Adı ADMİN kalacak.
+- Diğer bütün hesaplar test hesabı; sıralamada gizli (`hidden=true`).
+
+## 10. Bekleyen işler
+
+1. GPT görselleri: 53 görsellik prompt listesi Claude Docs'ta ("Mahalle Kahvesi görsel prompt listesi"). Kullanıcı ChatGPT'de üretip numarasıyla gönderecek; gelenler oyuna yerleştirilip bütün ekranlar tek tarza getirilecek.
+2. Play Store hazırlığı: PWA/uygulama paketi (PWABuilder), gizlilik politikası sayfası, mağaza metinleri, ekran görüntüleri, yaş derecelendirme cevapları. Kapak (1024x500) ve ikon (512) hazır.
+3. Kullanıcı tarafı: Google Play geliştirici hesabı; 12+ Android'li testçiyle 14 günlük kapalı test (15–20 kişiyle başlamak önerildi).
+4. Sonraya: Google Play ödeme sistemi, gerçek reklamlar, Google/Facebook girişi.
+
+## 11. Teknik bilgiler
+
+- Oyun tek dosya: `index.html` (çalışma kopyası `/home/claude/oyun/index.html`, görseller `img/`). Global API `K`; sahne 960×540, dikeyde döner.
+- Yayın: GitHub Pages — https://panzer7159.github.io/mahalle-kahvesi/ (repo `PanzEr7159/mahalle-kahvesi`). Online yalnızca burada çalışır; claude.ai artifact'ında (slug `0e3decb2-41e2-4fe4-b72b-1e6fdd0ad53b`) CSP yüzünden online açılmaz.
+- Commit'ler PanzEr7159 adına; sonuna Co-Authored-By ve Claude-Session satırları.
+- Sunucu: Supabase projesi `pogvjvlgitrgszzkenym`. Edge function `okey` (dosyalar `/home/claude/srv`: index.js, engine.js, batak.js, pisti.js, tavla.js, papaz.js), en son v19. SQL dosyaları da `/home/claude/srv` altında (schema4/5, me5, cos6, side7…).
+- Erişim anahtarları repoda tutulmaz; service_role anahtarı hiçbir yolla alınmaz, veritabanı şifresi paylaşılmaz.
+- Testler: Playwright, `/tmp/qa` (online `on_*.py`, `net4/net5`, `lig.py`, `on_bot.py`; offline `audit2.py wide|port`, `run_sweep.sh`). Online testlerden önce `delete from signups`, sonra test profilleri gizlenir.
