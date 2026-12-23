@@ -38,11 +38,11 @@ Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıl
 - Şans Çarkı: ödül büyüdükçe olasılık düşer.
 - Menüye dönüşte her 3 seferde bir reklam; "Devam et"te reklam yok.
 - Arkadaşa çip gönderme: seçenekler 5.000 ve 10.000, günde toplam en fazla 15.000. Günlük bedava 1.000'lik hediye de var.
+- Kullanıcı kararı (23 Ara): Hızlı masa ve Yılbaşı etkinliği istenmedi, kaldırıldı; 2-3 kişilik okey yapılmayacak.
 - Online bahis kuralı (23 Ara): masada birbirine kaybedebilecek en az 2 gerçek oyuncu yoksa (sadece botlarla) el bahissiz oynanır, çip ortaya konmaz, XP verilir. Havuz = gerçek oyuncuların koyduğu çip; kazanan gerçek oyuncular %95'ini paylaşır, bot kazanırsa herkese iade. Elden kaçan oyuncu mağlup sayılır. Sunucuda `BOT_STAKE=false` ile açılıp kapanır.
 - Haftalık sıralama (pazartesi yenilenir): ilk 3'e 250.000 / 150.000 / 100.000, 4–10. sıraya 40.000 çip. Arkadaşlar sekmesi de var.
 - Günlük turnuva: giriş 10.000 çip (23:00'e kadar), havuz 100.000 + girişler; gece ilk 5 paylaşır (%40/25/15/12/8). 3 kişiden az katılırsa iade. Sadece gerçek oyunculara karşı eller puan getirir.
 - Çanak Okey: her elde çanağa küçük pay (bahsin %10'u) eklenir; okey atarak biten çanağı alır.
-- Yılbaşı etkinliği (her yıl 20 Aralık – 7 Ocak, otomatik): günde 1 online el oynayan hediye kutusu açar (10.000 → 40.000, 31 Aralık ve 1 Ocak 2 kat); 5. hediyede "Kar tanesi" çerçevesi. Menülerde kar yağar.
 
 ## 5. Mağaza (online, satış açılana kadar "Yakında")
 
@@ -60,8 +60,8 @@ Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıl
 ## 7. Online masalar
 
 - Hızlı oyun ve özel masa (kodla katılma, istenen yere oturma).
-- Özel masada "⚡ Hızlı masa" (sıra süresi 12 sn) seçilebilir.
 - Arkadaşlarla özel mesaj (sadece arkadaşlar, küfür filtresi, engelleme, şikâyet).
+- Uygulama kapalıyken bildirim (web push): Ayarlar > "Telefon bildirimi" açılınca abonelik online hesaba kaydedilir; arkadaş mesajı, masa daveti ve hediye gelince bildirim gider (aynı kişiden aynı türde 45 sn'de bir, kişi oyundaysa gitmez). iPhone'da yalnızca "Ana Ekrana Ekle" ile açılan uygulamada çalışır. VAPID özel anahtarı Supabase function secret `VAPID_JWK` (yerel kopya `/root/.vapid/`, repoya konmaz); genel anahtar index.html'de.
 - Online'a ilk girişte Kullanım Koşulları onayı; profilde "Hesabımı sil" (online her şey silinir). Sayfalar: kosullar.html, gizlilik.html, hesap-sil.html.
 - Özel masada "+ Bot ekle"; masa sahibi kırmızı ✕ ile bot/oyuncu çıkarır. "Masayı kapat" yok, sadece "Ayrıl".
 - Sahip ayrılınca masa rastgele bir gerçek oyuncuya geçer; kimse kalmazsa kapanır. Kodla gelen arkadaş botun yerine oturur.
@@ -91,7 +91,7 @@ Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıl
 - Oyun tek dosya: `index.html` (çalışma kopyası `/home/claude/oyun/index.html`, görseller `img/`). Global API `K`; sahne 960×540, dikeyde döner.
 - Yayın: GitHub Pages — https://panzer7159.github.io/mahalle-kahvesi/ (repo `PanzEr7159/mahalle-kahvesi`). Online yalnızca burada çalışır; claude.ai artifact'ında (slug `0e3decb2-41e2-4fe4-b72b-1e6fdd0ad53b`) CSP yüzünden online açılmaz.
 - Commit'ler PanzEr7159 adına; sonuna Co-Authored-By ve Claude-Session satırları.
-- Sunucu: Supabase projesi `pogvjvlgitrgszzkenym`. Edge function `okey` (dosyalar `/home/claude/srv`: index.js, engine.js, batak.js, pisti.js, tavla.js, papaz.js), en son v22. SQL dosyaları da `/home/claude/srv` altında (schema4/5, me5, cos6, side7, eco10/11, feat12–16, tzfix…). Tarih kullanan bütün SQL fonksiyonlarında `SET timezone 'Europe/Istanbul'` olmalı (CREATE OR REPLACE bunu siler, her seferinde yazılmalı).
+- Sunucu: Supabase projesi `pogvjvlgitrgszzkenym`. Edge function `okey` (dosyalar `/home/claude/srv`: index.js, engine.js, batak.js, pisti.js, tavla.js, papaz.js), en son v26 (push.js eklendi). SQL dosyaları da `/home/claude/srv` altında (schema4/5, me5, cos6, side7, eco10/11, feat12–16, tzfix…). Tarih kullanan bütün SQL fonksiyonlarında `SET timezone 'Europe/Istanbul'` olmalı (CREATE OR REPLACE bunu siler, her seferinde yazılmalı).
 - `sw.js` ve `manifest.webmanifest` `/tmp/qa/mksw.py <site_dizini>` ile üretilir; index.html her değişince yeniden üretilmeli.
 - Erişim anahtarları repoda tutulmaz; service_role anahtarı hiçbir yolla alınmaz, veritabanı şifresi paylaşılmaz.
 - Testler: Playwright, `/tmp/qa` (online `on_*.py`, `net4/net5`, `lig.py`, `on_bot.py`; offline `audit2.py wide|port`, `run_sweep.sh`). Online testlerden önce `delete from signups`, sonra test profilleri gizlenir.
