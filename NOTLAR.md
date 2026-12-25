@@ -81,6 +81,21 @@ Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıl
 
 ## 10. Bekleyen işler
 
+25 Aralık 2026'da biten büyük tur (yeni özellik değil, mevcutların iyileştirmesi; kullanıcı onayıyla):
+
+- [x] Okey taşları, ıstaka, masa: fildişi oyma rakamlı taş, ahşap ıstaka, bordo masa. Sıra oyuncudayken rakipler küçülüp masada kalır.
+- [x] Gerçek 3D zar (WebGL, `ZAR3`): Zar Atmaca ve Tavla. Sonuç yine sunucudan gelir, fizik önce hesaplanır, yüzler sonuca göre yerleşir.
+- [x] Gerçek kayıt sesler: tek dosya `img/ses/ses.mp3` (tablo `SND.SPR`), kodla üretilen sesler yedek.
+- [x] Botlar: Batak'ta kart sayan `BAI`, Tavla'da küçük sinir ağı `TVAI`. İnternetsizde Kolay/Orta/Zor gerçekten farklı. Online'da seviye yok, tek "normal insan" seviyesi ve değişken düşünme süresi (sunucu v27). Zorluk ayarı yalnızca internetsizde görünür.
+- [x] Tek sohbet düğmesi + ince şerit (5 tepki, 3 ikram, 4 söz, kendi mesajı); "Masadakiler" duraklat menüsünde. Bot balonları tek tek, boş yerde, seyrek.
+- [x] Kazanma tacı isimleri kapatmıyor; Papaz yazısı; kart dağıtma (`dagit`); 9 puntodan küçük yazı kalmadı (bütün masalar ve pencereler ölçüldü).
+- [x] Online ana ekran: Görevler (Başarımlar sekmesi), Sıralama (Turnuva sekmesi), Arkadaşlar, Posta (Hediyeler/Bildirimler), Ayarlar (yardım, hata bildir, girişe dön); Özel masa tek pencere (kur / kodla katıl).
+- [x] İnternetsiz pencereler online'daki ahşap çerçevede; internetsiz markette çip paketi yok, vitrin var.
+- [x] Bot yüz ifadeleri (`yuz`, `yzU`; Hüseyin e2, Fadime k2, Kemal e8): masada ve sonuç penceresinde güler/kızar; bu avatarı seçen oyuncuda da çalışır.
+- [x] Şans Çarkı: GPT çerçevesi (`cark_cerceve.webp`) + dönen yüz (`cark_yuz.webp`), internetsiz ve online aynı.
+- [x] Salon masaları: masanın ortasında duran süs kaldırıldı; Okey'de altın çizgi masanın kenarını izler.
+- Yapılmayacak: Pişti anına reklamdaki gibi patlama (reklam bilerek abartılı, kullanıcı oyunda istemedi).
+
 1. GPT görselleri: 53 görsellik prompt listesi Claude Docs'ta ("Mahalle Kahvesi görsel prompt listesi"). Kullanıcı ChatGPT'de üretip numarasıyla gönderecek; gelenler oyuna yerleştirilip bütün ekranlar tek tarza getirilecek.
 2. Play Store hazırlığı: PWA/uygulama paketi (PWABuilder), mağaza metinleri, ekran görüntüleri, yaş derecelendirme cevapları. Kapak (1024x500) ve ikon (512) hazır. Manifest, ikonlar ve internetsiz açılış (service worker, `sw.js`) hazır; gizlilik/koşullar/hesap silme sayfaları hazır.
 3. Kullanıcı tarafı: Google Play geliştirici hesabı; 12+ Android'li testçiyle 14 günlük kapalı test (15–20 kişiyle başlamak önerildi).
@@ -91,7 +106,8 @@ Son güncelleme: 20 Aralık 2026. Yeni bir sohbette ya da sohbet sıkıştırıl
 - Oyun tek dosya: `index.html` (çalışma kopyası `/home/claude/oyun/index.html`, görseller `img/`). Global API `K`; sahne 960×540, dikeyde döner.
 - Yayın: GitHub Pages — https://panzer7159.github.io/mahalle-kahvesi/ (repo `PanzEr7159/mahalle-kahvesi`). Online yalnızca burada çalışır; claude.ai artifact'ında (slug `0e3decb2-41e2-4fe4-b72b-1e6fdd0ad53b`) CSP yüzünden online açılmaz.
 - Commit'ler PanzEr7159 adına; sonuna Co-Authored-By ve Claude-Session satırları.
-- Sunucu: Supabase projesi `pogvjvlgitrgszzkenym`. Edge function `okey` (dosyalar `/home/claude/srv`: index.js, engine.js, batak.js, pisti.js, tavla.js, papaz.js), en son v26 (push.js eklendi). SQL dosyaları da `/home/claude/srv` altında (schema4/5, me5, cos6, side7, eco10/11, feat12–16, tzfix…). Tarih kullanan bütün SQL fonksiyonlarında `SET timezone 'Europe/Istanbul'` olmalı (CREATE OR REPLACE bunu siler, her seferinde yazılmalı).
+- Sunucu: Supabase projesi `pogvjvlgitrgszzkenym`. Edge function `okey` (dosyalar `/home/claude/srv`: index.js, engine.js, batak.js, pisti.js, tavla.js, papaz.js), en son v27 (25 Ara: insan gibi botlar). Yayınlama: `/home/claude/srv/deploy.sh`, yalnızca kullanıcı onayıyla. SQL dosyaları da `/home/claude/srv` altında (schema4/5, me5, cos6, side7, eco10/11, feat12–16, tzfix…). Tarih kullanan bütün SQL fonksiyonlarında `SET timezone 'Europe/Istanbul'` olmalı (CREATE OR REPLACE bunu siler, her seferinde yazılmalı).
 - `sw.js` ve `manifest.webmanifest` `/tmp/qa/mksw.py <site_dizini>` ile üretilir; index.html her değişince yeniden üretilmeli.
 - Erişim anahtarları repoda tutulmaz; service_role anahtarı hiçbir yolla alınmaz, veritabanı şifresi paylaşılmaz.
-- Testler: Playwright, `/tmp/qa` (online `on_*.py`, `net4/net5`, `lig.py`, `on_bot.py`; offline `audit2.py wide|port`, `run_sweep.sh`). Online testlerden önce `delete from signups`, sonra test profilleri gizlenir.
+- Testler: Playwright, `/tmp/qa` (yedeği `/home/claude/yedek/araclar`): `pen.py` bütün pencereler (kesik düğme, taşma, küçük yazı), `y_yazi.py` masalar, `end2.py` sonuçlar, `oto.py`/`oto3.py` internetsiz oyunları kendi oynatır.
+- Online testler canlı sisteme dokunmadan yapılır: `/home/claude/yedek/yerel/yerel.mjs` canlı şemanın kopyasını (PGlite) ve gerçek sunucu kodunu bilgisayarda çalıştırır; `onl.py oyun:mod insan=2` iki oyunculu uçtan uca oynatır, `onl_pen*.py` online pencereleri dener. Canlıda test hesabı açılmaz.
